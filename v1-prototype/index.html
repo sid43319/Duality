@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duality</title>
+<meta name="claude:search" content="Duality is an interactive fan breakdown of heroes, anti-heroes and villains who live split between two sides, from Spider-Man, Batman, Daredevil, Star Wars, Avatar, Harry Potter, Code Geass and Classroom of the Elite. You explore a moral map, rank characters on an adjustable justified-sinner index, read two-sided dossiers with key moments, browse a web of foils and parallels, and take a test to see where you land. It is styled as a stark black-and-white split with crimson accents, like a character tier list crossed with a moral alignment chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#0b0b0e);--ink:light-dark(#141418,#ecebe7);--mute:light-dark(#55555d,#a5a4aa);--line:light-dark(#d8d6d0,#2a2a31);--card:light-dark(#ffffff,#15151a);--red:#e0182d;--sky:#4f8cff;--L:#f4f2ee;--D:#0e0e12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0 0 .8em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;font-size:17px}
+
+/* masthead: the split */
+header{background:linear-gradient(90deg,var(--L) 50%,var(--D) 50%);text-align:center;padding:22px 16px 18px;isolation:isolate}
+header .mark{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,11vw,132px);line-height:.95;color:#fff;mix-blend-mode:difference;letter-spacing:.04em;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 12px;min-height:44px;font-weight:500}
+nav a:hover{color:var(--red)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px}
+.chip[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.chip svg{flex:none}
+.label{font-size:14px;color:var(--mute);margin:14px 0 2px;font-weight:500}
+.mapbox{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 50px -24px rgba(0,0,0,.45)}
+#map{display:block;width:100%;height:520px;touch-action:manipulation}
+#map text{font:500 13px Archivo,sans-serif}
+#map .q{font:400 clamp(16px,2vw,22px) Anton,sans-serif;letter-spacing:.02em}
+#map g[data-id]{cursor:pointer}
+#map g[data-id]:focus{outline:none}
+#map g[data-id]:focus-visible circle.hit{stroke:var(--red);stroke-width:3}
+.pick-hint{font-size:14px;color:var(--mute);margin-top:8px}
+.top3{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.top3 button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:52px}
+.top3 b{font:400 26px Anton,sans-serif;color:var(--red);width:1.4em}
+.top3 small{display:block;color:var(--mute);font-size:13px}
+
+/* index */
+.idx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);margin-top:22px}
+@media(max-width:900px){.idx{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;gap:4px;margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;font-weight:500;font-size:15px}
+.sl output{color:var(--red);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.presets button,.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.formula{font-size:14px;color:var(--mute);margin-top:12px}
+#rank{list-style:none;margin:0;padding:0;counter-reset:r}
+#rank li button{width:100%;display:grid;grid-template-columns:2.2em 14px minmax(0,1.3fr) minmax(0,1fr) 2.4em;gap:10px;align-items:center;padding:9px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:48px}
+#rank li button:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+#rank .rk{font:400 22px Anton,sans-serif;color:var(--mute)}
+#rank li:nth-child(-n+3) .rk{color:var(--red)}
+#rank .d{width:12px;height:12px;border-radius:50%;background:var(--c)}
+#rank .nm b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rank .nm small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rank .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+#rank .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--red));border-radius:5px}
+#rank .sc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){#rank li button{grid-template-columns:2em 12px minmax(0,1fr) 2.2em}#rank .bar{display:none}}
+
+/* dossier */
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.dctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+select{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:4px;max-width:100%}
+.dos{border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:6px;overflow:hidden}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
+.side{padding:clamp(20px,3vw,36px)}
+.side.l{background:var(--L);color:#141418}
+.side.d{background:var(--D);color:#ecebe7}
+.side small{font-size:14px;font-weight:700;color:var(--red)}
+.side h3{font-size:clamp(32px,4vw,48px);margin:4px 0 12px}
+.side h4{margin:18px 0 4px;font-size:15px}
+.side p{max-width:60ch}
+.side.l h4{color:#55555d}.side.d h4{color:#a5a4aa}
+.verdict{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:26px;align-items:start}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vq{font:400 clamp(24px,3vw,34px)/1.15 Anton,sans-serif;margin:0 0 12px}
+.badge{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.badge b{font:400 clamp(40px,5vw,60px)/1 Anton,sans-serif;color:var(--red)}
+.badge span{color:var(--mute);font-size:15px}
+.stats{display:grid;gap:9px}
+.stat{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:15px}
+.stat .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.stat .t span{display:block;height:100%;background:var(--ink);border-radius:5px}
+.stat:nth-child(1) .t span{background:var(--red)}
+.stat em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.moments{margin-top:30px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow b{display:block;font-weight:700}
+.mrow small{display:block;color:var(--mute);font-size:14px}
+.track{position:relative;height:22px;background:linear-gradient(90deg,var(--L) 50%,var(--D) 50%);border-radius:3px;border:1px solid var(--line)}
+.track span{position:absolute;top:4px;bottom:4px;border-radius:2px}
+.track span.lt{background:var(--sky);right:50%}
+.track span.dk{background:var(--red);left:50%}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--red);opacity:.6}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;font-size:14px;color:var(--mute);font-weight:500}
+.mhead div{display:flex;justify-content:space-between}
+@media(max-width:560px){.mrow,.mhead{grid-template-columns:minmax(0,1fr)}.mhead>span{display:none}}
+
+/* web */
+.webctl{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.webbox{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+@media(max-width:900px){.webbox{grid-template-columns:minmax(0,1fr)}}
+#web{display:block;width:100%;height:600px;background:var(--card);border:1px solid var(--line);border-radius:6px;touch-action:manipulation}
+#web text{font:500 13px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#web g[data-id]{cursor:pointer}
+#web .dim{opacity:.28}
+#web .ul{font:400 18px Anton,sans-serif;stroke-width:0;opacity:.85}
+.conn h3{font-size:clamp(28px,3vw,40px);margin-bottom:4px}
+.conn ul{list-style:none;padding:0;margin:12px 0}
+.conn li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.conn li b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.conn li button{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px;margin:18px 0 8px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.prog span{display:block;height:100%;background:var(--red)}
+.qq{font:400 clamp(26px,3.4vw,40px)/1.12 Anton,sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;padding:16px 18px;min-height:56px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:17px}
+.opts button:hover{border-color:var(--red)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+.res .big{font:400 clamp(40px,6vw,72px)/1 Anton,sans-serif}
+.near{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.near button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:6px;min-height:56px}
+.near i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.near small{display:block;color:var(--mute);font-size:13px}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+footer{background:linear-gradient(90deg,var(--L) 50%,var(--D) 50%);padding:28px max(5vw,16px)}
+footer p{max-width:62ch;margin:0 auto;text-align:center;color:#fff;mix-blend-mode:difference;font-size:14px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><p class="mark">DUALITY</p></header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#map-sec">Moral map</a><a href="#index">The index</a><a href="#dossier">Dossier</a><a href="#web-sec">Mirror web</a><a href="#test">Which side are you?</a>
+</div></nav>
+
+<section class="band" id="map-sec"><div class="wrap hero">
+  <div>
+    <h1>Who's the most justified sinner?</h1>
+    <p class="lede">Fifty-one heroes, anti-heroes and villains, each split between a face they show and a side they hide. Placed by how dirty their methods are and who they're really doing it for.</p>
+    <div class="label">Universes</div>
+    <div class="chips" id="fu"></div>
+    <div class="label">Kinds</div>
+    <div class="chips" id="ft"></div>
+    <ol class="top3" id="top3"></ol>
+  </div>
+  <div>
+    <div class="mapbox"><svg id="map" role="img" aria-label="Moral map: methods from clean hands to bloody on the horizontal axis, cause from selfish to selfless on the vertical axis"></svg></div>
+    <p class="pick-hint">Click anyone to open their dossier. Left is clean hands, right is blood on them; top is for others, bottom is for themselves.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="index"><div class="wrap">
+  <h2>The justified sinner index</h2>
+  <p class="lede">Who is the most relatable person doing terrible things for a good reason? Change what counts and watch the ranking move.</p>
+  <div class="idx">
+    <div>
+      <div class="sl"><label for="w-c">Dark methods, real cause <output id="o-c"></output></label><input type="range" id="w-c" min="0" max="5" step="0.5"></div>
+      <div class="sl"><label for="w-r">Relatability <output id="o-r"></output></label><input type="range" id="w-r" min="0" max="5" step="0.5"></div>
+      <div class="sl"><label for="w-t">Tragedy <output id="o-t"></output></label><input type="range" id="w-t" min="0" max="5" step="0.5"></div>
+      <div class="sl"><label for="w-s">Split between two selves <output id="o-s"></output></label><input type="range" id="w-s" min="0" max="5" step="0.5"></div>
+      <div class="presets" id="presets"></div>
+      <p class="formula">"Dark methods, real cause" is the geometric mean of methods and cause, so it only scores high when both are high. The scores are a fan's judgment, not canon.</p>
+    </div>
+    <div>
+      <ol id="rank"></ol>
+      <button class="btn" id="more" style="margin-top:12px"></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dossier"><div class="wrap">
+  <div class="dhead">
+    <h2 id="d-title">Dossier</h2>
+    <div class="dctl">
+      <button class="btn" id="prev" aria-label="Previous on the index">Prev</button>
+      <select id="pick" aria-label="Choose a character"></select>
+      <button class="btn" id="next" aria-label="Next on the index">Next</button>
+    </div>
+  </div>
+  <div class="dos" id="dos"></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="moments">
+    <h3 style="font-size:clamp(26px,3vw,36px);margin-bottom:10px">The swing</h3>
+    <div class="mhead"><span>Key moment</span><div><span>Light</span><span>Dark</span></div></div>
+    <div id="moments"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="web-sec"><div class="wrap">
+  <h2>The mirror web</h2>
+  <p class="lede">Every split self has a mirror: the foil who took the other road, the mentor who shaped them, the person they broke. Dotted lines cross universes.</p>
+  <div class="webctl" id="webctl"></div>
+  <div class="webbox">
+    <svg id="web" role="img" aria-label="Network of relationships between characters"></svg>
+    <div class="conn" id="conn"></div>
+  </div>
+</div></section>
+
+<section class="band" id="test"><div class="wrap">
+  <h2>Which side are you?</h2>
+  <p class="lede">Ten dilemmas pulled from these stories. Answer honestly and you'll land on the map, next to whoever you're closest to.</p>
+  <div class="quiz" id="quiz"></div>
+</div></section>
+
+<footer><p>An unofficial fan project. All characters belong to their creators. Placements and scores are opinions, built to argue about.</p></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const U=window.UNIVERSES,T=window.TYPES,C=window.CHARS,LK=window.LINKS,LN=window.LINK_NOTES,Q=window.QUIZ;
+const byId=Object.fromEntries(C.map(c=>[c.id,c]));
+const SHORT={peter:"Spider-Man",bruce:"Batman",matt:"Daredevil",harvey:"Two-Face",joker:"Joker",freeze:"Mr. Freeze",penguin:"Penguin",jason:"Red Hood",frank:"Punisher",fisk:"Kingpin",norman:"Green Goblin",eddie:"Venom",otto:"Doc Ock",palpatine:"Palpatine",dooku:"Dooku",voldemort:"Voldemort",may:"Aunt May",euphie:"Euphie",obiwan:"Obi-Wan",ozai:"Ozai",zuko:"Zuko",azula:"Azula",ayanokoji:"Ayanokoji",kushida:"Kushida",ryuen:"Ryuen",horikita:"Horikita",ichinose:"Ichinose",snape:"Snape",dumbledore:"Dumbledore",gordon:"Gordon",padme:"Padmé",lelouch:"Lelouch"};
+const lab=c=>SHORT[c.id]||c.n.split(" ")[0];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=s=>document.querySelector(s);
+const hot=window.claude&&window.claude.hot;
+const DEF={c:3,r:2,t:1.5,s:1};
+const PRESETS=[["Balanced",DEF],["Most tragic",{c:1,r:1,t:5,s:1}],["Most relatable",{c:1,r:5,t:1,s:0.5}],["Darkest with a cause",{c:5,r:0.5,t:0.5,s:0}],["Deepest split",{c:1,r:0.5,t:1,s:5}]];
+let S={sel:"lelouch",w:{...DEF},fu:[],ft:[],qa:[],all:false,web:{foil:1,bond:1,mentor:1,betrayal:1,parallel:1}};
+
+const score=c=>{const w=S.w,sum=w.c+w.r+w.t+w.s;if(!sum)return 0;return (Math.sqrt(c.x*c.y)*w.c+c.rl*w.r+c.tr*w.t+c.sp*w.s)/sum};
+const vis=c=>!S.fu.includes(c.u)&&!S.ft.includes(c.t);
+const ranked=()=>C.slice().sort((a,b)=>score(b)-score(a));
+const save=()=>{};
+
+/* ---------- filters ---------- */
+function typeIcon(t){
+  if(t==="split")return '<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#888"/><path d="M7,3.5A3.5,3.5 0 0 0 7,10.5Z" fill="#fff"/><path d="M7,3.5A3.5,3.5 0 0 1 7,10.5Z" fill="#000"/></svg>';
+  if(t==="abyss")return '<svg width="14" height="14" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#888"/></svg>';
+  if(t==="heart")return '<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#fff" stroke="#888" stroke-width="2.5"/></svg>';
+  return '<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#888"/></svg>';
+}
+function drawFilters(){
+  $("#fu").innerHTML=Object.entries(U).map(([k,u])=>`<button class="chip" data-u="${k}" aria-pressed="${!S.fu.includes(k)}" title="${esc(u.sub)}"><i style="--c:${u.c}"></i>${esc(u.name)}</button>`).join("");
+  $("#ft").innerHTML=Object.entries(T).map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="${!S.ft.includes(k)}" title="${esc(t.desc)}">${typeIcon(k)}${esc(t.name)}</button>`).join("");
+}
+function tog(arr,k){const i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1)}
+$("#fu").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b)return;tog(S.fu,b.dataset.u);if(S.fu.length===Object.keys(U).length)S.fu=[];refresh()});
+$("#ft").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tog(S.ft,b.dataset.t);if(S.ft.length===Object.keys(T).length)S.ft=[];refresh()});
+
+/* ---------- map ---------- */
+const map=$("#map");
+function youPos(){if(S.qa.length<Q.length)return null;const n=S.qa.length;return{x:S.qa.reduce((a,v)=>a+v[0],0)/n,y:S.qa.reduce((a,v)=>a+v[1],0)/n}}
+function drawMap(){
+  const W=map.clientWidth||800,H=Math.round(Math.max(340,Math.min(W*.74,640)));
+  map.setAttribute("viewBox",`0 0 ${W} ${H}`);map.style.height=H+"px";
+  const pl=36,pr=24,pt=42,pb=40,p=pl,px=x=>pl+x/100*(W-pl-pr),py=y=>H-pb-y/100*(H-pt-pb),mid=px(50);
+  const onDark=X=>X>mid;
+  let s=`<rect x="0" y="0" width="${mid}" height="${H}" fill="var(--L)"/><rect x="${mid}" y="0" width="${W-mid}" height="${H}" fill="var(--D)"/>`;
+  s+=`<line x1="0" x2="${W}" y1="${py(50)}" y2="${py(50)}" stroke="#888" stroke-opacity=".35" stroke-dasharray="3 5"/>`;
+  s+=`<line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--red)" stroke-width="2"/>`;
+  const q=[["Heroes",pl,28,"start","#141418"],["Justified sinners",W-pr,28,"end","#ecebe7"],["Lost souls",pl,H-12,"start","#141418"],["Villains",W-pr,H-12,"end","#ecebe7"]];
+  s+=q.map(([t,x,y,a,f])=>`<text class="q" x="${x}" y="${y}" text-anchor="${a}" fill="${f}" fill-opacity=".45">${t}</text>`).join("");
+  if(W>520)s+=`<text x="${mid-10}" y="${H-14}" text-anchor="end" fill="#55555d">Clean hands ←</text><text x="${mid+10}" y="${H-14}" fill="#a5a4aa">→ Blood on their hands</text>`;
+  s+=`<text x="14" y="${pt}" fill="#55555d" transform="rotate(90 14 ${pt})">For others</text>`;
+  s+=`<text x="14" y="${H-pb}" fill="#55555d" text-anchor="end" transform="rotate(90 14 ${H-pb})">For themselves</text>`;
+  const list=C.filter(vis).sort((a,b)=>(a.id===S.sel)-(b.id===S.sel));
+  const boxes=[];
+  list.forEach(c=>{const X=px(c.x),Y=py(c.y);boxes.push([X-9,Y-9,X+9,Y+9])});
+  boxes.push([6,pt,22,pt+80],[6,H-pb-110,22,H-pb],[pl,6,pl+80,34],[W-pr-190,6,W-pr,34],[pl,H-32,pl+100,H],[W-pr-90,H-32,W-pr,H]);
+  const hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])||b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2;
+  const order=[...list].sort((a,b)=>(b.id===S.sel)-(a.id===S.sel)||score(b)-score(a));
+  const labels={};
+  order.forEach(c=>{
+    const X=px(c.x),Y=py(c.y),t=lab(c),w=t.length*7+4,h=16;
+    const cand=[[X+11,Y-8,"start"],[X-11-w,Y-8,"end"],[X-w/2,Y-27,"middle"],[X-w/2,Y+11,"middle"]];
+    for(const [bx,by,a] of cand){const b=[bx,by,bx+w,by+h];if(!hit(b)){boxes.push(b);labels[c.id]={x:a==="start"?bx:a==="end"?bx+w:bx+w/2,y:by+12,a,dark:onDark(bx+w/2)};break}}
+  });
+  list.forEach(c=>{
+    const X=px(c.x),Y=py(c.y),col=U[c.u].c,dk=onDark(X),st=dk?"#f4f2ee":"#141418";
+    let g=`<g data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.m)}"><title>${esc(c.n)} / ${esc(c.m)} (${esc(U[c.u].name)})</title>`;
+    if(c.id===S.sel)g+=`<circle cx="${X}" cy="${Y}" r="15" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+    g+=`<circle class="hit" cx="${X}" cy="${Y}" r="14" fill="transparent"/>`;
+    if(c.t==="split")g+=`<circle cx="${X}" cy="${Y}" r="8.5" fill="${col}" stroke="${st}" stroke-width="1.5"/><path d="M${X},${Y-4.5}A4.5,4.5 0 0 0 ${X},${Y+4.5}Z" fill="#fff"/><path d="M${X},${Y-4.5}A4.5,4.5 0 0 1 ${X},${Y+4.5}Z" fill="#000"/>`;
+    else if(c.t==="abyss")g+=`<rect x="${X-6}" y="${Y-6}" width="12" height="12" transform="rotate(45 ${X} ${Y})" fill="${col}" stroke="${st}" stroke-width="1.5"/>`;
+    else if(c.t==="heart")g+=`<circle cx="${X}" cy="${Y}" r="6" fill="#fff" stroke="${col}" stroke-width="3"/>`;
+    else g+=`<circle cx="${X}" cy="${Y}" r="7.5" fill="${col}" stroke="${st}" stroke-width="1.5"/>`;
+    const L=labels[c.id];
+    if(L)g+=`<text x="${L.x}" y="${L.y}" text-anchor="${L.a}" fill="${L.dark?"#ecebe7":"#141418"}" style="paint-order:stroke;stroke:${L.dark?"#0e0e12":"#f4f2ee"};stroke-width:4px;stroke-linejoin:round;${c.id===S.sel?"font-weight:700":""}">${esc(lab(c))}</text>`;
+    s+=g+"</g>";
+  });
+  const you=youPos();
+  if(you){const X=px(you.x),Y=py(you.y);s+=`<g><circle cx="${X}" cy="${Y}" r="11" fill="var(--red)" stroke="#fff" stroke-width="2.5"/><text x="${X}" y="${Y-17}" text-anchor="middle" fill="#fff" style="font:400 16px Anton,sans-serif;paint-order:stroke;stroke:var(--red);stroke-width:6px">YOU</text></g>`}
+  map.innerHTML=s;
+}
+const pickFrom=e=>{const g=e.target.closest("[data-id]");if(g)select(g.dataset.id,true)};
+map.addEventListener("click",pickFrom);
+map.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickFrom(e)}});
+
+function drawTop3(){
+  const r=ranked().filter(vis).slice(0,3);
+  $("#top3").innerHTML=r.map((c,i)=>`<li><button data-id="${c.id}"><b>${i+1}</b><span><strong>${esc(c.n)}</strong><small>${esc(c.m)} · ${esc(U[c.u].name)} · ${Math.round(score(c))}</small></span></button></li>`).join("");
+}
+$("#top3").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)select(b.dataset.id,true)});
+
+/* ---------- index ---------- */
+const keys=["c","r","t","s"];
+function drawSliders(){keys.forEach(k=>{$("#w-"+k).value=S.w[k];$("#o-"+k).textContent=S.w[k]})}
+keys.forEach(k=>$("#w-"+k).addEventListener("input",e=>{S.w[k]=+e.target.value;$("#o-"+k).textContent=S.w[k];refresh(true)}));
+$("#presets").innerHTML=PRESETS.map(([n],i)=>`<button data-p="${i}">${n}</button>`).join("");
+$("#presets").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;S.w={...PRESETS[+b.dataset.p][1]};drawSliders();refresh(true)});
+function drawRank(){
+  const r=ranked().filter(vis),show=S.all?r:r.slice(0,12),top=score(r[0]||C[0])||1;
+  $("#rank").innerHTML=show.map((c,i)=>`<li><button data-id="${c.id}"><span class="rk">${i+1}</span><span class="d" style="--c:${U[c.u].c}"></span><span class="nm"><b>${esc(c.n)}</b><small>${esc(c.m)} · ${esc(U[c.u].name)}</small></span><span class="bar"><span style="width:${(score(c)/top*100).toFixed(1)}%"></span></span><span class="sc">${Math.round(score(c))}</span></button></li>`).join("");
+  $("#more").textContent=S.all?"Show top 12":`Show all ${r.length}`;
+  $("#more").hidden=r.length<=12;
+}
+$("#rank").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)select(b.dataset.id,true)});
+$("#more").addEventListener("click",()=>{S.all=!S.all;drawRank()});
+addEventListener("claude:export",e=>e.detail.setRows("#rank",ranked().map((c,i)=>({Rank:String(i+1),Name:c.n,"Other side":c.m,Universe:U[c.u].name,Kind:T[c.t].name,Score:String(Math.round(score(c))),Verdict:c.v}))));
+
+/* ---------- dossier ---------- */
+const pick=$("#pick");
+pick.innerHTML=Object.entries(U).map(([k,u])=>`<optgroup label="${esc(u.name)}">${C.filter(c=>c.u===k).map(c=>`<option value="${c.id}">${esc(c.n)} / ${esc(c.m)}</option>`).join("")}</optgroup>`).join("");
+pick.addEventListener("change",()=>select(pick.value,false));
+function step(d){const r=ranked().filter(vis);let i=r.findIndex(c=>c.id===S.sel);if(i<0)i=0;const n=r[(i+d+r.length)%r.length];if(n)select(n.id,false)}
+$("#prev").addEventListener("click",()=>step(-1));
+$("#next").addEventListener("click",()=>step(1));
+function drawDossier(){
+  const c=byId[S.sel];if(!c)return;const u=U[c.u],r=ranked(),rk=r.findIndex(x=>x.id===c.id)+1;
+  pick.value=c.id;
+  $("#d-title").textContent=c.n;
+  $("#dos").innerHTML=`<div class="side l"><small>The light · ${esc(u.name)}</small><h3>${esc(c.n)}</h3><p>${esc(c.l)}</p><h4>The case for</h4><p>${esc(c.fo)}</p></div><div class="side d"><small>The shadow · ${esc(T[c.t].name)}</small><h3>${esc(c.m)}</h3><p>${esc(c.d)}</p><h4>The case against</h4><p>${esc(c.ag)}</p></div>`;
+  const st=[["Methods",c.x,"how dirty"],["Cause",c.y,"for others"],["Tragedy",c.tr],["Relatability",c.rl],["Split",c.sp]];
+  $("#verdict").innerHTML=`<div><p class="vq">${esc(c.v)}</p><div class="badge"><b>#${rk}</b><span>of ${C.length} on the index, with today's weights<br>Score ${Math.round(score(c))} · ${esc(u.sub)}</span></div></div><div class="stats">${st.map(([n,v])=>`<div class="stat"><span>${n}</span><span class="t"><span style="width:${v}%"></span></span><em>${v}</em></div>`).join("")}</div>`;
+  $("#moments").innerHTML=c.mo.map(([t,v,n])=>`<div class="mrow"><div><b>${esc(t)}</b><small>${esc(n)}</small></div><div class="track" role="img" aria-label="${v<0?"Light":"Dark"} ${Math.abs(v)}">${v<0?`<span class="lt" style="width:${-v/2}%"></span>`:v>0?`<span class="dk" style="width:${v/2}%"></span>`:""}</div></div>`).join("");
+}
+
+/* ---------- web ---------- */
+const web=$("#web");
+const ukeys=Object.keys(U);
+const nodes=C.map((c,i)=>{const k=ukeys.indexOf(c.u),a=k/ukeys.length*Math.PI*2;return{c,cx:Math.cos(a)*.34,cy:Math.sin(a)*.34,x:Math.cos(a)*.34+Math.sin(i*12.9898)*.05,y:Math.sin(a)*.34+Math.cos(i*78.233)*.05,vx:0,vy:0}});
+const nI=Object.fromEntries(nodes.map((n,i)=>[n.c.id,i]));
+const edges=LK.filter(([a,b])=>a in nI&&b in nI).map(([a,b,k])=>({a:nI[a],b:nI[b],k}));
+(function layout(){
+  for(let it=0;it<420;it++){
+    const cool=1-it/420;
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy;if(d2<1e-5){dx=.01;dy=.01;d2=2e-4}
+      const f=.0006/d2,d=Math.sqrt(d2);A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f;
+    }
+    edges.forEach(e=>{const A=nodes[e.a],B=nodes[e.b],dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||.001,L=e.k==="parallel"?.42:.13,k=e.k==="parallel"?.004:.03,f=(d-L)*k;A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f});
+    nodes.forEach(n=>{n.vx+=(n.cx-n.x)*.012;n.vy+=(n.cy-n.y)*.012;n.vx*=.82;n.vy*=.82;const m=.03*cool+.002;n.vx=Math.max(-m,Math.min(m,n.vx));n.vy=Math.max(-m,Math.min(m,n.vy));n.x+=n.vx;n.y+=n.vy});
+  }
+  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  nodes.forEach(n=>{n.nx=(n.x-x0)/(x1-x0||1);n.ny=(n.y-y0)/(y1-y0||1)});
+})();
+const EST={foil:'stroke="var(--red)" stroke-width="2.2"',bond:'stroke="var(--ink)" stroke-width="1.6" stroke-opacity=".55"',mentor:'stroke="var(--sky)" stroke-width="2.2"',betrayal:'stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"',parallel:'stroke="#8a8a92" stroke-width="1.6" stroke-dasharray="2 4"'};
+const EN={foil:"Foils",bond:"Bonds",mentor:"Mentors",betrayal:"Betrayals",parallel:"Parallels"};
+const ESW={foil:'<svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#e0182d" stroke-width="2.5"/></svg>',bond:'<svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#888" stroke-width="2"/></svg>',mentor:'<svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#4f8cff" stroke-width="2.5"/></svg>',betrayal:'<svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#e0182d" stroke-width="2.5" stroke-dasharray="5 3"/></svg>',parallel:'<svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#888" stroke-width="2" stroke-dasharray="2 3"/></svg>'};
+function drawWebCtl(){$("#webctl").innerHTML=Object.keys(EN).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.web[k]}" title="${esc(LN[k])}">${ESW[k]}${EN[k]}</button>`).join("")}
+$("#webctl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;S.web[b.dataset.k]=S.web[b.dataset.k]?0:1;drawWebCtl();drawWeb()});
+function drawWeb(){
+  const W=web.clientWidth||800,H=Math.round(Math.max(440,Math.min(W*.82,680)));
+  web.setAttribute("viewBox",`0 0 ${W} ${H}`);web.style.height=H+"px";
+  const pad=44,X=n=>pad+n.nx*(W-2*pad),Y=n=>pad+n.ny*(H-2*pad);
+  const sel=nI[S.sel],near=new Set([sel]);
+  const es=edges.filter(e=>S.web[e.k]);
+  es.forEach(e=>{if(e.a===sel)near.add(e.b);if(e.b===sel)near.add(e.a)});
+  let s=es.map(e=>{const on=e.a===sel||e.b===sel;return`<line x1="${X(nodes[e.a])}" y1="${Y(nodes[e.a])}" x2="${X(nodes[e.b])}" y2="${Y(nodes[e.b])}" ${EST[e.k]} class="${on?"":"dim"}"/>`}).join("");
+  s+=nodes.map((n,i)=>{const c=n.c,on=near.has(i),x=X(n),y=Y(n),r=i===sel?10:7;
+    return`<g data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}" class="${on?"":"dim"}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/>${i===sel?`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="var(--red)" stroke-width="3"/>`:""}<circle cx="${x}" cy="${y}" r="${r}" fill="${c.t==="heart"?"var(--card)":U[c.u].c}" stroke="${U[c.u].c}" stroke-width="${c.t==="heart"?3:1}"/><text x="${x}" y="${y+r+15}" text-anchor="middle" style="${i===sel?"font-weight:700":""}">${esc(lab(c))}</text></g>`}).join("");
+  s+=ukeys.map(k=>{const ns=nodes.filter(n=>n.c.u===k);const cx=ns.reduce((a,n)=>a+X(n),0)/ns.length,top=Math.min(...ns.map(Y));return`<text class="ul" x="${cx}" y="${Math.max(20,top-16)}" text-anchor="middle" style="fill:${U[k].c}">${esc(U[k].name)}</text>`}).join("");
+  web.innerHTML=s;
+  const c=byId[S.sel],groups={};
+  es.forEach(e=>{let o=null;if(e.a===sel)o=e.b;else if(e.b===sel)o=e.a;if(o!==null)(groups[e.k]=groups[e.k]||[]).push(nodes[o].c)});
+  $("#conn").innerHTML=`<h3>${esc(lab(c))}</h3><p style="color:var(--mute)">${esc(c.n)} / ${esc(c.m)} · ${esc(U[c.u].name)}</p><ul>${Object.keys(EN).filter(k=>groups[k]).map(k=>`<li><b>${esc(LN[k])}</b>${groups[k].map(o=>`<button data-id="${o.id}">${esc(o.n)}</button>`).join(", ")}</li>`).join("")||"<li>No visible links. Turn a link type back on.</li>"}</ul><button class="btn solid" id="todos">Open dossier</button>`;
+}
+web.addEventListener("click",e=>{const g=e.target.closest("[data-id]");if(g)select(g.dataset.id,false)});
+web.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("[data-id]");if(g){e.preventDefault();select(g.dataset.id,false)}}});
+$("#conn").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){select(b.dataset.id,false);return}if(e.target.id==="todos")$("#dossier").scrollIntoView()});
+
+/* ---------- quiz ---------- */
+function drawQuiz(){
+  const i=S.qa.length,box=$("#quiz");
+  if(i<Q.length){
+    const q=Q[i];
+    box.innerHTML=`<div class="qmeta"><span>Question ${i+1} of ${Q.length}</span><span>From ${esc(q.from)}</span></div><div class="prog"><span style="width:${i/Q.length*100}%"></span></div><p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-o="${j}">${esc(o[0])}</button>`).join("")}</div>${i?'<div class="qrow"><button class="btn" id="qback">Back</button></div>':""}`;
+    return;
+  }
+  const y=youPos(),near=C.map(c=>({c,d:Math.hypot(c.x-y.x,c.y-y.y)})).sort((a,b)=>a.d-b.d).slice(0,3);
+  const quad=y.x<50?(y.y>=50?"a hero":"a lost soul"):(y.y>=50?"a justified sinner":"a villain");
+  box.innerHTML=`<div class="res"><div><p style="color:var(--mute);margin:18px 0 4px">You are</p><p class="big">${quad}</p><p style="margin-top:10px">Methods ${Math.round(y.x)} · Cause ${Math.round(y.y)}. Your red marker is now on the moral map.</p><div class="qrow"><a class="btn red" href="#map-sec" style="text-decoration:none;display:inline-flex;align-items:center">See yourself on the map</a><button class="btn" id="qre">Take it again</button></div></div><div><p style="color:var(--mute);margin:18px 0 8px">Closest to you</p><ul class="near">${near.map(({c})=>`<li><button data-id="${c.id}"><i style="--c:${U[c.u].c}"></i><span><strong>${esc(c.n)}</strong> / ${esc(c.m)}<small>${esc(c.v)}</small></span></button></li>`).join("")}</ul></div></div>`;
+}
+$("#quiz").addEventListener("click",e=>{
+  const o=e.target.closest("[data-o]");
+  if(o){const q=Q[S.qa.length],a=q.o[+o.dataset.o];S.qa.push([a[1],a[2]]);drawQuiz();if(S.qa.length===Q.length){drawMap()}snap();return}
+  if(e.target.id==="qback"){S.qa.pop();drawQuiz();snap();return}
+  if(e.target.id==="qre"){S.qa=[];drawQuiz();drawMap();snap();return}
+  const b=e.target.closest("[data-id]");if(b)select(b.dataset.id,true);
+});
+
+/* ---------- glue ---------- */
+function snap(){}
+function select(id,scroll){
+  if(!byId[id])return;S.sel=id;
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  drawMap();drawDossier();drawWeb();
+  if(scroll)$("#dossier").scrollIntoView();
+}
+function refresh(fromWeights){drawFilters();drawMap();drawTop3();drawRank();drawDossier();if(!fromWeights)drawWeb()}
+function start(d){
+  if(d&&typeof d==="object"&&d.w)S={...S,...d};
+  const h=location.hash.slice(1);if(byId[h])S.sel=h;
+  drawSliders();drawWebCtl();refresh();drawQuiz();
+  const ro=new ResizeObserver(()=>{drawMap();drawWeb()});ro.observe(map);ro.observe(web);
+  if(byId[h])setTimeout(()=>$("#dossier").scrollIntoView(),50);
+}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(byId[h]&&h!==S.sel)select(h,true)});
+if(hot&&hot.snapshot)hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data?hot.data:{});
+}
+</script>
+</body>
+</html>

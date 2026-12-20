@@ -1,0 +1,76 @@
+import { useEffect, useState, type CSSProperties } from 'react';
+import { BY_ID, UNIVERSES } from '../data/characters';
+
+/**
+ * Images are optional everywhere: each lookup tries a list of paths (relative to public/, no extension)
+ * and settles on the first that loads, or null. Missing art falls back to monograms and theme visuals.
+ *
+ *   characters/<id>        full portrait
+ *   characters/face/<id>   square face crop for round tokens
+ *   characters/hero/<id>-face|-mask   aligned crops for the split portrait
+ *   moments/<id>-<n>       a still for moment n (1-based)
+ *   backdrops/<universe>   a wide scene for the universe theme
+ */
+const EXT = ['webp', 'jpg', 'png'];
+const cache = new Map<string, string | null>();
+const pending = new Map<string, Promise<string | null>>();
+
+function probe(path: string): Promise<string | null> {
+  if (cache.has(path)) return Promise.resolve(cache.get(path)!);
+  if (!pending.has(path)) {
+    const tryExt = (i: number): Promise<string | null> =>
+      i >= EXT.length
+        ? Promise.resolve(null)
+        : new Promise((res) => {
+            const url = `${import.meta.env.BASE_URL}${path}.${EXT[i]}`;
+            const img = new Image();
+            img.onload = () => res(url);
+            img.onerror = () => res(tryExt(i + 1));
+            img.src = url;
+          });
+    // Only hits are remembered, so art added while the page is open still turns up on the next lookup.
+    pending.set(path, tryExt(0).then((u) => { if (u) cache.set(path, u); else pending.delete(path); return u; }));
+  }
+  return pending.get(path)!;
+}
+
+const known = (paths: string[]) => paths.map((k) => cache.get(k)).find(Boolean) ?? null;
+
+/** First image in the list that exists. */
+export function useImg(...paths: string[]): string | null {
+  const key = paths.join('|');
+  const [state, setState] = useState<{ key: string; url: string | null }>({ key, url: known(paths) });
+  useEffect(() => {
+    let live = true;
+    const list = key.split('|');
+    const next = (i: number): Promise<string | null> =>
+      i >= list.length ? Promise.resolve(null) : probe(list[i]).then((u) => u ?? next(i + 1));
+    next(0).then((url) => live && setState({ key, url }));
+    return () => { live = false; };
+  }, [key]);
+  return state.key === key ? state.url : known(paths);
+}
+
+const CHAIN = {
+  full: (id: string) => [`characters/${id}`],
+  face: (id: string) => [`characters/face/${id}`, `characters/${id}`],
+  heroFace: (id: string) => [`characters/hero/${id}-face`, `characters/${id}`],
+  heroMask: (id: string) => [`characters/hero/${id}-mask`, `characters/hero/${id}-face`, `characters/${id}`],
+};
+
+export const useArt = (id: string, kind: keyof typeof CHAIN = 'full') => useImg(...CHAIN[kind](id));
+
+export const initials = (name: string) =>
+  name.replace(/^(Prince|Princess|Count|Darth|Mr\.|Lord|The)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('');
+
+/** Round face for HTML contexts. */
+export function Portrait({ id, className = '', alt = true }: { id: string; className?: string; alt?: boolean }) {
+  const c = BY_ID[id];
+  const url = useArt(id, 'face');
+  const col = UNIVERSES[c.universe].color;
+  return (
+    <div className={`portrait ${className}`} style={{ '--c': col } as CSSProperties} role="img" aria-label={alt ? c.face : undefined}>
+      {url ? <img src={url} alt="" draggable={false} /> : <span className="mono">{initials(c.face)}</span>}
+    </div>
+  );
+}

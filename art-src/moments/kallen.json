@@ -1,0 +1,10 @@
+[
+  {"file": "portraits/kallen.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Kallen_Stadtfeld.png", "source": "Code Geass R1", "shows": "Kallen in her Ashford Academy uniform", "match": "character"},
+  {"file": "portraits/kallen-mask.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Kallen_Kozuki.jpg", "source": "Code Geass", "shows": "Kallen in pilot suit and headband in the Guren cockpit", "match": "character"},
+  {"file": "moments/kallen-1.webp", "wiki": "https://codegeass.fandom.com/wiki/File:The_False_Classmate.png", "source": "Code Geass R1, Stage 3 'The False Classmate'", "shows": "Kallen with classmates at Ashford Academy", "match": "exact"},
+  {"file": "moments/kallen-2.webp", "wiki": "https://codegeass.fandom.com/wiki/File:The_Black_Knights.jpg", "source": "Code Geass R1", "shows": "Zero and the assembled Black Knights", "match": "close"},
+  {"file": "moments/kallen-3.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Kallen_mother.png", "source": "Code Geass R1, Stage 10 'Guren Dances'", "shows": "Kallen's mother under Refrain", "match": "exact"},
+  {"file": "moments/kallen-4.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Kallen_shocked.png", "source": "Code Geass R1", "shows": "Kallen in her pilot suit, shocked, holding a gun", "match": "close"},
+  {"file": "moments/kallen-5.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Betrayal.JPG", "source": "Code Geass R2, Turn 19 'Betrayal'", "shows": "Zero in the spotlight as the Black Knights turn on him", "match": "exact"},
+  {"file": "moments/kallen-6.webp", "wiki": "https://codegeass.fandom.com/wiki/File:Lancelot_Albion_Vs._Guren_Flight_SEITEN_Japan.JPG", "source": "Code Geass R2, final battle", "shows": "Guren SEITEN versus Lancelot Albion", "match": "exact"}
+]

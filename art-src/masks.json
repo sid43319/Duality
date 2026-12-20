@@ -1,0 +1,50 @@
+[
+ {
+  "file": "zuko-face.webp",
+  "wiki": "(main portrait)",
+  "source": "public/characters/zuko.webp",
+  "shows": "Zuko; letterbox border trimmed, top padded"
+ },
+ {
+  "file": "zuko-mask.webp",
+  "wiki": "avatar.fandom.com",
+  "source": "https://static.wikia.nocookie.net/avatar/images/6/67/Blue_Spirit.png",
+  "shows": "The Blue Spirit, mask on (Avatar: The Last Airbender, 'The Blue Spirit'); brightened"
+ },
+ {
+  "file": "azula-face.webp",
+  "wiki": "(main portrait)",
+  "source": "public/characters/azula.webp",
+  "shows": "Azula; top padded to remove band"
+ },
+ {
+  "file": "azula-mask.webp",
+  "wiki": "avatar.fandom.com",
+  "source": "https://static.wikia.nocookie.net/avatar/images/a/ae/Azula%27s_vision.png",
+  "shows": "Azula unravelling, hacked hair (Sozin's Comet); right edge padded"
+ },
+ {
+  "file": "eddie-face.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/1/1e/Eddie_lashes_out.png",
+  "shows": "Eddie Brock unmasked (The Spectacular Spider-Man)"
+ },
+ {
+  "file": "eddie-mask.webp",
+  "wiki": "(main portrait)",
+  "source": "public/characters/eddie.webp",
+  "shows": "Venom; top padded"
+ },
+ {
+  "file": "kushida-face.webp",
+  "wiki": "(main portrait)",
+  "source": "public/characters/kushida.webp",
+  "shows": "Kushida; glitch bands left of silhouette blacked out"
+ },
+ {
+  "file": "kushida-mask.webp",
+  "wiki": "you-zitsu.fandom.com",
+  "source": "https://static.wikia.nocookie.net/youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e/images/2/2d/LN_Vol_01-10.jpg",
+  "shows": "Kushida's true, cold face (LN vol. 1 illustration); cropped, rotated 18deg upright"
+ }
+]

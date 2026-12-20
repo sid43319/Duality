@@ -1,0 +1,10 @@
+[
+ {"file": "obiwan.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/c/c5/ObiSWC.png", "shows": "Obi-Wan Kenobi (Ewan McGregor), Revenge of the Sith era headshot", "match": "character"},
+ {"file": "obiwan-mask.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/4/4e/ObiWanHS-SWE.jpg", "shows": "Ben Kenobi (Alec Guinness), A New Hope headshot", "match": "character"},
+ {"file": "obiwan-1.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/5/55/FuneralOfQuiGonJinn-TPM.png", "shows": "Qui-Gon Jinn's funeral pyre on Naboo, The Phantom Menace", "match": "close"},
+ {"file": "obiwan-2.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/6/6e/DeceptionFuneral.png", "shows": "Jedi mourning at Obi-Wan's faked funeral, TCW S4 'Deception'", "match": "exact"},
+ {"file": "obiwan-3.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/9/9f/HoldMeObiWanKenobi-TL.png", "shows": "Obi-Wan holding the dying Satine, TCW S5 'The Lawless'", "match": "exact"},
+ {"file": "obiwan-4.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/f/f6/ObiWanHighGround-RotS.png", "shows": "Obi-Wan on the high ground above Anakin on Mustafar, Revenge of the Sith", "match": "close"},
+ {"file": "obiwan-5.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/9/92/Lukesaberanh.png", "shows": "Ben gives Luke his father's lightsaber in his hut, A New Hope", "match": "exact"},
+ {"file": "obiwan-6.webp", "wiki": "starwars.fandom.com", "source": "https://static.wikia.nocookie.net/starwars/images/5/5c/Obiwanvaderanhduel.png", "shows": "Ben Kenobi duels Darth Vader on the Death Star, A New Hope", "match": "exact"}
+]
