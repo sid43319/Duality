@@ -46,7 +46,20 @@ export default function App() {
         : id
         ? <CharacterPage key={id} id={id} profiles={PROFILES} avg={AVG} ranks={AXIS_RANK} open={open} />
         : <Home profiles={PROFILES} order={ORDER} open={open} />}
-      <footer className="foot"><p>An unofficial, non-commercial fan project. Characters and images belong to their creators.</p></footer>
+      <footer className="foot">
+        <div className="foot-in">
+          <div className="foot-brand">
+            <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
+            <p>The moral map of fiction's split souls.</p>
+          </div>
+          <nav className="foot-nav" aria-label="Footer">
+            <a href="#/">The map</a>
+            <a href="#/quiz">Take the test</a>
+            <a href={`${import.meta.env.BASE_URL}characters/CREDITS.md`} target="_blank" rel="noreferrer">Image credits</a>
+          </nav>
+        </div>
+        <p className="foot-fine">An unofficial, non-commercial fan project. Characters, names and images belong to their creators and rights holders.</p>
+      </footer>
     </>
   );
 }

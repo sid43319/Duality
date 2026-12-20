@@ -12,22 +12,39 @@ function Stars({ n = 140, gold = false }: { n?: number; gold?: boolean }) {
     <>
       {Array.from({ length: n }, (_, i) => {
         const x = r() * 1600, y = r() * 900, s = r();
+        const tw = i % 7 === 0 ? 'tw' : undefined;
         return gold && s > 0.86
-          ? <path key={i} d={`M${x},${y - 6}L${x + 1.4},${y - 1.4}L${x + 6},${y}L${x + 1.4},${y + 1.4}L${x},${y + 6}L${x - 1.4},${y + 1.4}L${x - 6},${y}L${x - 1.4},${y - 1.4}Z`} fill="#f4d58d" opacity=".55" />
-          : <circle key={i} cx={x} cy={y} r={s * 1.4 + 0.3} fill={gold ? '#f4d58d' : '#fff'} opacity={0.15 + s * 0.5} />;
+          ? <path key={i} className="tw" style={{ animationDelay: `${-s * 4}s` }} d={`M${x},${y - 6}L${x + 1.4},${y - 1.4}L${x + 6},${y}L${x + 1.4},${y + 1.4}L${x},${y + 6}L${x - 1.4},${y + 1.4}L${x - 6},${y}L${x - 1.4},${y - 1.4}Z`} fill="#f4d58d" opacity=".55" />
+          : <circle key={i} className={tw} style={tw && { animationDelay: `${-s * 4}s` }} cx={x} cy={y} r={s * 1.4 + 0.3} fill={gold ? '#f4d58d' : '#fff'} opacity={0.15 + s * 0.5} />;
       })}
     </>
   );
 }
 
+/** Slanted rain. Drawn twice, one sheet above the other, so the falling loop never shows a seam. */
 function Rain({ color, n = 90 }: { color: string; n?: number }) {
   const r = rng(11);
+  const sheet = Array.from({ length: n }, (_, i) => {
+    const x = r() * 1900, y = r() * 900, l = 30 + r() * 70;
+    return <line key={i} x1={x} y1={y} x2={x - l * 0.28} y2={y + l} strokeWidth={0.6 + r() * 1.2} opacity={0.12 + r() * 0.3} />;
+  });
   return (
-    <g stroke={color} strokeLinecap="round">
-      {Array.from({ length: n }, (_, i) => {
-        const x = r() * 1700, y = r() * 900, l = 30 + r() * 70;
-        return <line key={i} x1={x} y1={y} x2={x - l * 0.28} y2={y + l} strokeWidth={0.6 + r() * 1.2} opacity={0.12 + r() * 0.3} />;
-      })}
+    <g stroke={color} strokeLinecap="round" className="rain">
+      <g>{sheet}</g>
+      <g transform="translate(252,-900)">{sheet}</g>
+    </g>
+  );
+}
+
+/** Rising sparks for the fire nation. */
+function Embers({ color, n = 34 }: { color: string; n?: number }) {
+  const r = rng(29);
+  return (
+    <g className="embers">
+      {Array.from({ length: n }, (_, i) => (
+        <circle key={i} cx={700 + r() * 900} cy={520 + r() * 420} r={1 + r() * 2.6} fill={color}
+          style={{ animationDelay: `${-r() * 9}s`, animationDuration: `${6 + r() * 6}s` } as CSSProperties} />
+      ))}
     </g>
   );
 }
@@ -59,7 +76,7 @@ const MOTIFS: Record<UniverseId, ReactNode> = {
   cg: (
     <>
       <defs><pattern id="chess" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#fff" opacity=".045" /><rect x="60" y="60" width="60" height="60" fill="#fff" opacity=".045" /></pattern></defs>
-      <rect width="1600" height="900" fill="url(#chess)" transform="skewX(-12)" />
+      <g className="drift"><rect x="-240" width="2080" height="1020" fill="url(#chess)" transform="skewX(-12)" /></g>
     </>
   ),
   sw: <Stars />,
@@ -90,14 +107,22 @@ const MOTIFS: Record<UniverseId, ReactNode> = {
   ),
 };
 
-/** The universe's scene and motif, behind whatever sits on top. */
-export function Backdrop({ u, strength = 1, children }: { u: UniverseId; strength?: number; children?: ReactNode }) {
+/**
+ * The universe's scene and motif, behind whatever sits on top.
+ * `cine` adds the character-page treatment: scroll parallax, a vignette and gently moving motifs.
+ */
+export function Backdrop({ u, strength = 1, cine = false, children }: { u: UniverseId; strength?: number; cine?: boolean; children?: ReactNode }) {
   const scene = useImg(`backdrops/${u}`);
   return (
-    <div className={`backdrop u-${u}`} style={{ '--c': UNIVERSES[u].color, '--k': strength } as CSSProperties}>
+    <div className={`backdrop u-${u}${cine ? ' cine' : ''}`} style={{ '--c': UNIVERSES[u].color, '--k': strength } as CSSProperties}>
       {scene && <img className="scene" src={scene} alt="" />}
-      <svg className="motif" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden>{MOTIFS[u]}</svg>
+      <svg className="motif" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        {MOTIFS[u]}
+        {cine && u === 'atla' && <Embers color="#ffb066" />}
+        {cine && u === 'hp' && <Embers color="#f4d58d" n={20} />}
+      </svg>
       <div className="veil" />
+      {cine && <div className="vignette" />}
       {children}
     </div>
   );

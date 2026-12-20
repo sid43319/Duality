@@ -35,7 +35,18 @@ MAIN = {
 # Extra images in art-src/: (centre x, centre y, face width as a fraction of image width).
 # '<id>-mask' fills the right half. '<id>-face' fills the left half, and then the main
 # portrait (already the masked self) moves to the right half.
+MASK_SOURCES = {
+    'fisk': 'fisk-mask.png',
+    'frank': 'frank-mask.jpg',
+    'dumbledore': 'dumbledore-mask.jpg',
+    'snape': 'moments/snape-4.webp',
+}
+
 EXTRA = {
+    'fisk-mask': (.502, .331, .227),
+    'frank-mask': (.659, .153, .145),
+    'dumbledore-mask': (.449, .246, .236),
+    'snape-mask': (.561, .222, .12),
     'lelouch-mask':   (.50, .42, .26),   # Zero
     'anakin-mask':    (.54, .47, .25),  # Vader, Battlefront II
     'suzaku-mask':    (.71, .30, .15),   # Knight of Zero
@@ -87,7 +98,7 @@ for cid in CROPS:
     face = EXTRA.get(f'{cid}-face'); mask = EXTRA.get(f'{cid}-mask')
     left = place(load(os.path.join(ROOT, 'art-src', f'{cid}-face.webp')), *face) if face else main_portrait(cid)
     left.save(os.path.join(out, f'{cid}-face.webp'), quality=82)
-    right = (place(load(os.path.join(ROOT, 'art-src', f'{cid}-mask.webp')), *mask) if mask
+    right = (place(load(os.path.join(ROOT, 'art-src', MASK_SOURCES.get(cid, f'{cid}-mask.webp'))), *mask) if mask
              else main_portrait(cid) if face else None)
     if right: right.save(os.path.join(out, f'{cid}-mask.webp'), quality=82)
 print(len(os.listdir(out)), 'hero images')

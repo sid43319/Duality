@@ -1,14 +1,14 @@
 import type { Character, Lens, Moment, Universe, UniverseId } from '../types';
 
 export const UNIVERSES: Record<UniverseId, Universe> = {
-  cg: { name: 'Code Geass', sub: 'Lelouch of the Rebellion', color: '#d0339a' },
-  sw: { name: 'Star Wars', sub: 'Episodes I–VI & The Clone Wars', color: '#3b8fe8' },
-  atla: { name: 'Avatar', sub: 'The Last Airbender', color: '#f07f1a' },
-  bat: { name: 'Batman', sub: 'DC, incl. the Telltale series', color: '#e8b917' },
-  dd: { name: 'Daredevil', sub: 'Netflix series', color: '#c0234e' },
-  spider: { name: 'Spider-Man', sub: 'The Spectacular Spider-Man', color: '#e5322d' },
-  hp: { name: 'Harry Potter', sub: 'Books & films', color: '#1fb3a8' },
-  cote: { name: 'Classroom of the Elite', sub: 'Anime & light novels', color: '#8b6cf0' },
+  cg: { name: 'Code Geass', sub: 'Lelouch of the Rebellion', color: '#d0339a', medium: 'Anime series', kind: 'Anime' },
+  sw: { name: 'Star Wars', sub: 'Episodes I–VI & The Clone Wars', color: '#3b8fe8', medium: 'Films & animated series', kind: 'Film' },
+  atla: { name: 'Avatar', sub: 'The Last Airbender', color: '#f07f1a', medium: 'Animated series', kind: 'Animated' },
+  bat: { name: 'Batman', sub: 'DC, incl. the Telltale series', color: '#e8b917', medium: 'Video game (Telltale) & comics', kind: 'Game' },
+  dd: { name: 'Daredevil', sub: 'Netflix series', color: '#c0234e', medium: 'Live-action TV series', kind: 'TV' },
+  spider: { name: 'Spider-Man', sub: 'The Spectacular Spider-Man', color: '#e5322d', medium: 'Animated series', kind: 'Animated' },
+  hp: { name: 'Harry Potter', sub: 'Books & films', color: '#1fb3a8', medium: 'Books & films', kind: 'Books' },
+  cote: { name: 'Classroom of the Elite', sub: 'Anime & light novels', color: '#8b6cf0', medium: 'Anime & light novels', kind: 'Anime' },
 };
 
 type Nums = [means: number, ends: number, pressure: number, cost: number, impact: Moment['impact']];

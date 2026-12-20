@@ -1,21 +1,19 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
-import { AXES, LENS_INFO, fingerprint, lensVerdict, nearest, verdict, type AxisKey, type Profile } from '../model';
+import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
+import { nearest, type AxisKey, type Profile } from '../model';
 import { MoralMap } from './MoralMap';
 import { Portrait, initials, useArt } from './Portrait';
-import { Radar } from './Radar';
+import { Fingerprint } from './Fingerprint';
 import { MomentCard, Trajectory } from './Story';
 import { Backdrop } from './Theme';
 
-const LENS_KEYS = ['util', 'duty', 'virtue'] as const;
-
-function SplitPortrait({ id }: { id: string }) {
+function SplitPortrait({ id, mini = false }: { id: string; mini?: boolean }) {
   const c = BY_ID[id];
   const faceArt = useArt(id, 'heroFace');
   const maskArt = useArt(id, 'heroMask');
   const own = !!maskArt && maskArt !== faceArt;
   return (
-    <div className="split-portrait">
+    <div className={`split-portrait${mini ? ' mini' : ''}`}>
       {faceArt ? (
         <>
           <img className="half light" src={faceArt} alt="" />
@@ -25,7 +23,48 @@ function SplitPortrait({ id }: { id: string }) {
         <div className="half mono-art"><span>{initials(c.face)}</span></div>
       )}
       <div className="seam-line" />
+      {!mini && <><span className="sp-tag l">The face</span><span className="sp-tag r">The mask</span></>}
     </div>
+  );
+}
+
+/** A kindred character: their split portrait, who they are, and how close a match. */
+function SoulCard({ id, match, rank, archetype, onOpen }: { id: string; match: number; rank: number; archetype: string; onOpen: () => void }) {
+  const k = BY_ID[id];
+  const uu = UNIVERSES[k.universe];
+  return (
+    <button className="soul" onClick={onOpen} style={{ '--c': uu.color, '--d': `${rank * 0.08}s` } as CSSProperties} aria-label={`${k.face}, ${match}% match`}>
+      <div className="soul-art">
+        <SplitPortrait id={id} mini />
+        <span className="soul-rank">{String(rank + 1).padStart(2, '0')}</span>
+        <span className="soul-arch">{archetype}</span>
+      </div>
+      <div className="soul-body">
+        <small className="soul-uni">{uu.name} <i>{uu.medium}</i></small>
+        <b>{k.face}</b>
+        <span className="soul-mask"><i>The mask</i>{k.mask}</span>
+        <div className="soul-match">
+          <div className="sm-bar"><i style={{ width: `${match}%` }} /></div>
+          <em>{match}%<small>match</small></em>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+/** The previous or next character's file, as a wide cinematic link. */
+function NextFile({ id, dir, onOpen }: { id: string; dir: 'prev' | 'next'; onOpen: () => void }) {
+  const k = BY_ID[id];
+  const art = useArt(id, dir === 'prev' ? 'heroFace' : 'heroMask');
+  return (
+    <button className={`nf ${dir}`} onClick={onOpen} style={{ '--c': UNIVERSES[k.universe].color } as CSSProperties}>
+      {art && <img src={art} alt="" />}
+      <span className="nf-txt">
+        <small>{dir === 'prev' ? '← Previous file' : 'Next file →'}</small>
+        <b>{k.face}</b>
+        <span>{UNIVERSES[k.universe].name}</span>
+      </span>
+    </button>
   );
 }
 
@@ -39,7 +78,6 @@ export function CharacterPage({ id, profiles, avg, ranks, open }: {
   const c = BY_ID[id];
   const p = profiles[id];
   const u = UNIVERSES[c.universe];
-  const f = fingerprint(p);
   const n = c.moments.length;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -74,67 +112,45 @@ export function CharacterPage({ id, profiles, avg, ranks, open }: {
         <button className="back" onClick={() => open(null)}>← The map</button>
         <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
         <div className="pn">
-          <button onClick={() => open(prev.id)} aria-label={`Previous: ${prev.face}`}><Portrait id={prev.id} className="xs" alt={false} /></button>
-          <button onClick={() => open(next.id)} aria-label={`Next: ${next.face}`}><Portrait id={next.id} className="xs" alt={false} /></button>
+          <button onClick={() => open(prev.id)} aria-label={`Previous: ${prev.face}`} title={prev.face}><Portrait id={prev.id} className="xs" alt={false} /></button>
+          <button onClick={() => open(next.id)} aria-label={`Next: ${next.face}`} title={next.face}><Portrait id={next.id} className="xs" alt={false} /></button>
         </div>
+        <i className="cnav-progress" aria-hidden />
       </nav>
 
-      <Backdrop u={c.universe}>
+      <Backdrop u={c.universe} cine>
         <header className="chero">
-          <span className="uni-tag">{u.name} <small>{u.sub}</small></span>
+          <div className="hero-top">
+            <span className="chap-mark"><b>I</b>The split</span>
+            <span className="uni-tag"><b>{u.name}</b><i>{u.medium}</i></span>
+          </div>
           <SplitPortrait id={id} />
           <div className="cnames">
             <div className="fn"><small>The face</small><h1>{c.face}</h1></div>
-            <div className="mn"><small>The mask</small><h1>{c.mask}</h1></div>
+            <div className="mn"><small>The mask</small><p className="mname">{c.mask}</p></div>
           </div>
-          <div className="chead">
-            <span className="arch-chip big">{p.archetype.name}</span>
-            <p className="cq">{c.question}</p>
-            <p className="wound"><span>The wound</span>{c.wound}</p>
+          <div className="titlecard">
+            <span className="tc-label">Archetype</span>
+            <p className="tc-arch"><i aria-hidden />{p.archetype.name}<i aria-hidden /></p>
+            <p className="tc-line">{p.archetype.line}</p>
+            <div className="tc-grid">
+              <p className="cq"><span>The question</span>{c.question}</p>
+              <p className="wound"><span>The wound</span>{c.wound}</p>
+            </div>
           </div>
+          <button className="hero-cue" onClick={() => document.querySelector('.cpage main')?.scrollIntoView({ behavior: 'smooth' })}>
+            Open the file <span aria-hidden>↓</span>
+          </button>
         </header>
       </Backdrop>
 
       <main className="wrap">
-        <section className="verdict-sec">
-          <div className="radar-box">
-            <Radar f={f} avg={avg} />
-            <p className="legend"><i className="me" /> {firstName(c)} <i className="av" /> cast average</p>
-          </div>
-          <div className="vbox">
-            <span className="kicker">The verdict</span>
-            <p className="vline">{verdict(c, p)}</p>
-            <div className="axes">
-              {AXES.map((a) => {
-                const rank = ranks[a.key].indexOf(id) + 1;
-                return (
-                  <div key={a.key} className="axis-row">
-                    <div><b>{a.name}</b><small>{a.ask}</small></div>
-                    <div className="abar"><i style={{ width: `${f[a.key]}%` }} /><span className="avg" style={{ left: `${avg[a.key]}%` }} /></div>
-                    <em>{Math.round(f[a.key])}<small>#{rank}</small></em>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="tribunal">
-              {LENS_KEYS.map((k) => {
-                const v = p.lenses[k];
-                return (
-                  <div key={k} className={`judge ${v >= 0.35 ? 'pos' : v <= -0.35 ? 'neg' : 'mid'}`}>
-                    <small>{LENS_INFO[k].name}</small>
-                    <b>{lensVerdict(v)}</b>
-                    <span>{LENS_INFO[k].ask}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <Fingerprint id={id} profiles={profiles} avg={avg} ranks={ranks} />
 
         <section className="story-sec">
           <div className="sec-head">
             <h2>The story</h2>
-            <p>{n} moments that define {firstName(c)}, from light to dark. Pick one, or play them in order.</p>
+            <p>{n} moments that define {c.face}, placed from light (top) to dark (bottom). Pick one, or play them in order.</p>
           </div>
           <Trajectory c={c} step={step} pick={(i) => { setPlaying(false); setStep(i); }} />
           <div className="story-grid">
@@ -143,26 +159,24 @@ export function CharacterPage({ id, profiles, avg, ranks, open }: {
             <div className="inset">
               <span className="kicker">On the map</span>
               <MoralMap profiles={profiles} visible={everyone} focus={id} step={step} onPick={(q) => q !== id && open(q)} solo />
-              <p className="muted">The white dot is {firstName(c)}, the red dot is {c.mask}. Numbers follow the story.</p>
+              <p className="muted">Where {c.face} stands among the whole cast. The trail follows the story, moment by moment.</p>
             </div>
           </div>
         </section>
 
         <section className="close-sec">
-          <div className="sec-head"><h2>Closest souls</h2><p>The characters whose fingerprints are most like {firstName(c)}'s.</p></div>
+          <div className="sec-head"><h2>Kindred souls</h2><p>The characters, from any story, whose moral fingerprints sit closest to {c.face}'s.</p></div>
           <div className="close-grid">
-            {close.map(({ id: q, match }) => {
-              const k = BY_ID[q];
-              return (
-                <button key={q} className="close-card" onClick={() => open(q)} style={{ '--c': UNIVERSES[k.universe].color } as CSSProperties}>
-                  <Portrait id={q} className="lg" alt={false} />
-                  <div><small>{UNIVERSES[k.universe].name}</small><b>{k.mask}</b><span>{k.face}</span></div>
-                  <em>{match}%<small>match</small></em>
-                </button>
-              );
-            })}
+            {close.map(({ id: q, match }, r) => (
+              <SoulCard key={q} id={q} match={match} rank={r} archetype={profiles[q].archetype.name} onOpen={() => open(q)} />
+            ))}
           </div>
         </section>
+
+        <nav className="next-files" aria-label="More characters">
+          <NextFile id={prev.id} dir="prev" onOpen={() => open(prev.id)} />
+          <NextFile id={next.id} dir="next" onOpen={() => open(next.id)} />
+        </nav>
       </main>
     </div>
   );

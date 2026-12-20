@@ -7,6 +7,10 @@ export interface Universe {
   name: string;
   sub: string;
   color: string;
+  /** What kind of story it is, for newcomers: 'Anime', 'Films & animated series', 'Video game'... */
+  medium: string;
+  /** Short tag for chips and labels: 'Anime', 'Film', 'TV', 'Game', 'Books'. */
+  kind: 'Anime' | 'Film' | 'TV' | 'Game' | 'Books' | 'Animated';
 }
 
 /**

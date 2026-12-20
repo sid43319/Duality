@@ -119,12 +119,12 @@ export const describe = (p: Point) =>
 export type AxisKey = 'ruthless' | 'selfless' | 'defensible' | 'split' | 'tragedy' | 'contested';
 
 export const AXES: { key: AxisKey; name: string; ask: string; lo: string; hi: string }[] = [
-  { key: 'ruthless', name: 'Ruthlessness', ask: 'How far will they go?', lo: 'Clean hands', hi: 'Anything goes' },
-  { key: 'selfless', name: 'Selflessness', ask: 'Who is it all for?', lo: 'Themselves', hi: 'Everyone else' },
-  { key: 'defensible', name: 'Defensibility', ask: 'Can their worst acts be defended?', lo: 'Indefensible', hi: 'Fully justified' },
-  { key: 'split', name: 'Split', ask: 'How far apart are the face and the mask?', lo: 'One self', hi: 'Two people' },
-  { key: 'tragedy', name: 'Tragedy', ask: 'How cornered were they, and what did it cost?', lo: 'Free and unscathed', hi: 'Trapped and ruined' },
-  { key: 'contested', name: 'Contested', ask: 'How much do philosophers disagree about them?', lo: 'Settled', hi: 'Endless debate' },
+  { key: 'ruthless', name: 'Ruthlessness', ask: 'How far will they go to get what they want?', lo: 'Clean hands', hi: 'Anything goes' },
+  { key: 'selfless', name: 'Selflessness', ask: 'Who are they really doing it for?', lo: 'Only themselves', hi: 'Everyone else' },
+  { key: 'defensible', name: 'Defensibility', ask: 'When they do wrong, can it be defended?', lo: 'Indefensible', hi: 'Fully justified' },
+  { key: 'split', name: 'Split self', ask: 'How different is the face they show from the self they hide?', lo: 'One self', hi: 'Two people' },
+  { key: 'tragedy', name: 'Tragedy', ask: 'How trapped were they, and what did it cost them?', lo: 'Free, unscathed', hi: 'Trapped, ruined' },
+  { key: 'contested', name: 'Controversy', ask: 'Do the three schools of philosophy agree on them?', lo: 'Everyone agrees', hi: 'Endless debate' },
 ];
 
 export function fingerprint(p: Profile): Record<AxisKey, number> {
@@ -170,3 +170,22 @@ export function nearest(id: string, all: Record<string, Profile>, n = 3): { id: 
     .sort((a, b) => b.match - a.match)
     .slice(0, n);
 }
+
+/* ── Plain-language levels: one shared vocabulary for every trait on the site ── */
+
+/** Five words per trait, one per tier (D, C, B, A, S), so a score reads as a description, not a number. */
+export const LEVELS: Record<AxisKey, [string, string, string, string, string]> = {
+  ruthless: ['Pure', 'Restrained', 'Pragmatic', 'Ruthless', 'Merciless'],
+  selfless: ['Selfish', 'Self-serving', 'Torn', 'Devoted', 'Self-sacrificing'],
+  defensible: ['Indefensible', 'Hard to defend', 'Debatable', 'Defensible', 'Justified'],
+  split: ['Whole', 'Guarded', 'Two-sided', 'Divided', 'Two people'],
+  tragedy: ['Untouched', 'Scarred', 'Burdened', 'Tragic', 'Doomed'],
+  contested: ['Settled', 'Mostly agreed', 'Disputed', 'Divisive', 'Hotly debated'],
+};
+
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
+/** Letter tier for a 0..100 score: S 85+, A 70+, B 50+, C 30+, D below. */
+export const tierOf = (v: number): Tier => (v >= 85 ? 'S' : v >= 70 ? 'A' : v >= 50 ? 'B' : v >= 30 ? 'C' : 'D');
+
+/** The word for a trait score, e.g. level('ruthless', 72) -> 'Ruthless'. */
+export const level = (key: AxisKey, v: number) => LEVELS[key]['DCBAS'.indexOf(tierOf(v))];

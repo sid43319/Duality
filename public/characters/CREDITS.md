@@ -94,8 +94,8 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| ayanokoji-1.webp | Ayanokoji at his desk in the classroom, Season 1 premiere | you-zitsu.fandom.com | Episode_001-033.jpg |
-| ayanokoji-2.webp | Ayanokoji and Horikita in the classroom, Season 1 | you-zitsu.fandom.com | Episode_001-091.jpg |
+| ayanokoji-1.webp | Fifty points, Season 1 | you-zitsu.fandom.com | Episode_002-137.jpg |
+| ayanokoji-2.webp | Horikita, Season 1 finale | you-zitsu.fandom.com | Episode_012-05.jpg |
 | ayanokoji-3.webp | Light-novel illustration of Ayanokoji with Kei Karuizawa (Vol 4); portrait page | you-zitsu.fandom.com | LN_Vol_04-10.jpg |
 | ayanokoji-4.webp | Ayanokoji in cold shadow, Classroom of the Elite season 2 episode 12 | you-zitsu.fandom.com | Episode_112-PV01.jpg |
 | ayanokoji-5.webp | Ayanokoji with Yukimura, Classroom of the Elite season 3 | you-zitsu.fandom.com | Episode_210-PV01.jpg |
@@ -188,7 +188,7 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| joker-1.webp | John Doe at a bar (Telltale S2) | batman.fandom.com | Joker_free.jpg |
+| joker-1.webp | Bruce and John at Arkham Asylum (Telltale S1) | batman.fandom.com | Batman-telltale-ep-4-1.jpg |
 | joker-2.webp | Joker with a gun facing Batman (Telltale S2 finale) | batman.fandom.com | Batman_vs_Joker_(Telltale).jpg |
 | joker-3.webp | Joker grinning in the funhouse (Telltale S2) | batman.fandom.com | Joker-Funhouse-1920x1080-min.jpg |
 | joker-4.webp | Batman carrying the dead Robin, Under the Red Hood | batman.fandom.com | 24.jpg |
@@ -209,7 +209,7 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| kushida-1.webp | Kushida laughing with classmates in class, Season 1 | you-zitsu.fandom.com | Episode_001-030.jpg |
+| kushida-1.webp | Kushida, Season 1 premiere | you-zitsu.fandom.com | Episode_001-040.jpg |
 | kushida-2.webp | Season 1 Episode 3 end card: Kushida glancing back, phone in hand | you-zitsu.fandom.com | Episode_003_End_Card.jpg |
 | kushida-3.webp | Kushida looking shaken among classmates, Season 1 (no anime depiction of her old class) | you-zitsu.fandom.com | Episode_001-134.jpg |
 | kushida-4.webp | Kushida with Horikita in the background, Season 1 | you-zitsu.fandom.com | Episode_002-016.jpg |

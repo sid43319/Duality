@@ -1,0 +1,1 @@
+[John Doe and Bruce Wayne at Arkham Asylum, Batman: The Telltale Series, episode 4](https://static.wikia.nocookie.net/batman/images/d/d6/Batman-telltale-ep-4-1.jpg) via Batman Wiki. Used for joker-1.webp.

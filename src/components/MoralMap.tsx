@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
-import { CHARACTERS, UNIVERSES, firstName } from '../data/characters';
+import { useMemo, type CSSProperties } from 'react';
+import { CHARACTERS, UNIVERSES } from '../data/characters';
 import type { Point, Profile } from '../model';
 import { initials, useArt } from './Portrait';
+import { ArcTags, ArcTrail, arcLayout } from './Arc';
 
 /** Push overlapping tokens apart so every face stays visible. */
 function relax(points: { id: string; x: number; y: number }[], min: number, box: { L: number; R: number; T: number; B: number }, r: number) {
@@ -39,6 +40,40 @@ export function smooth(pts: Point[]) {
   return d;
 }
 
+/** The four corners of the map, named for who lives there. */
+const QUADS = [
+  { name: 'Guardians', line: 'Clean hands, fighting for others', x: 25, y: 75 },
+  { name: 'Justified sinners', line: 'Dirty hands, for a real cause', x: 75, y: 75 },
+  { name: 'Drifters', line: 'Clean hands, out for themselves', x: 25, y: 25 },
+  { name: 'Predators', line: 'Dirty hands, only for themselves', x: 75, y: 25 },
+];
+
+const BY_NAME =Object.fromEntries(CHARACTERS.map((c) => [c.id, c.face]));
+
+/**
+ * Picks a spot for each name (under the face, over it, or one row further out)
+ * so no two names overlap and no name sits on another face. Widths are estimated from the text.
+ */
+function placeLabels(ids: string[], at: Record<string, { x: number; y: number }>, r: number) {
+  type Box = { x0: number; x1: number; y0: number; y1: number };
+  const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const faces: Box[] = ids.map((id) => ({ x0: at[id].x - r - 3, x1: at[id].x + r + 3, y0: at[id].y - r - 3, y1: at[id].y + r + 3 }));
+  const placed: Box[] = [];
+  const out: Record<string, number> = {};
+  // Lowest faces first, so crowded clusters settle from the bottom up.
+  for (const id of [...ids].sort((a, b) => at[b].y - at[a].y)) {
+    const { x, y } = at[id];
+    const half = BY_NAME[id].length * 4.6 + 4;
+    const tries = [y + r + 20, y - r - 10, y + r + 40, y - r - 30, y + r + 60];
+    const box = (base: number): Box => ({ x0: x - half, x1: x + half, y0: base - 15, y1: base + 4 });
+    const ok = (b: Box) => !placed.some((q) => hit(q, b)) && !faces.some((f) => hit(f, b));
+    const best = tries.find((t) => ok(box(t))) ?? tries.reduce((m, t) => (placed.filter((q) => hit(q, box(t))).length < placed.filter((q) => hit(q, box(m))).length ? t : m));
+    placed.push(box(best));
+    out[id] = best;
+  }
+  return out;
+}
+
 function Token({ id, x, y, r, state, label, onPick, onHover }: {
   id: string; x: number; y: number; r: number; state: 'focus' | 'dim' | 'norm'; label: boolean;
   onPick: (id: string) => void; onHover?: (id: string | null) => void;
@@ -52,8 +87,7 @@ function Token({ id, x, y, r, state, label, onPick, onHover }: {
       className={`token ${state}`}
       style={{ transform: `translate(${x}px, ${y}px)` }}
       onClick={() => onPick(id)}
-      onMouseEnter={() => onHover?.(id)}
-      onMouseLeave={() => onHover?.(null)}
+      data-id={id}
       onFocus={() => onHover?.(id)}
       onBlur={() => onHover?.(null)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(id))}
@@ -61,18 +95,24 @@ function Token({ id, x, y, r, state, label, onPick, onHover }: {
       role="link"
       aria-label={`${c.face}, ${c.mask}`}
     >
-      {state === 'focus' && <circle r={r + 10} className="halo" />}
-      <circle r={r + 3} fill={col} />
-      <clipPath id={clip}><circle r={r} /></clipPath>
-      {url ? (
-        <image href={url} x={-r} y={-r} width={r * 2} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
-      ) : (
-        <>
-          <circle r={r} fill="#15151b" />
-          <text className="mono" y={r * 0.3} fontSize={r * 0.82} textAnchor="middle">{initials(c.face)}</text>
-        </>
-      )}
-      {label && <text className="tname" y={r + 20} textAnchor="middle">{c.mask.length <= 13 ? c.mask : firstName(c)}</text>}
+      <g className="tk" style={{ '--c': col } as CSSProperties}>
+        {/* Hover glow: a soft wide ring and a crisp ring in the universe colour. */}
+        <circle r={r + 9} className="ring glow" />
+        <circle r={r + 9} className="ring" />
+        {state === 'focus' && <circle r={r + 12} className="halo" />}
+        <circle r={r + 3} fill={col} />
+        <clipPath id={clip}><circle r={r} /></clipPath>
+        {url ? (
+          <image href={url} x={-r} y={-r} width={r * 2} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+        ) : (
+          <>
+            <circle r={r} fill="#15151b" />
+            <text className="mono" y={r * 0.3} fontSize={r * 0.82} textAnchor="middle">{initials(c.face)}</text>
+          </>
+        )}
+        <circle r={r} className="rim" />
+      </g>
+      {label && <text className="tname" y={r + 20} textAnchor="middle">{c.face}</text>}
     </g>
   );
 }
@@ -103,23 +143,32 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
   const p = focus ? profiles[focus] : null;
   const c = focus ? CHARACTERS.find((q) => q.id === focus)! : null;
   const arc = p ? p.arc.map((q) => ({ x: X(q.x), y: Y(q.y) })) : [];
-  const face = p?.facePos && { x: X(p.facePos.x), y: Y(p.facePos.y) };
-  const mask = p?.maskPos && { x: X(p.maskPos.x), y: Y(p.maskPos.y) };
   const midX = X(50), midY = Y(50);
   const at = p && (step === null || step === undefined ? layout[p.id] ?? { x: X(p.pos.x), y: Y(p.pos.y) } : arc[step]);
-  const inkOn = (x: number) => (x < midX ? '#141418' : '#f2efe8');
+  // The focused character's story: dots, line, face/mask markers and their labels (see Arc.tsx).
+  const story = p && c ? arcLayout({ c, p, X, Y, W, H, solo, step, token: at || null, tokenR: solo ? 26 : 40 }) : null;
 
   return (
     <svg className={`map${solo ? ' solo' : ''}${focus ? ' focused' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group"
-      aria-label="Moral map. Left to right: clean hands to blood on their hands. Bottom to top: for themselves to for others.">
+      aria-label="Moral map. Left to right: clean hands to blood on their hands. Bottom to top: for themselves to for others."
+      // Whatever face is under the pointer is the one in focus; empty map, a label or leaving the map clears it.
+      onPointerOver={onHover && ((e) => onHover((e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null))}
+      onPointerLeave={onHover && (() => onHover(null))}
+      onClick={onHover && ((e) => { if (!(e.target as Element).closest('[data-id]')) onHover(null); })}>
       <defs>
         <radialGradient id="glowL" cx="30%" cy="25%" r="75%"><stop offset="0" stopColor="#fbf8f2" /><stop offset="1" stopColor="#cfc7b8" /></radialGradient>
         <radialGradient id="glowD" cx="75%" cy="75%" r="80%"><stop offset="0" stopColor="#30090f" /><stop offset="1" stopColor="#09090c" /></radialGradient>
+        <marker id="axD" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1L9,5L0,9L2.5,5z" fill="#3d3c44" /></marker>
+        <marker id="axL" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1L9,5L0,9L2.5,5z" fill="#b4b3b9" /></marker>
+        <radialGradient id="seamGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#e11d2e" stopOpacity=".22" /><stop offset="1" stopColor="#e11d2e" stopOpacity="0" /></radialGradient>
+        <linearGradient id="vignette" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".10" /><stop offset=".18" stopColor="#000" stopOpacity="0" /><stop offset=".82" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".14" /></linearGradient>
         <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e11d2e" /></marker>
       </defs>
 
       <rect width={midX} height={H} fill="url(#glowL)" />
       <rect x={midX} width={W - midX} height={H} fill="url(#glowD)" />
+      <rect width={W} height={H} fill="url(#vignette)" />
+      <ellipse cx={midX} cy={H / 2} rx={solo ? 90 : 150} ry={H * 0.62} fill="url(#seamGlow)" />
       {[25, 75].map((v) => (
         <g key={v} className="grid"><line x1={X(v)} x2={X(v)} y1={T} y2={B} /><line x1={L} x2={R} y1={Y(v)} y2={Y(v)} /></g>
       ))}
@@ -127,17 +176,34 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
       <line x1={midX} x2={midX} y1="0" y2={H} className="seam" />
 
       <g className="quad">
-        <text x={L + 4} y={T + (solo ? 34 : 64)} fill="#141418">Guardians</text>
-        <text x={R - 4} y={T + (solo ? 34 : 64)} textAnchor="end" fill="#f2efe8">Justified sinners</text>
-        <text x={L + 4} y={B - 10} fill="#141418">Drifters</text>
-        <text x={R - 4} y={B - 10} textAnchor="end" fill="#f2efe8">Predators</text>
+        {QUADS.map((q) => {
+          const right = q.x > 50, top = q.y > 50, ink = right ? '#f2efe8' : '#141418';
+          const x = right ? R - 4 : L + 4, anchor = right ? 'end' : 'start';
+          const ty = top ? T + (solo ? 34 : 64) : B - (solo ? 10 : 36);
+          return (
+            <g key={q.name}>
+              <text x={x} y={ty} textAnchor={anchor} fill={ink}>{q.name}</text>
+              {!solo && <text className="qline" x={x} y={ty + 30} textAnchor={anchor} fill={ink}>{q.line}</text>}
+            </g>
+          );
+        })}
       </g>
-      <g className="ax">
-        <text x={midX - 16} y={H - (solo ? 20 : 28)} textAnchor="end" fill="#4b4a52">← Clean hands</text>
-        <text x={midX + 16} y={H - (solo ? 20 : 28)} fill="#a5a4aa">Blood on their hands →</text>
-        <text x={solo ? 22 : 34} y={Y(80)} fill="#4b4a52" transform={`rotate(-90 ${solo ? 22 : 34} ${Y(80)})`} textAnchor="middle">For others ↑</text>
-        <text x={solo ? 22 : 34} y={Y(20)} fill="#4b4a52" transform={`rotate(-90 ${solo ? 22 : 34} ${Y(20)})`} textAnchor="middle">↓ For themselves</text>
-      </g>
+      {(() => {
+        // Axis names sit beside the seam, with an arrow pointing the way each one grows.
+        const len = solo ? 150 : 250, ax = solo ? 22 : 34, ay = H - (solo ? 30 : 44), gap = 18;
+        return (
+          <g className="ax">
+            <text x={midX - gap} y={ay} textAnchor="end" fill="#3d3c44">Clean hands</text>
+            <line x1={midX - gap} x2={midX - gap - len} y1={ay + 16} y2={ay + 16} stroke="#3d3c44" markerEnd="url(#axD)" />
+            <text x={midX + gap} y={ay} fill="#b4b3b9">Blood on their hands</text>
+            <line x1={midX + gap} x2={midX + gap + len + 40} y1={ay + 16} y2={ay + 16} stroke="#b4b3b9" markerEnd="url(#axL)" />
+            <text x={ax} y={midY - gap} fill="#3d3c44" transform={`rotate(-90 ${ax} ${midY - gap})`}>For others</text>
+            <line x1={ax + 16} x2={ax + 16} y1={midY - gap} y2={midY - gap - len} stroke="#3d3c44" markerEnd="url(#axD)" />
+            <text x={ax} y={midY + gap} fill="#3d3c44" transform={`rotate(-90 ${ax} ${midY + gap})`} textAnchor="end">For themselves</text>
+            <line x1={ax + 16} x2={ax + 16} y1={midY + gap} y2={midY + gap + len} stroke="#3d3c44" markerEnd="url(#axD)" />
+          </g>
+        );
+      })()}
 
       {CHARACTERS.filter((q) => visible.has(q.id) && q.id !== focus).map((q) => (
         <Token key={q.id} id={q.id} x={layout[q.id].x} y={layout[q.id].y} r={r} state={focus ? 'dim' : 'norm'} label={false} onPick={onPick} onHover={onHover} />
@@ -146,38 +212,23 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
       {/* Names in a second pass, so a neighbouring face never covers one. */}
       {!solo && !focus && (
         <g className="labels" aria-hidden>
-          {CHARACTERS.filter((q) => visible.has(q.id)).map((q) => (
-            <text key={q.id} className="tname" x={layout[q.id].x} y={layout[q.id].y + r + 20} textAnchor="middle">{q.mask.length <= 13 ? q.mask : firstName(q)}</text>
-          ))}
+          {(() => {
+            const ids = CHARACTERS.filter((q) => visible.has(q.id)).map((q) => q.id);
+            const ys = placeLabels(ids, layout, r);
+            return ids.map((id) => (
+              <text key={id} className="tname" x={layout[id].x} y={ys[id]} textAnchor="middle">{BY_NAME[id]}</text>
+            ));
+          })()}
         </g>
       )}
 
-      {p && c && (
-        <g className="trail" key={p.id}>
-          {face && mask && (
-            <g className="split">
-              <line x1={face.x} y1={face.y} x2={mask.x} y2={mask.y} />
-              <circle cx={face.x} cy={face.y} r="8" className="face" />
-              <circle cx={mask.x} cy={mask.y} r="8" className="mask" />
-            </g>
-          )}
-          <path d={smooth(arc)} className="arc" markerEnd="url(#arrow)" />
-          {arc.map((q, i) => (
-            <g key={i} className={`node${step === i ? ' on' : ''}${c.moments[i].side === 'mask' ? ' m' : ''}`} transform={`translate(${q.x},${q.y})`}>
-              <circle r={step === i ? 15 : 12} />
-              <text y="4.5" textAnchor="middle">{i + 1}</text>
-            </g>
-          ))}
-        </g>
+      {p && c && story && (
+        <ArcTrail key={p.id} L={story} uid={`st-${p.id}${solo ? '-s' : ''}`} W={W} H={H} solo={solo} step={step}
+          label={`${c.face}'s story, in order: ${c.moments.map((m, i) => `${i + 1}. ${m.title}`).join(', ')}.`} />
       )}
 
       {p && at && <Token key={`f-${p.id}`} id={p.id} x={at.x} y={at.y} r={solo ? 26 : 40} state="focus" label={false} onPick={onPick} onHover={onHover} />}
-      {c && face && mask && (
-        <g className="split tags-top" aria-hidden>
-          <text x={face.x} y={face.y - 16} textAnchor="middle" className="tag" fill={inkOn(face.x)}>{firstName(c)}</text>
-          <text x={mask.x} y={mask.y - 16} textAnchor="middle" className="tag" fill={inkOn(mask.x)}>{c.mask}</text>
-        </g>
-      )}
+      {c && story && <ArcTags key={`t-${c.id}`} L={story} n={c.moments.length} />}
     </svg>
   );
 }
