@@ -70,11 +70,12 @@ function World({ u, active, onPick }: { u: UniverseId; active: boolean; onPick: 
         <b>{U.name}</b>
         <small>{U.sub}</small>
         <span className="w-faces">
-          {ids.map((id) => <span key={id} title={BY_ID[id].face}><Portrait id={id} className="wf" alt={false} /></span>)}
+          {ids.map((id, i) => <span style={{ "--i": i } as CSSProperties} key={id} title={BY_ID[id].face}><Portrait id={id} className="wf" alt={false} /></span>)}
+          <strong>{ids.length} characters</strong>
         </span>
         <span className="w-names">{ids.map((id) => BY_ID[id].face).join(' · ')}</span>
       </span>
-      <span className="w-go">{active ? 'On the map now. Click to show all' : 'Show on the map'} <span aria-hidden>↑</span></span>
+      <span className="w-go">{active ? 'Show all worlds' : 'Show on the map'} <span aria-hidden>↑</span></span>
     </button>
   );
 }
@@ -129,27 +130,23 @@ function IlloScore() {
 }
 
 function IlloPlace() {
-  const pts = [[58, 40, 0], [86, 94, 0], [150, 46, 1], [180, 102, 1], [140, 82, 1]];
-  const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  // Two independent scales, showing which direction each score moves a character.
   return (
     <svg viewBox="0 0 240 140" aria-hidden>
-      <clipPath id="mw-pl"><rect x="20" y="12" width="200" height="116" rx="10" /></clipPath>
-      <g clipPath="url(#mw-pl)">
-        <rect x="20" y="12" width="100" height="116" fill="#e4ddcf" />
-        <rect x="120" y="12" width="100" height="116" fill="#1c0b0f" />
+      <rect x="20" y="12" width="200" height="116" rx="10" fill="#241219" />
+      <path d="M120 12H30Q20 12 20 22V118Q20 128 30 128H120Z" fill={BONE} />
+      <path d="M120 12V128" stroke={RED} strokeWidth="2" />
+      <path d="M20 70H220" stroke={MUTE} strokeDasharray="3 4" />
+      <g fill={INK} fontSize="10" fontWeight="800">
+        <text x="32" y="31">MOTIVE ↑</text>
+        <text x="32" y="116">HARM →</text>
       </g>
-      <line x1="120" x2="120" y1="12" y2="128" stroke={RED} strokeWidth="2.5" />
-      <g stroke={MUTE} strokeWidth="1.6" strokeDasharray="3 4">
-        {pts.map(([x, y]) => <line key={`${x}`} x1={x} y1={y} x2={cx} y2={cy} />)}
+      <g transform="translate(158 43)" fill="none" stroke="#85e0ee">
+        <circle className="pulse" r="15" strokeWidth="2" />
+        <circle r="9" fill="#85e0ee" />
+        <circle cy="-2" r="3" fill={INK} />
+        <path d="M-5 6Q0 -2 5 6" fill={INK} />
       </g>
-      {pts.map(([x, y, m], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r="8" fill={m ? RED : BONE} stroke={INK} strokeWidth="2" />
-          <text x={x} y={y + 3.4} textAnchor="middle" fontSize="9.5" fontWeight="800" fill={m ? '#fff' : INK}>{i + 1}</text>
-        </g>
-      ))}
-      <circle className="pulse" cx={cx} cy={cy} r="13" fill="none" stroke="#fff" strokeWidth="3" />
-      <circle cx={cx} cy={cy} r="5" fill="#fff" />
     </svg>
   );
 }
@@ -170,33 +167,29 @@ function IlloPrint() {
   );
 }
 
-function IlloArgue() {
+function IlloTension() {
+  // Three ethical readings of two choices, from disapproval to approval.
   return (
     <svg viewBox="0 0 240 140" aria-hidden>
-      <rect x="22" y="38" width="74" height="64" rx="10" fill="#15151b" stroke={LINE} />
-      <text x="59" y="83" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="34" fill={BONE}>72</text>
-      <path d="M50 30l9-9 9 9" fill="none" stroke={RED} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M50 110l9 9 9-9" fill="none" stroke="#3a3a45" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M104 70h26" stroke={MUTE} strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M124 63l8 7-8 7" fill="none" stroke={MUTE} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <clipPath id="mw-ar"><rect x="142" y="22" width="78" height="96" rx="8" /></clipPath>
-      <g clipPath="url(#mw-ar)">
-        <rect x="142" y="22" width="39" height="96" fill="#e4ddcf" />
-        <rect x="181" y="22" width="39" height="96" fill="#1c0b0f" />
-      </g>
-      <line x1="181" x2="181" y1="22" y2="118" stroke={RED} strokeWidth="2" />
-      <circle cx="166" cy="88" r="8" fill="none" stroke={MUTE} strokeWidth="2" strokeDasharray="3 3" />
-      <path d="M172 82Q186 74 196 56" fill="none" stroke={MUTE} strokeWidth="2" strokeDasharray="3 4" />
-      <circle className="pulse" cx="199" cy="50" r="9" fill={RED} stroke={INK} strokeWidth="2" />
+      {[0, 1].map((i) => (
+        <g key={i} transform={`translate(${20 + i * 104} 12)`}>
+          <rect width="96" height="116" rx="10" fill="#15151b" stroke={LINE} />
+          <text x="48" y="21" textAnchor="middle" fontSize="10" fontWeight="800" fill={BONE}>CHOICE {i + 1}</text>
+          <path d="M10 66H86" stroke={MUTE} />
+          {(i ? [-24, -32, -16] : [32, -16, 16]).map((v, j) => (
+            <rect key={j} x={18 + 22 * j} y={66 - Math.max(0, v)} width="16" height={Math.abs(v)} rx="2" fill={v > 0 ? '#85e0ee' : '#ff5363'} />
+          ))}
+        </g>
+      ))}
     </svg>
   );
 }
 
 const STEPS = [
-  { t: 'Every moment is scored', p: 'Each defining moment gets five numbers: how dirty the act was, who it served, how cornered they were, what it cost and how much it defines them. Three schools of philosophy each pass a verdict.', I: IlloScore },
-  { t: 'Their place is computed', p: 'A character sits at the weighted centre of all their moments. Nobody is placed by hand, so the map only moves when the story does.', I: IlloPlace },
-  { t: 'Six traits, one fingerprint', p: 'Ruthlessness, selflessness, how defensible their worst acts are, how split they are, how tragic and how debated. Similar shapes mean similar souls.', I: IlloPrint },
-  { t: 'Arguable on purpose', p: "The scores are one fan's reading of canon. Change a single number in the data and the whole site recalculates.", I: IlloArgue },
+  { t: 'The choices', p: 'We pick defining scenes and rate each choice for harm, motive, pressure, personal cost and importance. The ratings reflect one reading of the story.', I: IlloScore },
+  { t: 'The compass', p: 'Only harm and motive set a character’s position. We average each score across their choices, giving more weight to the moments that define them most.', I: IlloPlace },
+  { t: 'Six traits', p: 'The fingerprint shows ruthlessness, selflessness, defensibility, split self, tragedy and moral tension. Similar shapes help you find characters who make similar choices.', I: IlloPrint },
+  { t: 'Moral tension', p: 'We judge each choice separately by its outcome, duty and character. Tension rises when these readings disagree on one choice or reverse across choices. Fans don’t vote on the score.', I: IlloTension },
 ];
 
 export function Method() {
@@ -204,7 +197,7 @@ export function Method() {
     <section className="method">
       <div className="sec-head">
         <h2>How the model works</h2>
-        <p>Four steps from a scene in a story to a dot on the map.</p>
+        <p>How a character’s choices shape their position and six traits.</p>
       </div>
       <ol className="msteps">
         {STEPS.map(({ t, p, I }, i) => (

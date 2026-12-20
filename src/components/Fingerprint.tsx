@@ -12,7 +12,7 @@ const SUPER: Record<AxisKey, [string, string]> = {
   defensible: ['most defensible', 'least defensible'],
   split: ['most divided', 'least divided'],
   tragedy: ['most tragic', 'least tragic'],
-  contested: ['most debated', 'least debated'],
+  contested: ['highest in moral tension', 'lowest in moral tension'],
 };
 
 const ord = (n: number) => {
@@ -58,13 +58,9 @@ export function Fingerprint({ id, profiles, avg, ranks }: {
     .sort((x, y) => y.weight - x.weight)
     .slice(0, 3);
 
-  const votes = LENS_KEYS.map((k) => tone(p.lenses[k]));
-  const WORDS = { pos: ['justifies', 'justify'], neg: ['condemns', 'condemn'], mid: ['is torn', 'are torn'] } as const;
-  const tallyLine = (['neg', 'pos', 'mid'] as const)
-    .map((t) => [votes.filter((v) => v === t).length, t] as const)
-    .filter(([n]) => n)
-    .map(([n, t]) => `${n === 3 ? 'All three' : n} ${WORDS[t][n === 1 ? 0 : 1]}`)
-    .join(', ');
+  const moralMean = (m: typeof c.moments[number]) => (m.util + m.duty + m.virtue) / 3;
+  const readings = [...c.moments].sort((a, b) => moralMean(a) - moralMean(b));
+  const low = readings[0], high = readings[readings.length - 1];
 
   return (
     <section className="fp" aria-labelledby="fp-title">
@@ -139,8 +135,8 @@ export function Fingerprint({ id, profiles, avg, ranks }: {
 
       <div className="fp-tribunal">
         <div className="fp-trib-head">
-          <h3>The tribunal</h3>
-          <p>Three schools of philosophy judge every choice {c.face} makes. {tallyLine}.</p>
+          <h3>Three ways to read the story</h3>
+          <p>The compass puts {c.face} at {Math.round(p.pos.x)} for harmful methods and {Math.round(p.pos.y)} for acting for others. More important moments count more. These three interpretations are scored separately and never move the dot.</p>
         </div>
         <div className="fp-judges">
           {LENS_KEYS.map((k) => {
@@ -158,6 +154,13 @@ export function Fingerprint({ id, profiles, avg, ranks }: {
             );
           })}
         </div>
+        <details className="tension-breakdown">
+          <summary>Why {Math.round(p.controversy)}/100 for moral tension?</summary>
+          <p><b>Within a choice · {Math.round(p.within)}/100.</b> How far the three readings differ about the same action.</p>
+          <p><b>Across choices · {Math.round(p.between)}/100.</b> How much the average judgment varies from moment to moment.
+            {moralMean(high) > moralMean(low) && <> “{low.title}” earns the lowest average and “{high.title}” the highest.</>}</p>
+          <p>We rate each choice from −2 (condemn) to +2 (praise) through each lens. The score is the spread of all those ratings, weighted by the importance of each choice. We square both components, add them and take the square root.</p>
+        </details>
       </div>
     </section>
   );

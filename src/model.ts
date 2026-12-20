@@ -26,8 +26,10 @@ export interface Profile {
   tragedy: number;
   /** Philosophy: consequences, duty, virtue, each -2..+2. */
   lenses: { util: number; duty: number; virtue: number };
-  /** How much the three schools disagree, 0..100. */
+  /** Moral tension across the editorial readings, 0..100. */
   controversy: number;
+  within: number;
+  between: number;
   /** Change from the start of their story to the end: + toward light, - toward dark. */
   drift: number;
   archetype: Archetype;
@@ -48,13 +50,13 @@ const clamp = (v: number) => Math.max(0, Math.min(100, v));
 const light = (p: Point) => (100 - p.x + p.y) / 2;
 
 export function archetypeOf(pos: Point, drift: number): Archetype {
-  if (pos.x >= 70 && pos.y <= 25) return { name: 'Predator', line: 'Ruthless, and only ever for themselves.' };
+  if (pos.x >= 70 && pos.y <= 25) return { name: 'Predator', line: 'Ruthless, and mostly for themselves.' };
   if (drift >= 25) return { name: 'Redeemed', line: 'Ends their story far lighter than they began it.' };
   if (drift <= -25) return { name: 'Fallen', line: 'Began in the light and walked out of it.' };
-  if (pos.x >= 50 && pos.y >= 50) return { name: 'Justified sinner', line: 'Dirty hands, a real cause.' };
+  if (pos.x >= 50 && pos.y >= 50) return { name: 'Dirty hands', line: 'Uses harmful methods for other people.' };
   if (pos.x < 50 && pos.y >= 50) return { name: 'Guardian', line: 'Holds the line, mostly clean.' };
   if (pos.x >= 50) return { name: 'Tragic villain', line: 'Does harm, and is harmed by it.' };
-  return { name: 'Drifter', line: 'Never fully commits to either side.' };
+  return { name: 'Drifter', line: 'Looks after themselves with relatively little harm to others.' };
 }
 
 export function profile(c: Character): Profile {
@@ -75,15 +77,21 @@ export function profile(c: Character): Profile {
   const tragedy = clamp(avg(ms, (m) => 0.55 * m.cost + 0.45 * m.pressure));
 
   const lenses = { util: avg(ms, (m) => m.util), duty: avg(ms, (m) => m.duty), virtue: avg(ms, (m) => m.virtue) };
-  // Disagreement between schools, averaged per moment so that a uniformly damned character isn't "controversial".
-  const controversy = clamp(avg(ms, (m) => Math.max(m.util, m.duty, m.virtue) - Math.min(m.util, m.duty, m.virtue)) * 25);
+  // Total variance = mean disagreement within each choice + variation between choices.
+  // Scores range from -2 to 2, so the largest possible standard deviation is 2.
+  const reading = (m: Moment) => (m.util + m.duty + m.virtue) / 3;
+  const centre = avg(ms, reading);
+  const within = 50 * Math.sqrt(avg(ms, (m) =>
+    ((m.util - reading(m)) ** 2 + (m.duty - reading(m)) ** 2 + (m.virtue - reading(m)) ** 2) / 3));
+  const between = 50 * Math.sqrt(avg(ms, (m) => (reading(m) - centre) ** 2));
+  const controversy = clamp(Math.hypot(within, between));
 
   const n = Math.max(1, Math.min(2, Math.floor(ms.length / 2)));
   const drift = light(centroid(ms.slice(-n))!) - light(centroid(ms.slice(0, n))!);
 
   return {
     id: c.id, pos, arc: ms.map((m) => ({ x: m.means, y: m.ends })), facePos, maskPos,
-    duality, justification, sinner, tragedy, lenses, controversy, drift, archetype: archetypeOf(pos, drift),
+    duality, justification, sinner, tragedy, lenses, controversy, within, between, drift, archetype: archetypeOf(pos, drift),
   };
 }
 
@@ -96,9 +104,9 @@ export function lensVerdict(v: number): string {
 }
 
 export const LENS_INFO = {
-  util: { name: 'The utilitarian', school: 'Consequences', ask: 'Did it leave the world better off?' },
-  duty: { name: 'The Kantian', school: 'Duty', ask: 'Did it respect the rules and people\'s rights, whatever the outcome?' },
-  virtue: { name: 'The virtue ethicist', school: 'Character', ask: 'Is it what a good person would do?' },
+  util: { name: 'Outcomes', school: 'Consequences', ask: 'Did it leave the world better off?' },
+  duty: { name: 'Rights', school: 'Duty', ask: 'Did it respect the rules and people\'s rights, whatever the outcome?' },
+  virtue: { name: 'Character', school: 'Virtue', ask: 'What virtues or vices did the choice reveal?' },
 } as const;
 
 export type RankKey = 'sinner' | 'duality' | 'controversy' | 'tragedy';
@@ -106,7 +114,7 @@ export type RankKey = 'sinner' | 'duality' | 'controversy' | 'tragedy';
 export const RANKS: { key: RankKey; name: string; line: string }[] = [
   { key: 'sinner', name: 'Most justified sinner', line: 'How dark they go, times how much their dark acts can be defended.' },
   { key: 'duality', name: 'Deepest split', line: 'Distance between the face they show and the self they hide.' },
-  { key: 'controversy', name: 'Most debated', line: 'How hard the three schools of philosophy disagree about them.' },
+  { key: 'controversy', name: 'Most moral tension', line: 'How widely judgments vary across lenses and moments.' },
   { key: 'tragedy', name: 'Most tragic', line: 'How forced their choices were, and what those choices cost.' },
 ];
 
@@ -124,7 +132,7 @@ export const AXES: { key: AxisKey; name: string; ask: string; lo: string; hi: st
   { key: 'defensible', name: 'Defensibility', ask: 'When they do wrong, can it be defended?', lo: 'Indefensible', hi: 'Fully justified' },
   { key: 'split', name: 'Split self', ask: 'How different is the face they show from the self they hide?', lo: 'One self', hi: 'Two people' },
   { key: 'tragedy', name: 'Tragedy', ask: 'How trapped were they, and what did it cost them?', lo: 'Free, unscathed', hi: 'Trapped, ruined' },
-  { key: 'contested', name: 'Controversy', ask: 'Do the three schools of philosophy agree on them?', lo: 'Everyone agrees', hi: 'Endless debate' },
+  { key: 'contested', name: 'Moral tension', ask: 'How far apart are the readings of their choices?', lo: 'Consistent', hi: 'Polar opposites' },
 ];
 
 export function fingerprint(p: Profile): Record<AxisKey, number> {
@@ -180,12 +188,15 @@ export const LEVELS: Record<AxisKey, [string, string, string, string, string]> =
   defensible: ['Indefensible', 'Hard to defend', 'Debatable', 'Defensible', 'Justified'],
   split: ['Whole', 'Guarded', 'Two-sided', 'Divided', 'Two people'],
   tragedy: ['Untouched', 'Scarred', 'Burdened', 'Tragic', 'Doomed'],
-  contested: ['Settled', 'Mostly agreed', 'Disputed', 'Divisive', 'Hotly debated'],
+  contested: ['Consistent', 'Slight tension', 'Mixed', 'High tension', 'Extreme tension'],
 };
 
 export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
 /** Letter tier for a 0..100 score: S 85+, A 70+, B 50+, C 30+, D below. */
-export const tierOf = (v: number): Tier => (v >= 85 ? 'S' : v >= 70 ? 'A' : v >= 50 ? 'B' : v >= 30 ? 'C' : 'D');
+export const tierOf = (score: number): Tier => {
+  const v = Math.round(score);
+  return (v >= 85 ? 'S' : v >= 70 ? 'A' : v >= 50 ? 'B' : v >= 30 ? 'C' : 'D');
+}
 
 /** The word for a trait score, e.g. level('ruthless', 72) -> 'Ruthless'. */
 export const level = (key: AxisKey, v: number) => LEVELS[key]['DCBAS'.indexOf(tierOf(v))];

@@ -157,3 +157,27 @@
 @media (prefers-reduced-motion: reduce) {
   .lb-dot, .lb-faces li, .lb-ask h3, .lb-lead-art img, .lb-lead-txt { transition: none; animation: none; }
 }
+
+/* Each icon keeps its trait colour when its tab is selected. */
+.lb-tab:nth-child(1) { --accent: #ff6374; }
+.lb-tab:nth-child(2) { --accent: #6ed8cf; }
+.lb-tab:nth-child(3) { --accent: #efba60; }
+.lb-tab:nth-child(4) { --accent: #c79aff; }
+.lb-tab:nth-child(5) { --accent: #84b6ff; }
+.lb-tab:nth-child(6) { --accent: #ff9364; }
+.lb-tab svg, .lb-tab.on svg { color: var(--accent); }
+.lb-tab.on {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 21%, #101017), #101017);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.lb-intro {
+  background: radial-gradient(ellipse at 0 0, #31233580, transparent 75%);
+}
+.lb-tab { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .lb-tab.on svg { animation: trait-arrive .36s ease-out; }
+  @keyframes trait-arrive { from { transform: scale(.78) rotate(-10deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-lead:hover, .lb-face:hover .portrait, .lb-face.on .portrait { transform: none; }
+}

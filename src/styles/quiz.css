@@ -261,3 +261,30 @@ kbd { font: 600 11px/1 Inter, system-ui, sans-serif; padding: 3px 6px; border-ra
 .foot-nav a { color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
 .foot-nav a:hover { border-color: var(--red); }
 .foot .foot-fine { max-width: 1200px; margin: 22px auto 0; padding-top: 16px; border-top: 1px solid #1a1a21; font-size: 12.5px; color: #7c7b85; }
+
+/* Carry each story's accent into the decision, reserving red for the reveal. */
+.qz-facts li:first-child b { color: #95d4ff; }
+.qz-facts li:last-child b { color: #ffce80; }
+.qz-q { text-wrap: balance; }
+.qz-opt:not(:disabled) .qz-key {
+  color: color-mix(in srgb, var(--c) 60%, white);
+  border-color: color-mix(in srgb, var(--c) 48%, var(--line));
+}
+.qz-opt:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--c);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--c) 20%, #121218), #121218);
+}
+.qz-opt:is(:hover, :focus-visible):not(:disabled) .qz-key {
+  color: #09090c;
+  background: color-mix(in srgb, var(--c) 65%, white);
+}
+@media (max-width: 480px) {
+  .qz-top { gap: 8px; }
+  .qz-intro h1 { font-size: clamp(42px, 13vw, 60px); }
+  .qz-intro p { font-size: 16px; }
+  .qz-scene { padding-top: clamp(100px, 22svh, 190px); }
+  .qz-start kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz .qz-opt:is(:hover, :active, :disabled), .qz-start:active { transform: none; }
+}

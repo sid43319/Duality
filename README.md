@@ -4,16 +4,18 @@ A moral compass for fiction's split souls. Duality scores the defining moments o
 
 ## The experience
 
-- **Home** (`#/`): a moral map of the whole cast. Hands clean to dirty runs one way, selfless to selfish the other. Universes can be toggled (click) or isolated (double-click). Below it sit the rankings (most justified sinner, deepest split, most debated, most tragic) and an explanation of the model.
+- **Home** (`#/`): a moral map of the whole cast. Hands clean to dirty runs one way, selfless to selfish the other. Universes can be toggled (click) or isolated (double-click). Switch between the weighted average and the first or last selected choice. Open the panel below the map to inspect the inputs, followed by six rankings and the scoring guide.
 - **Character page** (`#/<id>`):
   - A split portrait, face self on the left and mask self on the right.
   - A moral fingerprint radar on six axes, with a one-sentence plain-English verdict.
-  - A story trajectory with a card for each defining moment: the setup, the choice, a still, and the scores. Each card also shows how a utilitarian, a Kantian and a virtue ethicist would judge it.
+  - A story trajectory with a card for each defining moment: the setup, the choice, a still, and the scores. Each card also shows three editorial readings of outcomes, duties and character.
   - An inset map showing where the character sits.
   - Closest souls: the characters whose fingerprints are most similar.
 - **The test** (`#/quiz`): 12 scenes from 12 characters across all 8 universes. You stand where they stood and pick one of three roads; one is what they really did, revealed after you choose with the three judges' verdicts. At the end you get your archetype, a verdict, your bars, how often you matched canon, your dot on the map and your three closest characters. Scenes live in `src/data/quiz.ts` and point at moments by title.
 
 ## How the model works
+
+The compass describes methods and intended beneficiaries. It does not settle whether a choice was right. The separate readings draw on [consequentialism](https://plato.stanford.edu/entries/consequentialism/), [deontological ethics](https://plato.stanford.edu/entries/ethics-deontological/) and [virtue ethics](https://plato.stanford.edu/entries/ethics-virtue/). These traditions motivate the questions. The numbers and equal treatment of the three lenses are design judgments, not a validated scale or a survey of fans. Moment selection matters, especially for characters with short histories.
 
 Nothing about a character's overall morality is set by hand. Each character has a handful of defining **moments**, and each moment is scored on:
 
@@ -25,19 +27,20 @@ Nothing about a character's overall morality is set by hand. Each character has 
 | `cost` | What it cost them personally |
 | `impact` | How much the moment defines them (1–5, used as the weight) |
 | `side` | Which self acted: the public `face` or the hidden `mask` |
-| `util` / `duty` / `virtue` | Verdicts from consequentialism, Kantian duty ethics and virtue ethics (−2 … +2) |
+| `util` / `duty` / `virtue` | Editorial ratings for outcomes, duties and character (−2 … +2) |
 
 `src/model.ts` turns those into each character's profile:
 
 - **Position** on the compass: impact-weighted centre of their moments.
 - **Duality**: distance between the centre of their `face` moments and their `mask` moments.
 - **Justification**: for their dark acts only (`means ≥ 50`), how much was for others and how forced it was.
-- **Justified sinner index**: √(overall darkness × justification). The headline ranking.
-- **Tragedy**: forced choices times personal cost.
-- **Debate**: how much the three schools of philosophy disagree, moment by moment.
-- **Drift and archetype**: how far they move from the start of their story to the end (Redeemed, Fallen, Justified sinner, Guardian, Predator, Tragic villain, Drifter).
+- **Justified sinner index**: √(overall darkness × justification).
+- **Tragedy**: 55% personal cost and 45% pressure, weighted by importance.
+- **Moral tension** measures variation across the three editorial ratings of each selected choice. It is 50 times the population standard deviation of all ratings, giving each lens equal weight and each scene its impact weight. The maximum standard deviation on −2 to +2 is 2. The two parts shown on the profile are the root mean square of the within-scene standard deviations and the standard deviation of the scene means, both scaled by 50. Their squares sum to the squared total. Iroh illustrates why both matter. All three readings agree within each scene, yet the siege and his forgiveness of Zuko receive very different judgments.
+- **Drifters** have both means and ends below 50. Individual moments can qualify even if no whole-story average does. Portrait spacing preserves each side of the axes. The separate narrative archetype can also reflect change over time.
+- **Drift and archetype**: how far they move from the start of their story to the end (Redeemed, Fallen, Dirty hands, Guardian, Predator, Tragic villain, Drifter).
 
-The **moral fingerprint** has six axes, each 0 to 100: Ruthlessness, Selflessness, Defensibility, Split, Tragedy and Contested. The **verdict** is a sentence generated from position, motive, drift and justification. **Closest souls** (`nearest`) ranks everyone else by the distance between fingerprints.
+The **moral fingerprint** has six axes, each 0 to 100: Ruthlessness, Selflessness, Defensibility, Split, Tragedy and Moral tension. The **verdict** is a sentence generated from position, motive, drift and justification. **Closest souls** (`nearest`) ranks everyone else by the distance between fingerprints.
 
 Change any number in the data and the whole site recalculates.
 
@@ -92,7 +95,7 @@ npm run dev
 
 ## Build and deploy
 
-`npm run build` outputs a static site to `dist/`. On Vercel or Netlify, import the repo and keep the defaults (build `npm run build`, output `dist`).
+`npm run build` outputs a static site to `dist/`. Import the main branch on Vercel with the Vite preset, or create a Static Site on Render with build command `npm ci && npm run build` and publish directory `dist`. Hash routes need no rewrite rules. Run `npm test` to check the model.
 
 ## Stack
 

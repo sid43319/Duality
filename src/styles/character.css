@@ -423,3 +423,24 @@
   .tc-grid, .next-files { flex-direction:column; align-items:stretch; }
   .nf { flex:auto; }
 }
+
+/* Keep the character color visible through the profile sections. */
+.cpage .sec-head h2 { display: flex; gap: .35em; align-items: center; text-wrap: balance; }
+.cpage .sec-head h2::before {
+  content: ''; flex: 0 0 .12em; height: .9em; background: var(--c);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.soul-body { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 11%, transparent), transparent 75%); }
+.soul-match em { font-style: normal; font-weight: 700; }
+.sm-bar, .sm-bar i, .pips i { border-radius: 4px; }
+.hero-cue:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--c) 15%, transparent); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .soul, .nf, .hero-cue { transition: transform .2s, border-color .2s, background-color .2s; }
+  .soul:hover, .nf:hover { transform: translateY(-3px); }
+}
+@media (max-width: 520px) {
+  .soul-arch { max-width: 68%; font-size: 10px; letter-spacing: .08em; }
+  .mnav .btn { min-height: 44px; }
+  .mnav .btn.red { flex: 1; }
+  .hero-cue { min-height: 44px; }
+}

@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { UNIVERSES } from '../data/characters';
-import { lensVerdict, lightOf } from '../model';
+import { LENS_INFO, lensVerdict, lightOf } from '../model';
 import type { Character, Moment } from '../types';
 import { smooth } from './MoralMap';
 import { useArt, useImg } from './Portrait';
@@ -132,7 +132,7 @@ const SCORES = [
 
 const step5 = (v: number) => Math.min(4, Math.max(0, Math.floor(v / 20)));
 
-const JUDGES = [['util', 'The utilitarian', 'Judges outcomes'], ['duty', 'The Kantian', 'Judges rules and rights'], ['virtue', 'The virtue ethicist', 'Judges character']] as const;
+const JUDGES = ['util', 'duty', 'virtue'] as const;
 
 const tone = (v: number) => (v >= 0.35 ? 'pos' : v <= -0.35 ? 'neg' : 'mid');
 
@@ -182,14 +182,14 @@ export function MomentCard({ c, i, go, playing, togglePlay }: {
         </div>
 
         <div className="mread">
-          <span className="mhead">The judges</span>
+          <span className="mhead">Three readings of this choice</span>
           <div className="judges">
-            {JUDGES.map(([k, name, what]) => (
+            {JUDGES.map((k) => (
               <div key={k} className={`judge ${tone(m[k])}`}>
-                <small>{name}</small>
+                <small>{LENS_INFO[k].school}</small>
                 <b>{lensVerdict(m[k])}</b>
                 <div className="jscale" aria-hidden><i style={{ left: `${((m[k] + 2) / 4) * 100}%` }} /></div>
-                <span>{what}</span>
+                <span>{LENS_INFO[k].ask}</span>
               </div>
             ))}
           </div>

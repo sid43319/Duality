@@ -19,7 +19,7 @@ const TOP: Record<AxisKey, string> = {
   defensible: 'Easiest to defend',
   split: 'Most divided',
   tragedy: 'Most tragic',
-  contested: 'Most debated',
+  contested: 'Widest moral contrast',
 };
 const EMPTY: Record<AxisKey, string> = {
   ruthless: 'Nobody goes this far',
@@ -139,6 +139,7 @@ export function Rankings({ profiles, onPick }: {
           <div className="lb-ask">
             <small>{axis.name}</small>
             <h3 key={key}>{axis.ask}</h3>
+            {key === 'contested' && <p>Two things raise this score. The lenses can disagree about one act, or praise one choice and condemn another. It measures our readings of the story, not a fan vote.</p>}
             <div className="lb-scale" aria-hidden="true">
               <div className="lb-bar">
                 {TIERS.map((t) => (

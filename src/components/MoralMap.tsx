@@ -2,7 +2,6 @@ import { useMemo, type CSSProperties } from 'react';
 import { CHARACTERS, UNIVERSES } from '../data/characters';
 import type { Point, Profile } from '../model';
 import { initials, useArt } from './Portrait';
-import { ArcTags, ArcTrail, arcLayout } from './Arc';
 
 /** Push overlapping tokens apart so every face stays visible. */
 function relax(points: { id: string; x: number; y: number }[], min: number, box: { L: number; R: number; T: number; B: number }, r: number) {
@@ -21,7 +20,15 @@ function relax(points: { id: string; x: number; y: number }[], min: number, box:
         }
       }
     p.forEach((q) => {
-      q.tx += (q.x - q.tx) * 0.04; q.ty += (q.y - q.ty) * 0.04;
+      // Let crowded portraits finish separating without pulling them back together.
+      if (it < 100) {
+        q.tx += (q.x - q.tx) * 0.04;
+        q.ty += (q.y - q.ty) * 0.04;
+      }
+      // Collision avoidance must never change which quadrant a portrait occupies.
+      const mx = (box.L + box.R) / 2, my = (box.T + box.B) / 2;
+      q.tx = q.x < mx ? Math.min(mx - 1, q.tx) : Math.max(mx + 1, q.tx);
+      q.ty = q.y > my ? Math.max(my + 1, q.ty) : Math.min(my - 1, q.ty);
       q.tx = Math.max(box.L + r, Math.min(box.R - r, q.tx));
       q.ty = Math.max(box.T + r, Math.min(box.B - r, q.ty));
     });
@@ -43,12 +50,12 @@ export function smooth(pts: Point[]) {
 /** The four corners of the map, named for who lives there. */
 const QUADS = [
   { name: 'Guardians', line: 'Clean hands, fighting for others', x: 25, y: 75 },
-  { name: 'Justified sinners', line: 'Dirty hands, for a real cause', x: 75, y: 75 },
+  { name: 'Dirty hands', line: 'Harmful methods, for others', x: 75, y: 75 },
   { name: 'Drifters', line: 'Clean hands, out for themselves', x: 25, y: 25 },
-  { name: 'Predators', line: 'Dirty hands, only for themselves', x: 75, y: 25 },
+  { name: 'Predators', line: 'Dirty hands, mostly for themselves', x: 75, y: 25 },
 ];
 
-const BY_NAME =Object.fromEntries(CHARACTERS.map((c) => [c.id, c.face]));
+const BY_NAME = Object.fromEntries(CHARACTERS.map((c) => [c.id, c.face]));
 
 /**
  * Picks a spot for each name (under the face, over it, or one row further out)
@@ -74,9 +81,9 @@ function placeLabels(ids: string[], at: Record<string, { x: number; y: number }>
   return out;
 }
 
-function Token({ id, x, y, r, state, label, onPick, onHover }: {
-  id: string; x: number; y: number; r: number; state: 'focus' | 'dim' | 'norm'; label: boolean;
-  onPick: (id: string) => void; onHover?: (id: string | null) => void;
+function Token({ id, x, y, r, state, onPick, onHover }: {
+  id: string; x: number; y: number; r: number; state: 'focus' | 'dim' | 'norm';
+  onPick: (id: string) => void; onHover?: (id: string) => void;
 }) {
   const c = CHARACTERS.find((q) => q.id === id)!;
   const url = useArt(id, 'face');
@@ -89,7 +96,6 @@ function Token({ id, x, y, r, state, label, onPick, onHover }: {
       onClick={() => onPick(id)}
       data-id={id}
       onFocus={() => onHover?.(id)}
-      onBlur={() => onHover?.(null)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(id))}
       tabIndex={0}
       role="link"
@@ -112,7 +118,6 @@ function Token({ id, x, y, r, state, label, onPick, onHover }: {
         )}
         <circle r={r} className="rim" />
       </g>
-      {label && <text className="tname" y={r + 20} textAnchor="middle">{c.face}</text>}
     </g>
   );
 }
@@ -120,11 +125,11 @@ function Token({ id, x, y, r, state, label, onPick, onHover }: {
 export function MoralMap({ profiles, visible, focus, step = null, onPick, onHover, solo = false }: {
   profiles: Record<string, Profile>;
   visible: Set<string>;
-  /** The character whose arc is drawn (hovered on the home map, the subject on a character page). */
+  /** Highlighted character in the profile inset. */
   focus: string | null;
   step?: number | null;
   onPick: (id: string) => void;
-  onHover?: (id: string | null) => void;
+  onHover?: (id: string) => void;
   /** Small inset on a character page. */
   solo?: boolean;
 }) {
@@ -141,20 +146,17 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
   );
 
   const p = focus ? profiles[focus] : null;
-  const c = focus ? CHARACTERS.find((q) => q.id === focus)! : null;
-  const arc = p ? p.arc.map((q) => ({ x: X(q.x), y: Y(q.y) })) : [];
   const midX = X(50), midY = Y(50);
-  const at = p && (step === null || step === undefined ? layout[p.id] ?? { x: X(p.pos.x), y: Y(p.pos.y) } : arc[step]);
-  // The focused character's story: dots, line, face/mask markers and their labels (see Arc.tsx).
-  const story = p && c ? arcLayout({ c, p, X, Y, W, H, solo, step, token: at || null, tokenR: solo ? 26 : 40 }) : null;
+  const moment = step === null ? null : p?.arc[step];
+  const at = p && (moment ? { x: X(moment.x), y: Y(moment.y) } : layout[p.id]);
 
   return (
     <svg className={`map${solo ? ' solo' : ''}${focus ? ' focused' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group"
       aria-label="Moral map. Left to right: clean hands to blood on their hands. Bottom to top: for themselves to for others."
-      // Whatever face is under the pointer is the one in focus; empty map, a label or leaving the map clears it.
-      onPointerOver={onHover && ((e) => onHover((e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null))}
-      onPointerLeave={onHover && (() => onHover(null))}
-      onClick={onHover && ((e) => { if (!(e.target as Element).closest('[data-id]')) onHover(null); })}>
+      onPointerOver={onHover && ((e) => {
+        const id = (e.target as Element).closest('[data-id]')?.getAttribute('data-id');
+        if (id) onHover(id);
+      })}>
       <defs>
         <radialGradient id="glowL" cx="30%" cy="25%" r="75%"><stop offset="0" stopColor="#fbf8f2" /><stop offset="1" stopColor="#cfc7b8" /></radialGradient>
         <radialGradient id="glowD" cx="75%" cy="75%" r="80%"><stop offset="0" stopColor="#30090f" /><stop offset="1" stopColor="#09090c" /></radialGradient>
@@ -162,7 +164,6 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
         <marker id="axL" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1L9,5L0,9L2.5,5z" fill="#b4b3b9" /></marker>
         <radialGradient id="seamGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#e11d2e" stopOpacity=".22" /><stop offset="1" stopColor="#e11d2e" stopOpacity="0" /></radialGradient>
         <linearGradient id="vignette" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".10" /><stop offset=".18" stopColor="#000" stopOpacity="0" /><stop offset=".82" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".14" /></linearGradient>
-        <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e11d2e" /></marker>
       </defs>
 
       <rect width={midX} height={H} fill="url(#glowL)" />
@@ -206,7 +207,7 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
       })()}
 
       {CHARACTERS.filter((q) => visible.has(q.id) && q.id !== focus).map((q) => (
-        <Token key={q.id} id={q.id} x={layout[q.id].x} y={layout[q.id].y} r={r} state={focus ? 'dim' : 'norm'} label={false} onPick={onPick} onHover={onHover} />
+        <Token key={q.id} id={q.id} x={layout[q.id].x} y={layout[q.id].y} r={r} state={focus ? 'dim' : 'norm'} onPick={onPick} onHover={onHover} />
       ))}
 
       {/* Names in a second pass, so a neighbouring face never covers one. */}
@@ -222,13 +223,7 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
         </g>
       )}
 
-      {p && c && story && (
-        <ArcTrail key={p.id} L={story} uid={`st-${p.id}${solo ? '-s' : ''}`} W={W} H={H} solo={solo} step={step}
-          label={`${c.face}'s story, in order: ${c.moments.map((m, i) => `${i + 1}. ${m.title}`).join(', ')}.`} />
-      )}
-
-      {p && at && <Token key={`f-${p.id}`} id={p.id} x={at.x} y={at.y} r={solo ? 26 : 40} state="focus" label={false} onPick={onPick} onHover={onHover} />}
-      {c && story && <ArcTags key={`t-${c.id}`} L={story} n={c.moments.length} />}
+      {p && at && <Token key={`f-${p.id}`} id={p.id} x={at.x} y={at.y} r={solo ? 26 : 40} state="focus" onPick={onPick} onHover={onHover} />}
     </svg>
   );
 }

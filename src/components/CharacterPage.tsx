@@ -159,7 +159,7 @@ export function CharacterPage({ id, profiles, avg, ranks, open }: {
             <div className="inset">
               <span className="kicker">On the map</span>
               <MoralMap profiles={profiles} visible={everyone} focus={id} step={step} onPick={(q) => q !== id && open(q)} solo />
-              <p className="muted">Where {c.face} stands among the whole cast. The trail follows the story, moment by moment.</p>
+              <p className="muted">Where {c.face} stands among the whole cast. Their portrait moves with each moment.</p>
             </div>
           </div>
         </section>

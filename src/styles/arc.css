@@ -1,88 +1,33 @@
-/* ── A character's story on the moral map (Arc.tsx) + the glass hover card ── */
-
-/* The drawing never takes the pointer: hovering through it reaches the faces and the map underneath. */
-.map .st, .map .st-tags { pointer-events: none; }
-
-/* Everything else steps back while one character is in focus. */
-.map .st-veil { fill: #060609; opacity: .46; }
-.map .st-veil.solo { opacity: .26; }
-.map.focused .token.dim { opacity: .16; }
-.map.focused .token.dim:hover, .map.focused .token.dim:focus-visible { opacity: .9; }
-.map.focused .quad text { opacity: .05; }
-
-/* The line through their moments, reddening as their choices darken */
-.map .st-case { fill: none; stroke: #07070a; stroke-opacity: .72; stroke-width: 10; stroke-linecap: round; }
-.map .st-seg { fill: none; stroke-width: 5; stroke-linecap: round; }
-.map.solo .st-case { stroke-width: 11; }
-.map.solo .st-seg { stroke-width: 5.5; }
-.map .st-draw { stroke-dasharray: 1 2; animation: st-draw .5s cubic-bezier(.35, .6, .3, 1) both; }
-@keyframes st-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
-.map .st-chev path { fill: none; stroke: #07070a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
-
-/* Numbered dots: a light ring for the face they show, solid red for the mask */
-.map .st-node { transform-box: fill-box; transform-origin: center; animation: st-pop .35s cubic-bezier(.3, 1.4, .5, 1) both; }
-.map .st-node circle { stroke-width: 3.5; transition: r .3s; }
-.map .st-node.face circle { fill: #0d0d12; stroke: var(--bone); }
-.map .st-node.mask circle { fill: var(--red); stroke: #0d0d12; }
-.map .st-node text { font-weight: 800; pointer-events: none; font-variant-numeric: tabular-nums; }
-.map .st-node.face text { fill: var(--bone); }
-.map .st-node.mask text { fill: #fff; }
-.map .st-node.on circle { stroke-width: 4.5; filter: drop-shadow(0 0 8px rgba(255, 255, 255, .7)); }
-.map .st-node.face.on circle { stroke: #fff; }
-@keyframes st-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
-
-/* Where each self sits on average, and the gap between them */
-.map .st-mark { stroke-width: 3.5; }
-.map .st-mark.face { fill: #0d0d12; stroke: var(--bone); }
-.map .st-mark.mask { fill: var(--red); stroke: #0d0d12; }
-.map .st-split { animation: st-in .4s ease both; }
-.map .st-split-case { stroke: #07070a; stroke-opacity: .6; stroke-width: 7; stroke-linecap: round; }
-.map .st-split-line { stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: round; }
-.map .st-leader { stroke: rgba(236, 230, 220, .55); stroke-width: 1.5; stroke-dasharray: 2 4; }
-
-/* Labels: dark pills that read on both halves of the map */
-.map .st-fade { animation: st-in .35s ease both; }
-@keyframes st-in { from { opacity: 0; } to { opacity: 1; } }
-.map .st-pill rect { fill: rgba(9, 9, 13, .88); stroke: rgba(236, 230, 220, .4); stroke-width: 1.5; }
-.map .st-pill.mask rect { stroke: rgba(225, 29, 46, .9); }
-.map .st-pill.on rect { stroke: #fff; stroke-width: 2.5; }
-.map .st-pill text { fill: #f2efe8; font-weight: 700; }
-.map .st-pill .k { font-weight: 800; letter-spacing: .08em; fill: #b9b2a6; }
-.map .st-pill.mask .k { fill: #ff7480; }
-.map .st-pill.face-tag rect { fill: var(--bone); stroke: #0d0d12; stroke-width: 2; }
-.map .st-pill.face-tag text { fill: #111116; }
-.map .st-pill.face-tag .k { fill: #6d665b; }
-.map .st-pill.mask-tag rect { fill: var(--red); stroke: #0d0d12; stroke-width: 2; }
-.map .st-pill.mask-tag text, .map .st-pill.mask-tag .k { fill: #fff; }
-.map .st-pill.mask-tag .k { opacity: .78; }
-.map .st-pill.split-tag rect { fill: rgba(9, 9, 13, .72); stroke: #cfc8bc; stroke-dasharray: 4 3; }
-.map .st-pill.split-tag text { fill: #e6e0d6; font-style: italic; font-weight: 600; }
-
-/* ── The hover card: glass, so the story shows through ── */
-.mapbox .preview {
-  background: linear-gradient(160deg, rgba(22, 22, 28, .62), rgba(10, 10, 14, .5));
-  -webkit-backdrop-filter: blur(3px) saturate(1.15); backdrop-filter: blur(3px) saturate(1.15);
-  border-color: rgba(255, 255, 255, .1);
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
-  overflow-y: auto; scrollbar-width: none;
+.map-story, .map-empty {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 0 clamp(16px, 3vw, 32px);
 }
-.preview .pv-traits { display: grid; gap: 5px; margin-top: 12px; }
-.preview .pv-traits > div { display: grid; grid-template-columns: 7.4em 1fr 6.6em 1.5em; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 600; color: #b9b8c0; }
-.preview .pv-traits i { display: block; height: 5px; background: rgba(255, 255, 255, .12); border-radius: 3px; overflow: hidden; }
-.preview .pv-traits i i { height: 100%; background: var(--c); border-radius: 3px; }
-.preview .pv-traits em { font-style: normal; color: var(--ink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.preview .pv-tier { display: grid; place-items: center; height: 19px; border-radius: 4px; font-family: var(--display); font-size: 12px; letter-spacing: .02em; color: #0b0b0f; background: var(--bone); text-shadow: none; }
-.preview .pv-tier.S { background: var(--red); color: #fff; }
-.preview .pv-tier.A { background: #ff7480; }
-.preview .pv-tier.C, .preview .pv-tier.D { background: rgba(255, 255, 255, .16); color: var(--ink); }
+.map-story summary, .map-empty { padding-block: 20px; font-weight: 700; }
+.map-story summary { cursor: pointer; }
+.map-story summary::marker { color: var(--red); }
+.map-subject { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+.map-subject label, .map-subject span, .map-story small { font-size: 13px; color: var(--mute); }
+.map-subject label { display: grid; gap: 4px; max-width: 100%; }
+.map-subject select { color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: inherit; font-weight: 700; }
+.map-subject a { color: var(--ink); font-weight: 600; margin-inline-start: auto; }
+.map-story ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 36px; padding: 0 0 12px 22px; }
+.map-story li { border-top: 1px solid var(--line); padding-top: 12px; }
+.map-story li::marker { color: var(--mute); }
+.map-story b { display: block; margin-block: 6px; }
+.map-story .mask { color: #ff8993; }
+.map-story li p { margin: 0; font-size: 14px; color: var(--mute); }
 
-/* One line per mark on the drawing */
-.preview .pv-key { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, .1); display: grid; gap: 5px; }
-.preview .pv-key li { display: grid; grid-template-columns: 38px 1fr; gap: 9px; align-items: center; font-size: 12px; line-height: 1.3; color: #cfccc4; }
-.preview .pv-key svg { display: block; width: 38px; height: 16px; overflow: visible; }
-.preview .pv-key b { color: var(--ink); font-weight: 700; }
-
-/* Short screens: keep the card inside the map by dropping the sentence first, then the bars */
-@container (max-height: 640px) { .preview .pv-verdict { display: none; } }
-@container (max-height: 520px) { .preview .pv-traits { display: none; } }
+.map-period { display:flex; align-self:center; padding:3px; margin-top:10px; border:1px solid var(--line); border-radius:24px; background:var(--panel); }
+.map-period button { background:transparent; border:0; cursor:pointer; padding:7px clamp(8px,2vw,20px); font-size:13px; color:var(--mute); border-radius:20px; }
+.map-period button[aria-pressed=true] { background:var(--bone); color:#141418; font-weight:700; }
+.map-period button:hover { text-decoration:underline; }
+.map-note, .tension-breakdown p { color:var(--mute); font-size:14px; line-height:1.55; }
+.map-story li[aria-current] { border-color:var(--red); }
+.map-story li p + small { display:block; margin-top:8px; }
+.tension-breakdown { margin-top:16px; border-top:1px solid var(--line); padding-top:16px; }
+.tension-breakdown summary { cursor:pointer; font-weight:700; }
+.tension-breakdown b { color:var(--ink); }
+.lb-ask > p { max-width:64ch; font-size:14px; color:var(--mute); }

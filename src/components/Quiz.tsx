@@ -101,13 +101,13 @@ const YOU_LINE: Record<string, string> = {
   Predator: 'Ruthless, and only ever for yourself.',
   Redeemed: 'You ended far lighter than you began.',
   Fallen: 'You began in the light and walked out of it.',
-  'Justified sinner': 'Dirty hands, a real cause.',
+  'Dirty hands': 'You use harmful methods to help others.',
   Guardian: 'You hold the line, mostly clean.',
   'Tragic villain': 'You do harm, and it harms you back.',
-  Drifter: 'You never fully commit to either side.',
+  Drifter: 'You look after yourself with relatively little harm to others.',
 };
 
-const JUDGE: Record<'util' | 'duty' | 'virtue', string> = { util: 'Utilitarian', duty: 'Kantian', virtue: 'Virtue' };
+const JUDGE: Record<'util' | 'duty' | 'virtue', string> = { util: 'Outcomes', duty: 'Duty', virtue: 'Character' };
 const tone = (v: Lens) => (v > 0 ? 'up' : v < 0 ? 'down' : 'mid');
 
 /* ───────── Pieces ───────── */
@@ -208,7 +208,7 @@ function Scene({ r, idx, total, pick, onPick, onNext }: {
               <p>{r.m.choice}</p>
             </div>
             <div className="qz-judges-wrap">
-              <small>How three schools of philosophy judge it</small>
+              <small>Three readings of the original choice</small>
               <div className="qz-judges">
                 {(Object.keys(JUDGE) as (keyof typeof JUDGE)[]).map((k) => (
                   <span key={k} className={`qz-judge ${tone(r.m[k])}`} title={LENS_INFO[k].ask}>

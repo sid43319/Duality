@@ -35,7 +35,14 @@ export function Radar({ f, avg, className = 'radar' }: {
     };
     fit();
     document.fonts?.ready.then(fit);
-    const ro = new ResizeObserver(fit);
+    // Fitting the viewBox changes the SVG's height. Watching that change can
+    // alternate between two subpixel sizes and move everything below the chart.
+    let width = svg.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (svg.clientWidth === width) return;
+      width = svg.clientWidth;
+      fit();
+    });
     ro.observe(svg);
     return () => ro.disconnect();
   }, []);

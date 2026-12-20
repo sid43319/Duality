@@ -540,7 +540,7 @@ const BASE: Character[] = [
         'Karuizawa hides a past of brutal bullying.',
         'He lets her old trauma be dragged back up, saves her, then makes her his loyal tool.',
         'Is a rescue still kind if you planned to own her?'),
-      m('The rooftop', 'Season 2, Ep. 13', 'mask', [70, 40, 30, 10, 4], [1, -1, 0],
+      m('The rooftop', 'Season 2, Ep. 12', 'mask', [70, 40, 30, 10, 4], [1, -1, 0],
         'Ryuen corners Kei on the roof to unmask the strategist behind Class D.',
         'Ayanokoji walks in and beats Ryuen\'s whole crew alone.',
         'Is violence acceptable when it ends a bully\'s reign?'),
