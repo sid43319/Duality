@@ -18,11 +18,12 @@ const pending = new Map<string, Promise<string | null>>();
 function probe(path: string): Promise<string | null> {
   if (cache.has(path)) return Promise.resolve(cache.get(path)!);
   if (!pending.has(path)) {
+    const suffixes = /\.(webp|jpe?g|png)$/i.test(path) ? [''] : EXT.map(ext => '.' + ext);
     const tryExt = (i: number): Promise<string | null> =>
-      i >= EXT.length
+      i >= suffixes.length
         ? Promise.resolve(null)
         : new Promise((res) => {
-            const url = `${import.meta.env.BASE_URL}${path}.${EXT[i]}`;
+            const url = `${import.meta.env.BASE_URL}${path}${suffixes[i]}`;
             const img = new Image();
             img.onload = () => res(url);
             img.onerror = () => res(tryExt(i + 1));
@@ -58,22 +59,35 @@ const CHAIN = {
   heroMask: (id: string) => [`characters/hero/${id}-mask`, `characters/hero/${id}-face`, `characters/${id}`],
 };
 
-// Keep the animated stills in their own tellings. Reuse the film frames for the main portraits.
-const filmPortraits: Record<string, string> = {
-  peter: 'characters/versions/peter-1',
-  gwen: 'characters/versions/gwen-3',
+// Scene art stays tied to its telling. Main portraits can use distinct face and mask sources.
+type PortraitSource = { full: string } & Partial<Record<keyof typeof CHAIN, string>>;
+const filmPortraits: Record<string, PortraitSource> = {
+  peter: { full: 'characters/versions/peter-1', heroMask: 'characters/hero/peter-raimi.jpg' },
+  gwen: { full: 'characters/versions/gwen-3' },
+  joker: { full: 'characters/versions/joker-4', heroFace: 'moments/joker-7', heroMask: 'moments/joker-9' },
+  norman: { full: 'characters/versions/norman-1', heroMask: 'moments/norman-3' },
+  bruce: { full: 'characters/hero/bruce-film.jpg', face: 'characters/versions/bruce-6', heroMask: 'moments/bruce-10' },
+  lana: { full: 'characters/hero/lana-season1.jpg' },
 };
 
 export function useArt(id: string, kind: keyof typeof CHAIN = 'full') {
-  const preferred = id === 'lana'
-    ? (kind === 'heroFace' || kind === 'full' ? 'characters/lana' : 'moments/lana-6')
-    : filmPortraits[id];
+  const source = filmPortraits[id];
+  const preferred = source?.[kind] ?? source?.full;
   const paths = CHAIN[kind](id);
   return useImg(...(preferred ? [preferred, ...paths] : paths));
 }
 
 export const initials = (name: string) =>
   name.replace(/^(Prince|Princess|Count|Darth|Mr\.|Lord|The)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('');
+
+/** Keep the head and shoulders in view for the full-length season one photo. */
+export function faceFrame(id: string, r: number) {
+  const scale = id === 'lana' ? 1.65 : 1;
+  return {
+    x: -r * scale * (id === 'lana' ? 1.18 : 1), y: -r,
+    width: 2 * r * scale, height: 2 * r * scale, preserveAspectRatio: id === 'lana' ? 'xMidYMin slice' : 'xMidYMid slice',
+  };
+}
 
 /** Round face for HTML contexts. */
 export function Portrait({ id, className = '', alt = true }: { id: string; className?: string; alt?: boolean }) {

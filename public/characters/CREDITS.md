@@ -647,3 +647,9 @@ These images are screenshots and stills from the community wikis named below (im
 | maul-3.webp | Star Wars: Maul - Shadow Lord | starwars.fandom.com | MSL-Chapter10-Thumbnail.png |
 | maul-4.webp | Solo: A Star Wars Story (2018) | starwars.fandom.com | SASWS_Slashfilm_Maul_HS.png |
 | maul-5.webp | Star Wars Rebels | starwars.fandom.com | Maul_Rebels.jpg |
+
+## Live-action split portraits
+
+- Peter Parker's mask — Spider-Man (2002), Columbia Pictures, via [Looper](https://www.looper.com/345731/the-ending-of-sam-raimis-spider-man-explained/).
+- Bruce Wayne — The Dark Knight, Warner Bros., via [AceShowbiz](https://www.aceshowbiz.com/images/still/dark_knight07.jpg).
+- Lana Lang — Kristin Kreuk, Smallville season one, The WB, [promotional portrait](https://www.pinterest.com/pin/smallville-season-1-promo--682436149760215664/).

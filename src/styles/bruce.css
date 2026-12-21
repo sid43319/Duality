@@ -1,0 +1,20 @@
+/* Bale's suit portrait and cockpit close-up meet at the nose, with eyes at 39%. */
+:is(.splitart, .split-portrait, .qz-tile) img:is(.sa-l, .light, .l)[src$="/hero/bruce-film.jpg"] {
+  width: auto;
+  height: 225%;
+  top: -36%;
+  left: 50%;
+  translate: -53% 0;
+  clip-path: inset(0 47% 0 0);
+  filter: grayscale(1) contrast(1.05);
+}
+
+:is(.splitart, .split-portrait, .qz-tile) img:is(.sa-r, .dark, .r)[src$="/moments/bruce-10.webp"] {
+  width: auto;
+  height: 134%;
+  top: -5%;
+  left: 50%;
+  translate: -49.5% 0;
+  clip-path: inset(0 0 0 49.5%);
+  filter: brightness(1.35) contrast(1.02);
+}

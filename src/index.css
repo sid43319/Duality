@@ -451,17 +451,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :is(.splitart, .split-portrait, .qz-tile) img[src$="/hero/ayanokoji-mask.webp"] {
   --seam: 52%; height: 130%; top: -14%;
 }
-:is(.splitart, .split-portrait, .qz-tile) img[src$="/characters/lana.webp"] {
-  --seam: 47%; height: 100%; top: 0;
+:is(.splitart, .split-portrait, .qz-tile) img[src$="/hero/lana-season1.jpg"] {
+  --seam: 58.5%; height: 247%; top: -5%;
 }
-:is(.splitart, .split-portrait, .qz-tile) img[src$="/moments/lana-6.webp"] {
-  --seam: 48%; height: 107%; top: 0;
+:is(.splitart, .split-portrait, .qz-tile) img[src$="/hero/peter-raimi.jpg"] {
+  --seam: 44%; height: 103%; top: 1%;
 }
-:is(.splitart, .split-portrait, .qz-tile) img:is([src$="/characters/versions/peter-1.webp"], [src$="/characters/versions/gwen-3.webp"], [src*="/hero/ayanokoji-"], [src$="/characters/lana.webp"], [src$="/moments/lana-6.webp"]) {
+:is(.splitart, .split-portrait, .qz-tile) img:is([src$="/characters/versions/peter-1.webp"], [src$="/characters/versions/gwen-3.webp"], [src*="/hero/ayanokoji-"], [src$="/hero/lana-season1.jpg"], [src$="/hero/peter-raimi.jpg"]) {
   width: auto; left: 50%; translate: calc(-1 * var(--seam)) 0;
   &:is(.sa-l, .light, .l) { clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
   &:is(.sa-r, .dark, .r) { clip-path: inset(0 0 0 var(--seam)); }
 }
-:is(.splitart, .split-portrait, .qz-tile) img:is(.sa-r, .dark, .r):is([src$="/characters/versions/peter-1.webp"], [src$="/characters/versions/gwen-3.webp"]) {
+:is(.splitart, .split-portrait, .qz-tile) img:is(.sa-r, .dark, .r):is([src$="/hero/lana-season1.jpg"], [src$="/hero/peter-raimi.jpg"].own, [src$="/characters/versions/gwen-3.webp"]) {
   filter: saturate(1.3) contrast(1.05) brightness(1.14);
 }
+
+.portrait img[src$="/hero/lana-season1.jpg"] { width: 165%; height: 165%; margin-left: -47.35%; }

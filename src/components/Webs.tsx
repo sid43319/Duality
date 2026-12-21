@@ -5,7 +5,7 @@ import { verdict, type Profile } from '../model';
 import type { UniverseId } from '../types';
 import { Emblem } from './Emblems';
 import { Backdrop } from './Theme';
-import { Portrait, initials, useArt } from './Portrait';
+import { Portrait, faceFrame, initials, useArt } from './Portrait';
 
 /* ───────── Worlds: one relationship web per universe (#/worlds, #/world/<u>) ───────── */
 
@@ -250,7 +250,7 @@ function Node({ id, at, profile, dim, on, onEnter, onLeave, onClick, onFocus, on
       <clipPath id={`wb-clip-${id}`}><circle r={r} /></clipPath>
       <circle r={r} fill="#15151b" />
       {url
-        ? <image href={url} x={-r} y={-r} width={2 * r} height={2 * r} preserveAspectRatio="xMidYMin slice" clipPath={`url(#wb-clip-${id})`} />
+        ? <image href={url} {...faceFrame(id, r)} clipPath={`url(#wb-clip-${id})`} />
         : <text className="mono" y={r * 0.22} style={{ fill: col }} fontSize={r * 0.7}>{initials(c.face)}</text>}
       {c.spotlight && (
         <g className="badge" transform={`translate(${R * 0.72} ${-R * 0.72})`}>

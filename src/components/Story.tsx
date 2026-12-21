@@ -4,7 +4,7 @@ import { LENS_INFO, lensVerdict, level, lightOf, tierOf, type Point, type Profil
 import type { Character, Moment } from '../types';
 import { lightness, useTween, type Effect } from '../lib/live';
 import { smooth } from './MoralMap';
-import { useArt, useImg } from './Portrait';
+import { faceFrame, useArt, useImg } from './Portrait';
 
 /** A still for a moment, falling back to the side's portrait. */
 function useStill(c: Character, i: number) {
@@ -255,7 +255,7 @@ export function LiveCompass({ c, profiles, trail, at, end, moment, side, compact
       {at && (
         <g className={`lc-tok ${side}`} transform={`translate(${cx(tx)},${cy(ty)})`}>
           <circle r={r + 3} className="lc-tok-ring" />
-          {face ? <image href={face} x={-r} y={-r} width={r * 2} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#lc-tok-${c.id})`} />
+          {face ? <image href={face} {...faceFrame(c.id, r)} clipPath={`url(#lc-tok-${c.id})`} />
             : <circle r={r} fill="#17171e" />}
         </g>
       )}

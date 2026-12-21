@@ -3,7 +3,7 @@ import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
 import { verdict, type Point, type Profile } from '../model';
 import { Emblem } from './Emblems';
 import { SPOTLIGHT } from './HomeParts';
-import { initials, useArt } from './Portrait';
+import { faceFrame, initials, useArt } from './Portrait';
 
 type Box = { L: number; R: number; T: number; B: number };
 type Rect = { x0: number; x1: number; y0: number; y1: number };
@@ -151,7 +151,7 @@ function Token({ id, x, y, r, state, spot, beacon = false, onPick }: {
         <circle r={r + 3} fill={col} />
         <clipPath id={clip}><circle r={r} /></clipPath>
         {url ? (
-          <image href={url} x={-r} y={-r} width={r * 2} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+          <image href={url} {...faceFrame(id, r)} clipPath={`url(#${clip})`} />
         ) : (
           <>
             <circle r={r} fill="#15151b" />
@@ -251,7 +251,11 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
     return (x >= 50) === q.right && (y >= 50) === q.top;
   })), [ids, profiles]);
 
-  const labels = useMemo(() => (solo || focus || compact ? null : placeLabels(ids, layout, radius, font)), [ids, layout, radius, font, solo, focus, compact]);
+  // The interactive map identifies each portrait in its hover, focus or tap card.
+  const labels = useMemo(
+    () => (explore || solo || focus || compact ? null : placeLabels(ids, layout, radius, font)),
+    [ids, layout, radius, font, explore, solo, focus, compact],
+  );
 
   const order = live ? [...ids.filter((id) => id !== live && id !== focus), live] : ids.filter((id) => id !== focus);
 
