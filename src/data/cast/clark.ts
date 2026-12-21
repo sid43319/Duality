@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const clark: Character = {
-  id: 'clark', face: 'Clark Kent', mask: 'Kal-El', universe: 'sv', spotlight: true,
+  id: 'clark', face: 'Clark Kent', mask: 'Kal-El', universe: 'sv', extended: true,
   question: 'Can you stay human when you are made to be more than human?',
   wound: 'He is an alien raised as a farm boy, strong enough to hurt anyone and bound to hide it from everyone he loves.',
   moments: [

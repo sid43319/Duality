@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const harvey: Character = {
-  id: 'harvey', face: 'Harvey Dent', mask: 'Two-Face', universe: 'bat', spotlight: true,
+  id: 'harvey', face: 'Harvey Dent', mask: 'Two-Face', universe: 'bat', extended: true,
   question: 'If chance decides, who is guilty?',
   wound: 'Half his face was scarred in an attack that set free the anger he had buried for years.',
   versions: [

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from './data/characters';
 import { AXES, RANKS, fingerprint, profile, type AxisKey, type Profile, type RankKey } from './model';
-import { Home } from './components/Home';
+import { Home, SectionNav, sections, type Section } from './components/Home';
 import { CharacterPage } from './components/CharacterPage';
 import { Quiz } from './components/Quiz';
-import { DEFAULT_WORLD, Webs } from './components/Webs';
+import { Webs } from './components/Webs';
 import type { UniverseId } from './types';
 
 const PROFILES: Record<string, Profile> = Object.fromEntries(CHARACTERS.map((c) => [c.id, profile(c)]));
@@ -20,11 +20,11 @@ const AVG = Object.fromEntries(
   AXES.map((a) => [a.key, IDS.reduce((s, id) => s + PRINTS[id][a.key], 0) / IDS.length]),
 ) as Record<AxisKey, number>;
 
-/** Routes: #/ is the map, #/<id> a character, #/quiz the test, #/worlds and #/world/<universe> the webs. Old #<id> links still work. */
+/** Routes: #/ is Spotlight, #/<id> a character, #/quiz the test, #/worlds and #/world/<universe> the webs. Old #<id> links still work. */
 const route = () => {
   const h = location.hash.replace(/^#\/?/, '');
-  if (h === 'worlds') return `world/${DEFAULT_WORLD}`;
-  if (h.startsWith('world/')) return h.slice(6) in UNIVERSES ? h : `world/${DEFAULT_WORLD}`;
+  if (Object.hasOwn(sections, h)) return h;
+  if (h.startsWith('world/')) return h.slice(6) in UNIVERSES ? h : 'worlds';
   return h === 'quiz' || BY_ID[h] ? h : null;
 };
 /** The universe of a #/world/<u> route, or null for any other page. */
@@ -39,24 +39,27 @@ export default function App() {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  const open = useCallback((next: string | null) => { location.hash = next ? `/${next}` : '/'; }, []);
+  const open = useCallback((next: string | null) => { location.hash = next ? `/${next}` : 'map'; }, []);
 
   const world = worldOf(id);
+  const section: Section | null = world ? 'worlds' : id && (id === 'quiz' || BY_ID[id]) ? null : (id as Section | null) ?? 'spotlight';
 
   useEffect(() => {
     document.title = world ? `${UNIVERSES[world].name} · Worlds · Duality`
+      : section ? section === 'spotlight' ? 'Duality' : sections[section] + ' · Duality'
       : id === 'quiz' ? 'The Duality test · Duality' : id ? `${BY_ID[id].face} / ${BY_ID[id].mask} · Duality` : 'Duality';
-  }, [id, world]);
+  }, [id, world, section]);
 
   return (
     <>
+      {section && <SectionNav active={section} />}
       {world
         ? <Webs key={world} u={world} profiles={PROFILES} />
         : id === 'quiz'
         ? <Quiz profiles={PROFILES} open={open} />
-        : id
-        ? <CharacterPage key={id} id={id} profiles={PROFILES} avg={AVG} ranks={AXIS_RANK} open={open} />
-        : <Home profiles={PROFILES} order={ORDER} open={open} />}
+        : section
+        ? <Home section={section} profiles={PROFILES} order={ORDER} open={open} />
+        : id ? <CharacterPage key={id} id={id} profiles={PROFILES} avg={AVG} ranks={AXIS_RANK} open={open} /> : null}
       <footer className="foot">
         <div className="foot-in">
           <div className="foot-brand">
@@ -64,7 +67,7 @@ export default function App() {
             <p>The moral map of fiction's split souls.</p>
           </div>
           <nav className="foot-nav" aria-label="Footer">
-            <a href="#/">The map</a>
+            <a href="#map">The map</a>
             <a href="#/quiz">Take the test</a>
             <a href={`${import.meta.env.BASE_URL}characters/CREDITS.md`} target="_blank" rel="noreferrer">Image credits</a>
           </nav>

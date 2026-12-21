@@ -11,7 +11,7 @@ export const maul: Character = {
   id: 'maul', face: 'Darth Maul', mask: 'Lord Maul', universe: 'sw',
   question: 'Can someone forged into a weapon ever become anything else?',
   wound: 'Taken from his mother as a child and made into Sidious\'s weapon, he was cut in half, thrown away and replaced.',
-  spotlight: true,
+  extended: true,
   versions: [TPM, CW, SL, SOLO, REB],
   moments: [
     m('Duel of the Fates', 'Episode I', 'face', [95, 5, 15, 90, 5], [-2, -2, -2],

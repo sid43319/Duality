@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const bruce: Character = {
-  id: 'bruce', face: 'Bruce Wayne', mask: 'Batman', universe: 'bat', spotlight: true,
+  id: 'bruce', face: 'Bruce Wayne', mask: 'Batman', universe: 'bat', extended: true,
   question: 'Does refusing to kill make you good, or make you complicit?',
   wound: 'He watched a mugger kill his parents in Crime Alley when he was a boy.',
   versions: [

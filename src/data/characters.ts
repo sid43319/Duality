@@ -24,11 +24,11 @@ export const firstName = (c: Character) => SHORT[c.id] ?? c.face.replace(/^(Prin
 const CAST = Object.values(import.meta.glob<Record<string, Character>>('./cast/*.ts', { eager: true }))
   .flatMap((mod) => Object.values(mod).filter((v): v is Character => !!v && typeof v === 'object' && 'moments' in v));
 const U_ORDER = Object.keys(UNIVERSES);
-/** Everyone, grouped by universe in the order above; spotlight characters first within a universe, then by name. */
+/** Everyone, grouped by universe in the order above; longer profiles first within a universe, then by name. */
 export const CHARACTERS: Character[] = CAST
   .map((c, i) => ({ c, i }))
   .sort((a, b) => U_ORDER.indexOf(a.c.universe) - U_ORDER.indexOf(b.c.universe)
-    || Number(!!b.c.spotlight) - Number(!!a.c.spotlight) || a.c.face.localeCompare(b.c.face))
+    || Number(!!(b.c.spotlight || b.c.extended)) - Number(!!(a.c.spotlight || a.c.extended)) || a.c.face.localeCompare(b.c.face))
   .map(({ c }) => c);
 
 export const BY_ID: Record<string, Character> = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));

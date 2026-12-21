@@ -58,7 +58,19 @@ const CHAIN = {
   heroMask: (id: string) => [`characters/hero/${id}-mask`, `characters/hero/${id}-face`, `characters/${id}`],
 };
 
-export const useArt = (id: string, kind: keyof typeof CHAIN = 'full') => useImg(...CHAIN[kind](id));
+// Keep the animated stills in their own tellings. Reuse the film frames for the main portraits.
+const filmPortraits: Record<string, string> = {
+  peter: 'moments/peter-8',
+  gwen: 'characters/versions/gwen-3',
+};
+
+export function useArt(id: string, kind: keyof typeof CHAIN = 'full') {
+  const preferred = id === 'lana'
+    ? (kind === 'heroFace' || kind === 'full' ? 'characters/lana' : 'moments/lana-6')
+    : filmPortraits[id];
+  const paths = CHAIN[kind](id);
+  return useImg(...(preferred ? [preferred, ...paths] : paths));
+}
 
 export const initials = (name: string) =>
   name.replace(/^(Prince|Princess|Count|Darth|Mr\.|Lord|The)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('');

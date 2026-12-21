@@ -13,7 +13,7 @@ export const anakin: Character = {
   id: 'anakin', face: 'Anakin Skywalker', mask: 'Darth Vader', universe: 'sw',
   question: 'Is love that refuses loss a virtue or a sickness?',
   wound: 'Born a slave, he left his mother behind and never stopped fearing he would lose someone again.',
-  spotlight: true,
+  extended: true,
   versions: [TPM, AOTC, CW, ROTS, REB, KEN, ROTJ],
   moments: [
     m('Leaving his mother', 'Episode I', 'face', [10, 60, 70, 70, 2], [1, 1, 1],

@@ -9,7 +9,7 @@ export const matt: Character = {
   id: 'matt', face: 'Matt Murdock', mask: 'Daredevil', universe: 'dd',
   question: 'Can you serve the law by day and break it by night?',
   wound: 'Blinded as a boy saving a stranger, he lost his father to men who wanted a fight thrown.',
-  spotlight: true,
+  extended: true,
   versions: [DD, DEF, BA],
   moments: [
     m('Nelson and Murdock', 'Season 1, Ep. 1', 'face', [5, 90, 20, 30, 3], [1, 2, 2],

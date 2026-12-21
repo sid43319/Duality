@@ -339,7 +339,7 @@ function Results({ res, profiles, open, restart }: {
         <div className="qz-actions">
           <button className="btn red" onClick={restart}>Take it again</button>
           <button className="btn" onClick={share}>{copied ? 'Copied' : 'Copy my result'}</button>
-          <a className="btn" href="#/">Back to the map</a>
+          <a className="btn" href="#map">Back to the map</a>
         </div>
       </section>
     </div>

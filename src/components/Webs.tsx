@@ -9,9 +9,9 @@ import { Portrait, initials, useArt } from './Portrait';
 
 /* ───────── Worlds: one relationship web per universe (#/worlds, #/world/<u>) ───────── */
 
+const VIEWS = ['Web', 'Relationships', 'Characters'] as const;
 const W = 1000, H = 640;
 const U_IDS = Object.keys(UNIVERSES) as UniverseId[];
-export const DEFAULT_WORLD: UniverseId = 'sw';
 
 type Focus = { t: 'node'; id: string } | { t: 'tie'; i: number } | null;
 interface Pt { x: number; y: number }
@@ -64,6 +64,8 @@ export function Webs({ u, profiles }: { u: UniverseId; profiles: Record<string, 
   const pos = useMemo(() => layout(u, ids), [u, ids]);
   const lines = useMemo(() => edges(ties, pos), [ties, pos]);
 
+  const [view, setView] = useState<typeof VIEWS[number]>('Web');
+  const tabs = useRef<HTMLDivElement>(null);
   const [hov, setHov] = useState<Focus>(null);
   const [pin, setPin] = useState<Focus>(null);
   const focus = hov ?? pin;
@@ -85,15 +87,18 @@ export function Webs({ u, profiles }: { u: UniverseId; profiles: Record<string, 
   }, [focus, ties]);
 
   const hover = (f: Focus) => (e: PointerEvent) => { if (e.pointerType === 'mouse') setHov(f); };
-  const showTie = (i: number, scroll = false) => {
-    setPin((p) => (p?.t === 'tie' && p.i === i ? null : { t: 'tie', i }));
-    if (scroll && matchMedia('(max-width: 979px)').matches) panel.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const choose = (next: Focus) => {
+    setPin(next);
+    if (next && matchMedia('(max-width: 979px)').matches) {
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'nearest' }));
+    }
   };
+  const showTie = (i: number) => choose(pin?.t === 'tie' && pin.i === i ? null : { t: 'tie', i });
   // A mouse click on a face opens the profile. A tap first selects; tapping the same face again opens it.
   const nodeClick = (id: string) => (e: MouseEvent) => {
     if (pointer.current !== 'mouse' && !(pin?.t === 'node' && pin.id === id)) {
       e.preventDefault();
-      setPin({ t: 'node', id });
+      choose({ t: 'node', id });
     }
   };
 
@@ -101,105 +106,122 @@ export function Webs({ u, profiles }: { u: UniverseId; profiles: Record<string, 
 
   return (
     <div className="wb" style={{ '--c': uni.color } as CSSProperties}>
-      <header className="wb-top">
-        <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
-        <span className="wb-top-title">Worlds</span>
-        <nav className="wb-top-nav" aria-label="Site">
-          <a href="#/">The map</a>
-          <a href="#/quiz">Take the test</a>
-        </nav>
-      </header>
 
-      <section className="wb-intro wrap">
-        <span className="wb-kicker">Worlds</span>
-        <h1>Who shaped whom</h1>
-        <p>Every universe as a web of the people in it: who loved, trained, used, betrayed and saved whom. Hover a face to light up their ties, or a line to read the story behind it.</p>
-      </section>
-
-      <nav className="wb-tabs wrap" aria-label="Universes">
-        {U_IDS.map((k) => {
-          const n = CHARACTERS.filter((c) => c.universe === k).length;
-          return (
-            <a key={k} href={`#/world/${k}`} className={`wb-tab${k === u ? ' on' : ''}`} aria-current={k === u ? 'page' : undefined}
-              style={{ '--c': UNIVERSES[k].color } as CSSProperties}>
-              <Emblem u={k} size={18} />
-              <span className="nm">{UNIVERSES[k].name}</span>
-              <span className="ct">{n}</span>
-            </a>
-          );
-        })}
+      <nav className="wb-picker wrap" aria-label="Universes">
+        <a href="#worlds">← All worlds</a>
+        <select aria-label="Switch world" value={u} onChange={e => { location.hash = '/world/' + e.target.value; }}>
+          {U_IDS.map(k => <option key={k} value={k}>{UNIVERSES[k].name}</option>)}
+        </select>
       </nav>
 
       <Backdrop u={u} strength={0.7}>
-        <div className="wb-stage wrap">
-          <div className="wb-web">
-            <div className="wb-head">
-              <h2><Emblem u={u} size={26} /> {uni.name}</h2>
-              <p><span className="wb-medium">{uni.medium}</span> {web.blurb}</p>
-            </div>
-            {ids.length ? (
-              <svg className={`wb-svg${focus ? ' focused' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group"
-                aria-label={`Relationship web for ${uni.name}`} onPointerDown={(e) => { pointer.current = e.pointerType; }}>
-                <rect className="wb-bgclick" width={W} height={H} fill="transparent" onClick={() => setPin(null)} />
-                <g className="wb-edges">
-                  {lines.map(({ tie, i, d }) => (
-                    <g key={i} className={`wb-edge k-${tie.kind}${tieOn(tie, i) ? '' : ' off'}${focus && tieOn(tie, i) ? ' on' : ''}`}
-                      style={{ '--e': TIE_KINDS[tie.kind].color } as CSSProperties}
-                      onPointerEnter={hover({ t: 'tie', i })} onPointerLeave={hover(null)}
-                      onClick={(e) => { e.stopPropagation(); showTie(i); }}>
-                      <path className="line" d={d} />
-                      <path className="hit" d={d} />
-                    </g>
-                  ))}
-                </g>
-                <g className="wb-nodes">
-                  {ids.map((id) => (
-                    <Node key={id} id={id} at={pos[id]} profile={profiles[id]} dim={!!lit && !lit.has(id)}
-                      on={focus?.t === 'node' && focus.id === id}
-                      onEnter={hover({ t: 'node', id })} onLeave={hover(null)} onClick={nodeClick(id)}
-                      onFocus={() => setHov({ t: 'node', id })} onBlur={() => setHov(null)} />
-                  ))}
-                </g>
-                <g className="wb-labels" aria-hidden>
-                  {focus && lines.filter(({ tie, i }) => tieOn(tie, i)).map(({ tie, i, mid }) => (
-                    <text key={i} x={mid.x} y={mid.y} style={{ '--e': TIE_KINDS[tie.kind].color } as CSSProperties}>{tie.label}</text>
-                  ))}
-                </g>
-              </svg>
-            ) : <p className="wb-empty">This world's characters are on their way.</p>}
-            <Legend kinds={kinds} />
+        <div className="wrap">
+          <div className="wb-head">
+            <h1><Emblem u={u} size={26} /> {uni.name}</h1>
+            <p><span className="wb-medium">{uni.medium}</span> {web.blurb}</p>
           </div>
-
-          <aside className="wb-panel" ref={panel} aria-live="polite">
-            {focus?.t === 'node' ? <NodeCard id={focus.id} profile={profiles[focus.id]} ties={ties} onTie={(i) => showTie(i)} />
-              : focus?.t === 'tie' ? <TieCard tie={ties[focus.i]} />
-              : <Overview u={u} count={ids.length} ties={ties.length} />}
-          </aside>
+          <div className="wb-views" role="tablist" aria-label="Explore this world" ref={tabs}>
+            {VIEWS.map((label, i) => (
+              <button key={label} id={'view-' + label} role="tab" aria-selected={view === label}
+                aria-controls="wb-content" tabIndex={view === label ? 0 : -1}
+                onClick={() => { setView(label); setHov(null); }}
+                onKeyDown={e => {
+                  const target = { ArrowRight: (i + 1) % VIEWS.length, ArrowLeft: (i + VIEWS.length - 1) % VIEWS.length,
+                    Home: 0, End: VIEWS.length - 1 }[e.key];
+                  if (target === undefined) return;
+                  e.preventDefault();
+                  const tab = tabs.current?.querySelectorAll('button')[target];
+                  tab?.focus();
+                  tab?.click();
+                }}>
+                {label}{i > 0 && <span>{i === 1 ? ties.length : ids.length}</span>}
+              </button>
+            ))}
+          </div>
+          <div className="wb-stage" id="wb-content" role="tabpanel" aria-labelledby={'view-' + view}>
+            {view === 'Web' ? (
+              <div className="wb-web">
+                {ids.length ? (
+                  <svg className={`wb-svg${focus ? ' focused' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group"
+                    aria-label={`Relationship web for ${uni.name}`} onPointerDown={(e) => { pointer.current = e.pointerType; }}>
+                    <rect className="wb-bgclick" width={W} height={H} fill="transparent" onClick={() => setPin(null)} />
+                    <g className="wb-edges">
+                      {lines.map(({ tie, i, d }) => (
+                        <g key={i} className={`wb-edge k-${tie.kind}${tieOn(tie, i) ? '' : ' off'}${focus && tieOn(tie, i) ? ' on' : ''}`}
+                          style={{ '--e': TIE_KINDS[tie.kind].color } as CSSProperties}
+                          onPointerEnter={hover({ t: 'tie', i })} onPointerLeave={hover(null)}
+                          onClick={(e) => { e.stopPropagation(); showTie(i); }}>
+                          <path className="line" d={d} />
+                          <path className="hit" d={d} />
+                        </g>
+                      ))}
+                    </g>
+                    <g className="wb-nodes">
+                      {ids.map((id) => (
+                        <Node key={id} id={id} at={pos[id]} profile={profiles[id]} dim={!!lit && !lit.has(id)}
+                          on={focus?.t === 'node' && focus.id === id}
+                          onEnter={hover({ t: 'node', id })} onLeave={hover(null)} onClick={nodeClick(id)}
+                          onFocus={() => setHov({ t: 'node', id })} onBlur={() => setHov(null)} />
+                      ))}
+                    </g>
+                    <g className="wb-labels" aria-hidden>
+                      {focus && lines.filter(({ tie, i }) => tieOn(tie, i)).map(({ tie, i, mid }) => (
+                        <text key={i} x={mid.x} y={mid.y} style={{ '--e': TIE_KINDS[tie.kind].color } as CSSProperties}>{tie.label}</text>
+                      ))}
+                    </g>
+                  </svg>
+                ) : <p className="wb-empty">This world's characters are on their way.</p>}
+                <Legend kinds={kinds} />
+              </div>
+            ) : view === 'Relationships' ? (
+              <section className="wb-list" aria-label="All relationships">
+                <ul>
+                  {ties.map((t, i) => (
+                    <li key={i}>
+                      <button type="button" aria-pressed={pin?.t === 'tie' && pin.i === i} onClick={() => showTie(i)}
+                        style={{ '--e': TIE_KINDS[t.kind].color } as CSSProperties}>
+                        <span className="pair">
+                          <Portrait id={t.a} className="sm" alt={false} />
+                          <Portrait id={t.b} className="sm" alt={false} />
+                        </span>
+                        <span className="txt">
+                          <b>{BY_ID[t.a].face} <i aria-hidden>·</i> {BY_ID[t.b].face}</b>
+                          <span><em className="kind">{TIE_KINDS[t.kind].name}</em> {said(t)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : (
+              <div className="wb-list wb-cast">
+                <ul>
+                  {cast.map(c => {
+                    const selected = pin?.t === 'node' && pin.id === c.id;
+                    return (
+                      <li key={c.id}>
+                        <button aria-pressed={selected} onClick={() => choose(selected ? null : { t: 'node', id: c.id })}>
+                          <Portrait id={c.id} alt={false} />
+                          <span className="txt"><b>{c.face}</b><span>{c.mask}</span></span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+            <aside className="wb-panel" ref={panel} aria-live="polite">
+              {focus?.t === 'node' ? <NodeCard id={focus.id} profile={profiles[focus.id]} ties={ties} onTie={(i) => showTie(i)} />
+                : focus?.t === 'tie' ? <TieCard tie={ties[focus.i]} />
+                : view !== 'Web' ? <div className="wb-card intro">
+                  <span className="wb-kicker">{uni.name}</span>
+                  <h3>{view === 'Characters' ? 'Choose a character' : 'Choose a relationship'}</h3>
+                  <p>{view === 'Characters' ? 'See their verdict and who shaped their story.' : 'Read the moment that defined their connection.'}</p>
+                </div> : <Overview u={u} count={ids.length} ties={ties.length} />}
+            </aside>
+          </div>
         </div>
       </Backdrop>
-
-      {ties.length > 0 && (
-        <section className="wb-list wrap" aria-labelledby="wb-all">
-          <h2 id="wb-all">Every tie in {uni.name}</h2>
-          <ul>
-            {ties.map((t, i) => (
-              <li key={i}>
-                <button type="button" className={pin?.t === 'tie' && pin.i === i ? 'on' : ''} onClick={() => showTie(i, true)}
-                  style={{ '--e': TIE_KINDS[t.kind].color } as CSSProperties}>
-                  <span className="pair">
-                    <Portrait id={t.a} className="sm" alt={false} />
-                    <Portrait id={t.b} className="sm" alt={false} />
-                  </span>
-                  <span className="txt">
-                    <b>{BY_ID[t.a].face} <i aria-hidden>·</i> {BY_ID[t.b].face}</b>
-                    <span><em className="kind">{TIE_KINDS[t.kind].name}</em> {said(t)}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

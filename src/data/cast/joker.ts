@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const joker: Character = {
-  id: 'joker', face: 'The Joker', mask: 'John Doe', universe: 'bat', spotlight: true,
+  id: 'joker', face: 'The Joker', mask: 'John Doe', universe: 'bat', extended: true,
   question: 'Is anyone just one bad day away from madness?',
   wound: 'No one agrees on his past. Not even him.',
   versions: [

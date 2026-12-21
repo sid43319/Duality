@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
 import type { Profile } from '../model';
 import type { UniverseId } from '../types';
@@ -74,96 +74,35 @@ export function SplitArt({ id, className = '' }: { id: string; className?: strin
 
 /* ───────── Spotlight: the headline cases ───────── */
 
-const SPOT_DEFAULT = ['bruce', 'joker', 'harvey', 'peter', 'gwen', 'norman', 'lelouch', 'matt', 'ayanokoji', 'anakin', 'zuko', 'maul', 'clark'];
-/** Spotlight characters in roster order; before the data flags anyone, the default list stands in. */
-export const SPOTLIGHT: string[] = CHARACTERS.some((c) => c.spotlight)
-  ? CHARACTERS.filter((c) => c.spotlight).map((c) => c.id)
-  : SPOT_DEFAULT.filter((id) => BY_ID[id]);
+export const SPOTLIGHT = CHARACTERS.filter(c => c.spotlight).map(c => c.id);
 
-const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** The landing hook's featured character: one split portrait and the question their story asks. Rotates on its own. */
-export function Feature({ onShow }: { onShow?: (id: string | null) => void }) {
-  const [i, setI] = useState(() => Math.floor(Math.random() * Math.max(1, SPOTLIGHT.length)));
-  const [paused, setPaused] = useState(false);
-  const n = SPOTLIGHT.length;
-  useEffect(() => {
-    if (paused || n < 2 || reduced()) return;
-    const t = setTimeout(() => setI((k) => (k + 1) % n), 7000);
-    return () => clearTimeout(t);
-  }, [i, paused, n]);
-  if (!n) return null;
-  const id = SPOTLIGHT[i % n];
-  const c = BY_ID[id];
-  const u = UNIVERSES[c.universe];
-  const go = (d: number) => setI((k) => (k + d + n) % n);
-  return (
-    <div className="feature" style={{ '--c': u.color } as CSSProperties}
-      onPointerEnter={() => { setPaused(true); onShow?.(id); }} onPointerLeave={() => { setPaused(false); onShow?.(null); }}
-      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <a className="ft-card" href={`#/${id}`} key={id} aria-label={`${c.face}, ${c.mask}. ${c.question} Open their file.`}>
-        <SplitArt id={id} className="ft-art" />
-        <span className="ft-tags"><span>The face</span><span>The mask</span></span>
-        <span className="ft-body">
-          <small><Emblem u={c.universe} size={12} /> {u.name}{c.versions?.length ? ` · ${c.versions.length} tellings` : ''}</small>
-          <b>{c.face}</b>
-          <span className="ft-mask">and {c.mask}</span>
-          <q>{c.question}</q>
-          <span className="ft-go">Open the file <span aria-hidden>→</span></span>
+export function Spotlight({ profiles }: { profiles: Record<string, Profile> }) {
+  const card = (id: string) => {
+    const c = BY_ID[id];
+    const u = UNIVERSES[c.universe];
+    return (
+      <a key={id} className="spot-card" href={'#/' + id} style={{ '--c': u.color } as CSSProperties}>
+        <SplitArt id={id} className="sc-art" />
+        <span className="sc-arch">{profiles[id].archetype.name}</span>
+        <span className="spotlight-body">
+          <small><Emblem u={c.universe} size={14} /> {u.name}</small>
+          <b>{id === 'peter' ? c.mask : c.face}</b>
+          <span className="sc-mask">{id === 'peter' ? c.face : c.mask}</span>
+          <span className="sc-question">{c.question}</span>
         </span>
       </a>
-      <div className="ft-nav">
-        <button onClick={() => go(-1)} aria-label="Previous spotlight character">‹</button>
-        <span className="ft-dots" aria-hidden>
-          {SPOTLIGHT.map((s, k) => <i key={s} className={k === i % n ? 'on' : ''} />)}
-        </span>
-        <button onClick={() => go(1)} aria-label="Next spotlight character">›</button>
-      </div>
-    </div>
-  );
-}
-
-/** A row of split portraits for every spotlight character. */
-export function Spotlight({ profiles }: { profiles: Record<string, Profile> }) {
-  const row = useRef<HTMLOListElement>(null);
-  const scroll = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.8, behavior: reduced() ? 'auto' : 'smooth' });
-  if (!SPOTLIGHT.length) return null;
+    );
+  };
   return (
     <section className="spot" id="spotlight" aria-labelledby="spot-title">
-      <div className="sec-head">
-        <span className="eyebrow">The spotlight</span>
-        <h2 id="spot-title">{SPOTLIGHT.length} people with two faces</h2>
-        <p>The headline cases: heroes and villains whose biggest choices split them in two, followed across every film, show and game they appear in.</p>
-        <span className="spot-arrows">
-          <button onClick={() => scroll(-1)} aria-label="Scroll back">‹</button>
-          <button onClick={() => scroll(1)} aria-label="Scroll on">›</button>
-        </span>
+      <div className="spot-lead">
+        <span className="eyebrow">In the spotlight</span>
+        <h1 id="spot-title">Every hero has a <em>second face.</em></h1>
+        <p>What would you forgive? Explore the choices that put {CHARACTERS.length} characters on the moral map.</p>
+        <a className="map-jump" href="#map">Explore the map →</a>
       </div>
-      <ol className="spot-row" ref={row}>
-        {SPOTLIGHT.map((id, k) => {
-          const c = BY_ID[id];
-          const u = UNIVERSES[c.universe];
-          return (
-            <li key={id} style={{ '--c': u.color, '--i': k } as CSSProperties}>
-              <a className="spot-card" href={`#/${id}`}>
-                <SplitArt id={id} className="sc-art" />
-                <span className="sc-arch">{profiles[id]?.archetype.name}</span>
-                <span className="spotlight-body">
-                  <small><Emblem u={c.universe} size={12} /> {u.name}</small>
-                  <b>{c.face}</b>
-                  <span className="sc-mask">{c.mask}</span>
-                  <q>{c.question}</q>
-                  {c.versions && c.versions.length > 1 && (
-                    <span className="sc-ver" title={c.versions.join(' · ')}>
-                      <b>{c.versions.length} tellings</b> {c.versions.slice(0, 2).join(' · ')}{c.versions.length > 2 ? ` · +${c.versions.length - 2} more` : ''}
-                    </span>
-                  )}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+      <div className="spot-trio">{['lelouch', 'ayanokoji', 'peter'].map(card)}</div>
     </section>
   );
 }
@@ -212,10 +151,7 @@ export function Worlds({ only, onSolo }: { only: UniverseId | null; onSolo: (u: 
       </div>
       <div className="wgrid">
         {U_IDS.map((u) => (
-          <World key={u} u={u} active={only === u} onSolo={() => {
-            onSolo(only === u ? null : u);
-            scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
-          }} />
+          <World key={u} u={u} active={only === u} onSolo={() => onSolo(only === u ? null : u)} />
         ))}
       </div>
     </section>

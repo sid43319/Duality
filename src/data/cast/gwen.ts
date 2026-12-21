@@ -5,7 +5,7 @@ export const gwen: Character = {
   id: 'gwen', face: 'Gwen Stacy', mask: 'The anchor', universe: 'spider',
   question: 'Is standing by the people you love loyalty, or self-betrayal?',
   wound: 'The boys she loves keep hiding what they are, and their wars keep reaching the people around her.',
-  spotlight: true,
+  extended: true,
   versions: ['Sam Raimi trilogy', 'The Spectacular Spider-Man', 'The Amazing Spider-Man'],
   moments: [
     m('The jazz club', 'Spider-Man 3 (2007) · Middle act', 'face', [0, 70, 30, 20, 2], [1, 1, 2],

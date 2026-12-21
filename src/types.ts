@@ -58,6 +58,7 @@ export interface Character {
   moments: Moment[];
   /** A headline character: graded in depth and featured across the site. */
   spotlight?: boolean;
+  extended?: boolean;
   /** The tellings this file draws on, in the order the site lists them. Moments name theirs in `source`. */
   versions?: string[];
 }

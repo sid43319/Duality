@@ -5,7 +5,7 @@ export const norman: Character = {
   id: 'norman', face: 'Norman Osborn', mask: 'Green Goblin', universe: 'spider',
   question: 'Is a monster made, or merely revealed?',
   wound: 'He measures everyone, his own son included, by whether they win, and he cannot bear to lose.',
-  spotlight: true,
+  extended: true,
   versions: ['Raimi films and No Way Home', 'The Spectacular Spider-Man', 'The Amazing Spider-Man'],
   moments: [
     m('The experiment', 'Spider-Man (2002) · Opening act', 'face', [40, 30, 70, 90, 5], [-1, -1, -1],

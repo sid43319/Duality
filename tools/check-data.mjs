@@ -36,8 +36,8 @@ try {
 
     const n = c.moments.length;
     if (n === 0) err('no moments');
-    else if (c.spotlight && (n < 8 || n > 10)) warn(`spotlight character has ${n} moments (aim for 8 to 10)`);
-    else if (!c.spotlight && (n < 5 || n > 7)) warn(`${n} moments (aim for 5 to 6)`);
+    else if ((c.spotlight || c.extended) && (n < 8 || n > 10)) warn(`extended profile has ${n} moments (aim for 8 to 10)`);
+    else if (!c.spotlight && !c.extended && (n < 5 || n > 7)) warn(`${n} moments (aim for 5 to 6)`);
 
     const texts = [c.face, c.mask, c.question, c.wound];
     c.moments.forEach((m, i) => {

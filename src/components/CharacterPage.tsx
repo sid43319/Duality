@@ -272,7 +272,7 @@ export function CharacterPage({ id, profiles, avg, open }: {
             <ol className="spine">
               {c.moments.map((_, i) => (
                 <li key={i}>
-                  <StoryCard c={c} i={i} on={on[i]} active={i === step} effects={fx[i]} spot={spot}
+                  <StoryCard c={c} i={i} on={on[i]} active={i === step} effects={fx[i]} spot={spot || !!c.extended}
                     canToggle={counted > 1} toggle={() => toggleMoment(i)} cardRef={(el) => { cards.current[i] = el; }} />
                 </li>
               ))}

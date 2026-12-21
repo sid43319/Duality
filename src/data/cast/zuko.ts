@@ -5,7 +5,7 @@ export const zuko: Character = {
   id: 'zuko', face: 'Prince Zuko', mask: 'The Blue Spirit', universe: 'atla',
   question: 'Is honor something you are given, or something you choose?',
   wound: 'At thirteen he spoke up for his father\'s soldiers. His father burned his face and banished him for it.',
-  spotlight: true,
+  extended: true,
   moments: [
     m('The war meeting', 'Book 1, Ep. 12 (flashback)', 'face', [0, 90, 90, 95, 5], [2, 1, 2],
       'At thirteen, he hears a general plan to sacrifice a division of new recruits as bait.',
