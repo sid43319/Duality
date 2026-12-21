@@ -97,6 +97,18 @@ const MOTIFS: Record<UniverseId, ReactNode> = {
   dd: <Rain color="#e11d2e" n={110} />,
   spider: <Web />,
   hp: <Stars n={90} gold />,
+  // Smallville: the meteor shower that brought him, over a Kansas horizon.
+  sv: (
+    <>
+      <g stroke="#7dff9a" strokeLinecap="round" opacity=".16">
+        {Array.from({ length: 14 }, (_, i) => {
+          const x = 120 + ((i * 397) % 1500), y = 40 + ((i * 211) % 420), l = 90 + ((i * 53) % 120);
+          return <line key={i} x1={x} y1={y} x2={x - l} y2={y + l * 0.55} strokeWidth={1 + (i % 3)} />;
+        })}
+      </g>
+      <path d="M0,900V770C220,745 420,760 640,752S1100,735 1300,748 1520,760 1600,755V900Z" fill="#000" opacity=".5" />
+    </>
+  ),
   // Classroom ranks: A to D.
   cote: (
     <>

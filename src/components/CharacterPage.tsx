@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
 import { nearest, type AxisKey, type Profile } from '../model';
-import { MoralMap } from './MoralMap';
-import { Portrait, initials, useArt } from './Portrait';
-import { Fingerprint } from './Fingerprint';
-import { MomentCard, Trajectory } from './Story';
+import type { Character } from '../types';
+import { effects as effectsOf, included, liveProfile, prefixProfiles } from '../lib/live';
+import { Portrait, initials, useArt, useImg } from './Portrait';
+import { Verdict } from './Fingerprint';
+import { LiveCompass, Standing, StoryCard, Trajectory, versionInk } from './Story';
 import { Backdrop } from './Theme';
 
 function SplitPortrait({ id, mini = false }: { id: string; mini?: boolean }) {
@@ -68,52 +69,153 @@ function NextFile({ id, dir, onOpen }: { id: string; dir: 'prev' | 'next'; onOpe
   );
 }
 
-export function CharacterPage({ id, profiles, avg, ranks, open }: {
+/** One telling of the character, as a portrait card that can be switched in or out of the verdict. */
+function Telling({ c, i, name, count, on, onlyOn, toggle, only }: {
+  c: Character; i: number; name: string; count: number; on: boolean; onlyOn: boolean;
+  toggle: () => void; only: () => void;
+}) {
+  const art = useImg(`characters/versions/${c.id}-${i + 1}`);
+  const fallback = useArt(c.id, 'face');
+  const ink = versionInk(c, name) ?? 'var(--c)';
+  return (
+    <li className={`tell${on ? '' : ' off'}${art ? '' : ' stand-in'}`} style={{ '--v': ink, '--d': `${i * 0.06}s` } as CSSProperties}>
+      <button className="tell-main" onClick={toggle} aria-pressed={on} disabled={on && onlyOn}
+        title={on && onlyOn ? 'At least one telling has to count.' : on ? `Leave out ${name}` : `Count ${name}`}>
+        <span className="tell-art">
+          {(art ?? fallback) ? <img src={art ?? fallback!} alt="" /> : <span className="tell-mono">{initials(c.face)}</span>}
+          <span className="tell-check" aria-hidden>{on ? '✓' : ''}</span>
+        </span>
+        <span className="tell-txt">
+          <b>{name}</b>
+          <small>{count} {count === 1 ? 'moment' : 'moments'}{on ? '' : ' left out'}</small>
+        </span>
+      </button>
+      <button className="tell-only" onClick={only} disabled={onlyOn}>Only this</button>
+    </li>
+  );
+}
+
+const quote = (t: string) => `“${t}”`;
+
+export function CharacterPage({ id, profiles, avg, open }: {
   id: string;
   profiles: Record<string, Profile>;
   avg: Record<AxisKey, number>;
-  ranks: Record<AxisKey, string[]>;
+  ranks?: Record<AxisKey, string[]>;
   open: (id: string | null) => void;
 }) {
   const c = BY_ID[id];
-  const p = profiles[id];
+  const canon = profiles[id];
   const u = UNIVERSES[c.universe];
   const n = c.moments.length;
+  const versions = c.versions?.filter((v) => c.moments.some((m) => m.source === v)) ?? [];
+  const spot = !!c.spotlight;
+
+  const [off, setOff] = useState<ReadonlySet<number>>(new Set());
+  const [offV, setOffV] = useState<ReadonlySet<string>>(new Set());
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [inStory, setInStory] = useState(false);
+
+  const on = useMemo(() => included(c, off, offV), [c, off, offV]);
+  const counted = on.filter(Boolean).length;
+  const live = useMemo(() => liveProfile(c, on), [c, on]);
+  const prefix = useMemo(() => prefixProfiles(c, on), [c, on]);
+  const fx = useMemo(() => c.moments.map((_, i) => effectsOf(c, i, on, i ? prefix[i - 1] : null, prefix[i])), [c, on, prefix]);
+  const edited = off.size > 0 || offV.size > 0;
+
   const close = useMemo(() => nearest(id, profiles), [id, profiles]);
-  const everyone = useMemo(() => new Set(CHARACTERS.map((q) => q.id)), []);
+
   const idx = CHARACTERS.findIndex((q) => q.id === id);
   const prev = CHARACTERS[(idx - 1 + CHARACTERS.length) % CHARACTERS.length];
   const next = CHARACTERS[(idx + 1) % CHARACTERS.length];
 
-  const go = (d: number) => { setPlaying(false); setStep((s) => Math.max(0, Math.min(n - 1, s + d))); };
+  /* ── What the reader has rewritten, in words ── */
+  const edits = useMemo(() => {
+    const out = [...offV].map((v) => v);
+    c.moments.forEach((m, i) => { if (off.has(i) && !(m.source && offV.has(m.source))) out.push(quote(m.title)); });
+    const struck = n - counted;
+    return out.length > 3 ? [`${struck} of ${n} moments`] : out;
+  }, [c, off, offV, n, counted]);
 
+  const reset = useCallback(() => { setOff(new Set()); setOffV(new Set()); }, []);
+  const toggleMoment = (i: number) => {
+    const m = c.moments[i];
+    const t = new Set(off);
+    if (on[i]) t.add(i);
+    else {
+      t.delete(i);
+      // Putting back a moment from a telling that is switched off brings that telling back, with only this moment.
+      if (m.source && offV.has(m.source)) {
+        const w = new Set(offV); w.delete(m.source); setOffV(w);
+        c.moments.forEach((q, j) => { if (j !== i && q.source === m.source) t.add(j); });
+      }
+    }
+    setOff(t);
+  };
+  const vCount = (v: string) => c.moments.filter((m) => m.source === v).length;
+  const vOn = (v: string) => !offV.has(v);
+  const onVersions = versions.filter(vOn);
+  /** Apply a new set of switched-off tellings, as long as something is left to judge. */
+  const applyVersions = (nextOff: Set<string>) => {
+    const t = new Set(off);
+    c.moments.forEach((q, i) => { if (q.source && !nextOff.has(q.source) && offV.has(q.source)) t.delete(i); });
+    if (!included(c, t, nextOff).some(Boolean)) return;
+    setOffV(nextOff); setOff(t);
+  };
+  const toggleVersion = (v: string) => { const t = new Set(offV); if (t.has(v)) t.delete(v); else t.add(v); applyVersions(t); };
+  const onlyVersion = (v: string) => {
+    // Isolating a telling must also work when its last individual choice was removed.
+    setOff(new Set([...off].filter((i) => c.moments[i].source !== v)));
+    setOffV(new Set(versions.filter((x) => x !== v)));
+  };
+
+  /* ── Scrolling through the story moves the model ── */
+  const cards = useRef<(HTMLElement | null)[]>([]);
+  const storyRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!playing) return;
-    const t = setTimeout(() => { if (step >= n - 1) setPlaying(false); else setStep(step + 1); }, 3200);
-    return () => clearTimeout(t);
-  }, [playing, step, n]);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.step));
+    }, { rootMargin: '-42% 0px -52% 0px' });
+    cards.current.forEach((el) => el && io.observe(el));
+    const sec = storyRef.current;
+    const io2 = new IntersectionObserver(([e]) => setInStory(e.isIntersecting), { rootMargin: '-30% 0px -40% 0px' });
+    if (sec) io2.observe(sec);
+    return () => { io.disconnect(); io2.disconnect(); };
+  }, [n]);
+
+  const goTo = useCallback((i: number) => {
+    const el = cards.current[Math.max(0, Math.min(n - 1, i))];
+    el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+  }, [n]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof Element && e.target.closest('input,select,textarea')) return;
-      if (e.key === 'ArrowRight') { setPlaying(false); setStep((s) => Math.min(n - 1, s + 1)); }
-      if (e.key === 'ArrowLeft') { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }
+      if (e.key === 'ArrowRight') goTo(step + 1);
+      if (e.key === 'ArrowLeft') goTo(step - 1);
       if (e.key === 'Escape') open(null);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [n, open]);
+  }, [step, goTo, open]);
+
+  const now = prefix[step];
+  const before = step > 0 ? prefix[step - 1] : null;
+  const trail = prefix.slice(0, step + 1).filter((p, i) => on[i] && p).map((p) => p!.pos);
+  const m = c.moments[step];
 
   return (
-    <div className="cpage" style={{ '--c': u.color } as CSSProperties}>
+    <div className={`cpage${spot ? ' is-spot' : ''}`} style={{ '--c': u.color } as CSSProperties}>
       <nav className="cnav">
-        <button className="back" onClick={() => open(null)}>← The map</button>
+        <div className="cnav-l">
+          <button className="back" onClick={() => open(null)}>← The map</button>
+        </div>
         <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
-        <div className="pn">
-          <button onClick={() => open(prev.id)} aria-label={`Previous: ${prev.face}`} title={prev.face}><Portrait id={prev.id} className="xs" alt={false} /></button>
-          <button onClick={() => open(next.id)} aria-label={`Next: ${next.face}`} title={next.face}><Portrait id={next.id} className="xs" alt={false} /></button>
+        <div className="cnav-r">
+          <div className="pn">
+            <button onClick={() => open(prev.id)} aria-label={`Previous: ${prev.face}`} title={prev.face}><Portrait id={prev.id} className="xs" alt={false} /></button>
+            <button onClick={() => open(next.id)} aria-label={`Next: ${next.face}`} title={next.face}><Portrait id={next.id} className="xs" alt={false} /></button>
+          </div>
         </div>
         <i className="cnav-progress" aria-hidden />
       </nav>
@@ -121,46 +223,68 @@ export function CharacterPage({ id, profiles, avg, ranks, open }: {
       <Backdrop u={c.universe} cine>
         <header className="chero">
           <div className="hero-top">
-            <span className="chap-mark"><b>I</b>The split</span>
+            {spot ? <span className="spot-tag"><i aria-hidden />Spotlight file</span> : <span className="chap-mark">Character file</span>}
             <span className="uni-tag"><b>{u.name}</b><i>{u.medium}</i></span>
           </div>
-          <SplitPortrait id={id} />
-          <div className="cnames">
-            <div className="fn"><small>The face</small><h1>{c.face}</h1></div>
-            <div className="mn"><small>The mask</small><p className="mname">{c.mask}</p></div>
-          </div>
-          <div className="titlecard">
-            <span className="tc-label">Archetype</span>
-            <p className="tc-arch"><i aria-hidden />{p.archetype.name}<i aria-hidden /></p>
-            <p className="tc-line">{p.archetype.line}</p>
-            <div className="tc-grid">
-              <p className="cq"><span>The question</span>{c.question}</p>
-              <p className="wound"><span>The wound</span>{c.wound}</p>
+          <div className="hero-frame">
+            <SplitPortrait id={id} />
+            <div className="cnames">
+              <div className="fn"><small>The face</small><h1>{c.face}</h1></div>
+              <div className="mn"><small>The mask</small><p className="mname">{c.mask}</p></div>
             </div>
           </div>
-          <button className="hero-cue" onClick={() => document.querySelector('.cpage main')?.scrollIntoView({ behavior: 'smooth' })}>
+          <div className="titlecard">
+            <p className="cq"><span>The question</span>{c.question}</p>
+            <p className="wound"><span>The wound</span>{c.wound}</p>
+          </div>
+          <button className="hero-cue" onClick={() => document.getElementById('file')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
             Open the file <span aria-hidden>↓</span>
           </button>
         </header>
       </Backdrop>
 
-      <main className="wrap">
-        <Fingerprint id={id} profiles={profiles} avg={avg} ranks={ranks} />
-
-        <section className="story-sec">
-          <div className="sec-head">
-            <h2>The story</h2>
-            <p>{n} moments that define {c.face}, placed from light (top) to dark (bottom). Pick one, or play them in order.</p>
-          </div>
-          <Trajectory c={c} step={step} pick={(i) => { setPlaying(false); setStep(i); }} />
-          <div className="story-grid">
-            <MomentCard c={c} i={step} go={go} playing={playing}
-              togglePlay={() => { if (!playing && step === n - 1) setStep(0); setPlaying(!playing); }} />
-            <div className="inset">
-              <span className="kicker">On the map</span>
-              <MoralMap profiles={profiles} visible={everyone} focus={id} step={step} onPick={(q) => q !== id && open(q)} solo />
-              <p className="muted">Where {c.face} stands among the whole cast. Their portrait moves with each moment.</p>
+      <main className="wrap" id="file">
+        {versions.length > 1 && (
+          <section className="tellings" aria-labelledby="tell-title">
+            <div className="sec-head">
+              <h2 id="tell-title">Every {firstName(c)}</h2>
+              <p>{firstName(c)} is judged across {versions.length} tellings. Switch one off, or keep only one, and the verdict below recalculates from what is left.</p>
             </div>
+            <ul className="tell-grid">
+              {versions.map((v) => (
+                <Telling key={v} c={c} i={c.versions!.indexOf(v)} name={v} count={vCount(v)} on={vOn(v)} onlyOn={onVersions.length === 1 && vOn(v)}
+                  toggle={() => toggleVersion(v)} only={() => onlyVersion(v)} />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {live && <Verdict c={c} live={live} canon={canon} profiles={profiles} avg={avg} edits={edits} onReset={reset} />}
+
+        <section className="story-sec" ref={storyRef} aria-labelledby="story-title">
+          <div className="sec-head">
+            <h2 id="story-title">The story</h2>
+            <p>{n} choices that define {c.face}{versions.length > 1 ? ' across different tellings' : ''}. Scroll through them and watch the map react. Remove a choice to see how the verdict changes. Some images illustrate the setting or character.</p>
+          </div>
+          <Trajectory c={c} step={step} on={on} pick={goTo} />
+
+          <div className="story-grid">
+            <ol className="spine">
+              {c.moments.map((_, i) => (
+                <li key={i}>
+                  <StoryCard c={c} i={i} on={on[i]} active={i === step} effects={fx[i]} spot={spot}
+                    canToggle={counted > 1} toggle={() => toggleMoment(i)} cardRef={(el) => { cards.current[i] = el; }} />
+                </li>
+              ))}
+            </ol>
+            <aside className={`live${inStory ? ' in' : ''}`} aria-label="Where they stand now">
+              <div className="live-in">
+                <LiveCompass c={c} profiles={profiles} trail={trail} at={now?.pos ?? null} end={(live ?? canon).pos}
+                  moment={on[step] ? { x: m.means, y: m.ends } : null} side={m.side} />
+                <Standing c={c} now={now} before={before} i={step} count={n} counted={counted} effects={on[step] ? fx[step] : []}
+                  final={live} canon={canon} edited={edited} />
+              </div>
+            </aside>
           </div>
         </section>
 

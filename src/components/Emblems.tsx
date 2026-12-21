@@ -76,6 +76,13 @@ const PATHS: Record<UniverseId, ReactNode> = {
       <circle cx="11" cy="3.5" r=".9" fill="currentColor" opacity=".7" />
     </g>
   ),
+  // A meteor falling on Smallville.
+  sv: (
+    <g fill="currentColor">
+      <circle cx="16" cy="15" r="4.2" />
+      <path d="M13.2 12.4 4 3.2M11.6 15.2 3 10.4M15.4 11 11.2 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".6" fill="none" />
+    </g>
+  ),
   // Class rankings: who climbs, who falls.
   cote: (
     <g fill="currentColor">

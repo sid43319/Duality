@@ -1,0 +1,94 @@
+/**
+ * Checks every character file and its art before a merge or deploy.
+ *   node tools/check-data.mjs          (or: npm run check:data)
+ * Errors (exit code 1): broken data that would mislead or crash the site.
+ * Warnings: house-style slips and missing or stale images; the site still works without them.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createServer } from 'vite';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const PUB = path.join(ROOT, 'public');
+const EXTS = ['webp', 'jpg', 'png'];
+const has = (rel) => EXTS.some((e) => fs.existsSync(path.join(PUB, `${rel}.${e}`)));
+const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+
+const server = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
+const errors = [];
+const warns = [];
+try {
+  const { CHARACTERS, UNIVERSES } = await server.ssrLoadModule('/src/data/characters.ts');
+  const { SCENARIOS } = await server.ssrLoadModule('/src/data/quiz.ts');
+  const castFiles = fs.readdirSync(path.join(ROOT, 'src/data/cast')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3));
+  const ids = new Set();
+
+  for (const c of CHARACTERS) {
+    const who = c.id;
+    const err = (msg) => errors.push(`${who}: ${msg}`);
+    const warn = (msg) => warns.push(`${who}: ${msg}`);
+
+    if (ids.has(c.id)) err('duplicate id');
+    ids.add(c.id);
+    if (!castFiles.includes(c.id)) warn(`file name should be src/data/cast/${c.id}.ts`);
+    if (!UNIVERSES[c.universe]) err(`unknown universe '${c.universe}'`);
+    for (const k of ['face', 'mask', 'question', 'wound']) if (!c[k]?.trim()) err(`missing ${k}`);
+
+    const n = c.moments.length;
+    if (n === 0) err('no moments');
+    else if (c.spotlight && (n < 8 || n > 10)) warn(`spotlight character has ${n} moments (aim for 8 to 10)`);
+    else if (!c.spotlight && (n < 5 || n > 7)) warn(`${n} moments (aim for 5 to 6)`);
+
+    const texts = [c.face, c.mask, c.question, c.wound];
+    c.moments.forEach((m, i) => {
+      const at = `moment ${i + 1} '${m.title}'`;
+      for (const [k, lo, hi] of [['means', 0, 100], ['ends', 0, 100], ['pressure', 0, 100], ['cost', 0, 100], ['impact', 1, 5], ['util', -2, 2], ['duty', -2, 2], ['virtue', -2, 2]]) {
+        if (typeof m[k] !== 'number' || m[k] < lo || m[k] > hi) err(`${at}: ${k}=${m[k]} outside ${lo}..${hi}`);
+      }
+      if (!['face', 'mask'].includes(m.side)) err(`${at}: side must be 'face' or 'mask'`);
+      if (c.versions?.length && !m.source) err(`${at}: multi-version character, but no source`);
+      if (m.source && c.versions?.length && !c.versions.includes(m.source)) err(`${at}: source '${m.source}' is not in versions`);
+      if (words(m.title) > 4) warn(`${at}: title over 4 words`);
+      if (words(m.setup) > 30) warn(`${at}: setup ${words(m.setup)} words (max 30)`);
+      if (words(m.choice) > 25) warn(`${at}: choice ${words(m.choice)} words (max 25)`);
+      if (words(m.q) > 14) warn(`${at}: question ${words(m.q)} words (max 14)`);
+      texts.push(m.title, m.when, m.setup, m.choice, m.q, m.source ?? '');
+    });
+    if (texts.some((t) => t.includes('\u2014'))) err('contains an em dash');
+    if (c.versions?.length && !c.moments.some((m) => m.source)) err('has versions but no moment names a source');
+
+    // Art. Missing art falls back to initials or the main portrait, so these are warnings.
+    if (!has(`characters/${c.id}`)) warn('no main portrait (public/characters)');
+    if (!has(`characters/face/${c.id}`)) warn('no map token (public/characters/face)');
+    if (!has(`characters/hero/${c.id}-face`) || !has(`characters/hero/${c.id}-mask`)) warn('no split portrait (public/characters/hero)');
+    const missing = c.moments.map((_, i) => i + 1).filter((i) => !has(`moments/${c.id}-${i}`));
+    if (missing.length) warn(`no still for moment ${missing.join(', ')}`);
+    for (let i = n + 1; has(`moments/${c.id}-${i}`); i++) warn(`stale still moments/${c.id}-${i} (only ${n} moments)`);
+    (c.versions ?? []).forEach((v, i) => { if (!has(`characters/versions/${c.id}-${i + 1}`)) warn(`no portrait for version ${i + 1} '${v}'`); });
+  }
+
+  const { WEBS } = await server.ssrLoadModule('/src/data/webs.ts');
+  for (const u of Object.keys(UNIVERSES)) {
+    const cast = new Set(CHARACTERS.filter(c => c.universe === u).map(c => c.id));
+    if (!has('backdrops/' + u)) warns.push(u + ': missing backdrop');
+    for (const { a, b } of WEBS[u].ties) {
+      if (a === b || !cast.has(a) || !cast.has(b)) errors.push(u + ': invalid relationship ' + a + ' / ' + b);
+    }
+  }
+
+  for (const s of SCENARIOS) {
+    const c = CHARACTERS.find((x) => x.id === s.id);
+    if (!c) errors.push(`quiz: scene for unknown character '${s.id}'`);
+    else if (!c.moments.some((m) => m.title === s.moment)) errors.push(`quiz: ${s.id} has no moment titled '${s.moment}' (the scene is silently skipped)`);
+  }
+
+  const by = Object.fromEntries(Object.keys(UNIVERSES).map((u) => [u, CHARACTERS.filter((c) => c.universe === u).length]));
+  console.log(`${CHARACTERS.length} characters (${CHARACTERS.filter((c) => c.spotlight).length} spotlight): ${Object.entries(by).map(([u, k]) => `${u} ${k}`).join(', ')}`);
+} finally {
+  await server.close();
+}
+
+for (const w of warns) console.log(`  warn  ${w}`);
+for (const e of errors) console.log(`  ERROR ${e}`);
+console.log(`${errors.length} errors, ${warns.length} warnings`);
+process.exitCode = errors.length ? 1 : 0;

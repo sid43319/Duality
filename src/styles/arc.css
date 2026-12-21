@@ -20,10 +20,6 @@
 .map-story .mask { color: #ff8993; }
 .map-story li p { margin: 0; font-size: 14px; color: var(--mute); }
 
-.map-period { display:flex; align-self:center; padding:3px; margin-top:10px; border:1px solid var(--line); border-radius:24px; background:var(--panel); }
-.map-period button { background:transparent; border:0; cursor:pointer; padding:7px clamp(8px,2vw,20px); font-size:13px; color:var(--mute); border-radius:20px; }
-.map-period button[aria-pressed=true] { background:var(--bone); color:#141418; font-weight:700; }
-.map-period button:hover { text-decoration:underline; }
 .map-note, .tension-breakdown p { color:var(--mute); font-size:14px; line-height:1.55; }
 .map-story li[aria-current] { border-color:var(--red); }
 .map-story li p + small { display:block; margin-top:8px; }

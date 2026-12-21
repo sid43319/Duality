@@ -7,6 +7,7 @@ import './styles/fingerprint.css';
 import './styles/quiz.css';
 import './styles/rankings.css';
 import './styles/arc.css';
+import './styles/webs.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

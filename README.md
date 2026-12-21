@@ -1,8 +1,13 @@
 # Duality
 
-A moral compass for fiction's split souls. Duality scores the defining moments of heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter and Classroom of the Elite, then computes who each character is from those moments. Every character has a public face and a hidden mask, and the site shows how far apart the two are.
+A moral compass for fiction's split souls. Duality scores the defining moments of heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville and Classroom of the Elite, then computes who each character is from those moments. Every character has a public face and a hidden mask, and the site shows how far apart the two are.
 
 ## The experience
+
+The homepage features 13 spotlight profiles. On a profile, scroll through the choices to follow the running verdict. Exclude an individual moment or isolate one adaptation to recompute the profile. These edits only affect that visit. Mixed adaptations are comparisons across tellings, not a single canon timeline.
+
+Open Worlds (`#/worlds`) to explore the nine relationship webs. Pick a portrait or a connection to see its explanation. Web data lives in `src/data/webs.ts`.
+
 
 - **Home** (`#/`): a moral map of the whole cast. Hands clean to dirty runs one way, selfless to selfish the other. Universes can be toggled (click) or isolated (double-click). Switch between the weighted average and the first or last selected choice. Open the panel below the map to inspect the inputs, followed by six rankings and the scoring guide.
 - **Character page** (`#/<id>`):
@@ -11,7 +16,7 @@ A moral compass for fiction's split souls. Duality scores the defining moments o
   - A story trajectory with a card for each defining moment: the setup, the choice, a still, and the scores. Each card also shows three editorial readings of outcomes, duties and character.
   - An inset map showing where the character sits.
   - Closest souls: the characters whose fingerprints are most similar.
-- **The test** (`#/quiz`): 12 scenes from 12 characters across all 8 universes. You stand where they stood and pick one of three roads; one is what they really did, revealed after you choose with the three judges' verdicts. At the end you get your archetype, a verdict, your bars, how often you matched canon, your dot on the map and your three closest characters. Scenes live in `src/data/quiz.ts` and point at moments by title.
+- **The test** (`#/quiz`): 12 scenes from 12 characters across eight of the nine universes. You stand where they stood and pick one of three roads; one is what they really did, revealed after you choose with the three judges' verdicts. At the end you get your archetype, a verdict, your bars, how often you matched canon, your dot on the map and your three closest characters. Scenes live in `src/data/quiz.ts` and point at moments by title.
 
 ## How the model works
 
@@ -46,20 +51,21 @@ Change any number in the data and the whole site recalculates.
 
 ## The cast
 
-Characters live in `src/data/characters.ts`, and any file in `src/data/new/` is merged in automatically. There are 25 characters.
+Characters live in `src/data/characters.ts`, and any file in `src/data/cast/` is merged in automatically. There are 41 characters.
 
 - **Code Geass**: lelouch, suzaku, kallen, shirley
-- **Star Wars**: anakin, palpatine, obiwan
+- **Star Wars**: anakin, palpatine, obiwan, maul, mace, dooku, luke, yoda
 - **Avatar**: zuko, azula, iroh, aang
 - **Batman**: bruce, joker, harvey
 - **Daredevil**: matt, frank, fisk
 - **Spider-Man**: peter, eddie, norman, gwen
-- **Harry Potter**: snape, dumbledore
-- **Classroom of the Elite**: ayanokoji, kushida
+- **Harry Potter**: snape, dumbledore, harry, hermione, ron
+- **Classroom of the Elite**: ayanokoji, kushida, horikita, kei, ichinose
+- **Smallville**: clark, lex, jonathan, chloe, lana
 
 ## Adding a character
 
-1. **Data.** Create `src/data/new/<id>.ts` exporting a `Character`. Build each moment with `m()` from `src/data/build.ts`: `m(title, when, side, [means, ends, pressure, cost, impact], [util, duty, virtue], setup, choice, question)`. Use an existing file such as `src/data/new/gwen.ts` as a template. The `universe` must be a key of `UNIVERSES`.
+1. **Data.** Create `src/data/cast/<id>.ts` exporting a `Character`. Build each moment with `m()` from `src/data/build.ts`: `m(title, when, side, [means, ends, pressure, cost, impact], [util, duty, virtue], setup, choice, question, source?)`. Use an existing file such as `src/data/cast/gwen.ts` as a template. The `universe` must be a key of `UNIVERSES`.
 2. **Portrait.** Put the main image at `art-src/portraits/<id>.webp`. Optionally add `<id>-mask.webp` for the hidden self. Add `<id>.json` with measurements: `{"token": [cx, cy, side], "face": [cx, cy, fw], "mask": [cx, cy, fw]}`.
 3. **Stills.** Save one 16:9-ish original per moment as `art-src/moments/<id>-<n>.webp`. Add an entry for each to a manifest json in the same folder (`file`, `wiki`, `source`, `shows`, `match`), as in `bat-dd.json`.
 4. **Build the images.** From the repo root:
@@ -68,6 +74,8 @@ Characters live in `src/data/characters.ts`, and any file in `src/data/new/` is 
    python tools/stills.py     # moment stills and universe backdrops into public/moments/ and public/backdrops/
    python tools/credits.py    # regenerates the sections of public/characters/CREDITS.md
    ```
+
+Run `npm test` to check model invariants, version selection, moment exclusions, relationships, image coverage and quiz links. Use `node tools/_pos.mjs` for a quick view of cast positions.
 
 ## Image pipeline and credits
 

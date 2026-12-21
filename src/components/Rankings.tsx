@@ -1,7 +1,12 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { BY_ID, UNIVERSES } from '../data/characters';
 import { AXES, fingerprint, level, tierOf, type AxisKey, type Profile, type Tier } from '../model';
-import { Portrait, useArt } from './Portrait';
+import type { Character, Moment } from '../types';
+import { Emblem } from './Emblems';
+import { SPOTLIGHT, SplitArt } from './HomeParts';
+import { Portrait } from './Portrait';
+
+const SPOT = new Set(SPOTLIGHT);
 
 /** The five tiers, top to bottom. Cut-offs match tierOf in the model. */
 const TIERS: { t: Tier; from: number; to: number; word: string; color: string }[] = [
@@ -55,23 +60,61 @@ function lanes(list: Entry[]): Record<string, number> {
   return out;
 }
 
-function Leader({ e, axis, onPick }: { e: Entry; axis: (typeof AXES)[number]; onPick: (id: string) => void }) {
-  const c = BY_ID[e.id];
-  const url = useArt(e.id, 'full');
-  const word = level(axis.key, e.v);
+/** The moment that does most to put a character where they rank on this trait. */
+const WHY: Record<AxisKey, { label: string; pick: (c: Character) => Moment | null }> = {
+  ruthless: { label: 'Furthest they went', pick: (c) => top(c.moments, (m) => m.means * 10 + m.impact) },
+  selfless: { label: 'Most selfless choice', pick: (c) => top(c.moments, (m) => m.ends * 10 + m.impact) },
+  defensible: { label: 'Their best defence', pick: (c) => top(c.moments.filter((m) => m.means >= 50), (m) => 0.65 * m.ends + 0.35 * m.pressure) },
+  split: { label: 'The mask at work', pick: (c) => top(c.moments.filter((m) => m.side === 'mask'), (m) => m.impact * 10 + m.means) ?? top(c.moments, (m) => m.impact) },
+  tragedy: { label: 'What it cost them', pick: (c) => top(c.moments, (m) => 0.55 * m.cost + 0.45 * m.pressure + m.impact) },
+  contested: { label: 'The choice that splits readers', pick: (c) => top(c.moments, (m) => {
+    const r = (m.util + m.duty + m.virtue) / 3;
+    return (m.util - r) ** 2 + (m.duty - r) ** 2 + (m.virtue - r) ** 2 + m.impact / 10;
+  }) },
+};
+function top<T>(list: T[], score: (t: T) => number): T | null {
+  return list.reduce<T | null>((best, t) => (best === null || score(t) > score(best) ? t : best), null);
+}
+
+/** Gold, silver, bronze: the top three for this trait, with the moment that puts them there. */
+function Podium({ list, axis, onPick }: { list: Entry[]; axis: (typeof AXES)[number]; onPick: (id: string) => void }) {
+  const order = list; // rank order in the DOM; CSS order puts #1 in the middle on wide screens
   return (
-    <button className="lb-lead" style={{ '--c': UNIVERSES[c.universe].color } as CSSProperties} onClick={() => onPick(e.id)}
-      aria-label={`${TOP[axis.key]}: ${c.face}, ${word}, ${e.v} out of 100. Open their file.`}>
-      <span className="lb-lead-art" aria-hidden="true">
-        {url ? <img key={e.id} src={url} alt="" draggable={false} /> : <Portrait id={e.id} className="lb-pt" alt={false} />}
-      </span>
-      <span className="lb-lead-txt" key={e.id}>
-        <small>{TOP[axis.key]}</small>
-        <b>{c.face}</b>
-        <span className="lb-lead-uni">{UNIVERSES[c.universe].name}</span>
-        <span className="lb-score"><em>{word}</em> {e.v} / 100</span>
-      </span>
-    </button>
+    <ol className="lb-podium" aria-label={`Top three for ${axis.name.toLowerCase()}`}>
+      {order.map((e) => {
+        const rank = list.indexOf(e) + 1;
+        const c = BY_ID[e.id];
+        const u = UNIVERSES[c.universe];
+        const word = level(axis.key, e.v);
+        const why = WHY[axis.key];
+        const m = why.pick(c);
+        return (
+          <li key={`${axis.key}-${e.id}`} className={`pod p${rank}${SPOT.has(e.id) ? ' sp' : ''}`} style={{ '--c': u.color, order: rank === 1 ? 0 : rank === 2 ? -1 : 1 } as CSSProperties}>
+            <button onClick={() => onPick(e.id)} aria-label={`Number ${rank}: ${c.face}, ${word}, ${e.v} out of 100. Open their file.`}>
+              <span className="pod-art">
+                <SplitArt id={e.id} />
+                <span className="pod-rank">#{rank}{rank === 1 && <small>{TOP[axis.key]}</small>}</span>
+                {SPOT.has(e.id) && <span className="pod-spot">Spotlight</span>}
+              </span>
+              <span className="pod-body">
+                <small><Emblem u={c.universe} size={12} /> {u.name}</small>
+                <b>{c.face}</b>
+                <span className="pod-score">
+                  <em>{word}</em>
+                  <span className="pod-bar"><i style={{ width: `${e.v}%` }} /></span>
+                  <span className="pod-n">{e.v}</span>
+                </span>
+                <span className="pod-why">
+                  {m ? <><small>{why.label}</small><span><strong>{m.title}.</strong> {m.choice}</span></>
+                    : <span>Never crosses the line, so there is nothing to defend.</span>}
+                </span>
+              </span>
+            </button>
+            <span className="pod-step" aria-hidden><span>{rank}</span></span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -120,7 +163,7 @@ export function Rankings({ profiles, onPick }: {
       <header className="lb-head">
         <span className="lb-eyebrow">The leaderboard</span>
         <h2 id="lb-title">Who goes furthest? <span>Who is the most torn?</span></h2>
-        <p>Pick a trait. Every character lands in a tier, from <b className="lb-s">S</b> at the top to <b>D</b> at the bottom. Click a face to open their file.</p>
+        <p>Pick a trait. The top three take the podium, with the choice that put them there. Everyone else lands in a tier, from <b className="lb-s">S</b> (extreme) to <b>D</b> (barely). <span className="lb-legend"><i aria-hidden /> Ringed faces are spotlight characters.</span></p>
       </header>
 
       <div className="lb-tabs" role="tablist" aria-label="Rank by trait">
@@ -155,8 +198,8 @@ export function Rankings({ profiles, onPick }: {
               <div className="lb-ends"><span>{axis.lo}</span><span>{axis.hi}</span></div>
             </div>
           </div>
-          {ranked[0] && <Leader e={ranked[0]} axis={axis} onPick={onPick} />}
         </div>
+        <Podium list={ranked.slice(0, 3)} axis={axis} onPick={onPick} />
 
         <div className="lb-rows" key={key}>
           {TIERS.map((t) => {
@@ -176,14 +219,14 @@ export function Rankings({ profiles, onPick }: {
                       const word = level(key, e.v);
                       return (
                         <li key={e.id} style={{ '--i': ranked.indexOf(e) } as CSSProperties}>
-                          <button className={`lb-face${hot === e.id ? ' on' : ''}`} onClick={() => onPick(e.id)}
+                          <button className={`lb-face${hot === e.id ? ' on' : ''}${SPOT.has(e.id) ? ' sp' : ''}`} onClick={() => onPick(e.id)}
                             onPointerEnter={() => setHot(e.id)} onPointerLeave={() => setHot(null)}
                             onFocus={() => setHot(e.id)} onBlur={() => setHot(null)}
                             aria-label={`${c.face}: ${word}, ${e.v} out of 100. Open their file.`}>
                             <Portrait id={e.id} className="lb-pt" alt={false} />
                             <span className="lb-name">{c.face}</span>
                             <span className="lb-word">{word}</span>
-                            <span className="lb-tip" aria-hidden="true"><em>{word}</em> {e.v} / 100</span>
+                            <span className="lb-tip" aria-hidden="true">#{ranked.indexOf(e) + 1} · <em>{word}</em> {e.v} / 100</span>
                           </button>
                         </li>
                       );
