@@ -60,7 +60,7 @@ const CHAIN = {
 
 // Keep the animated stills in their own tellings. Reuse the film frames for the main portraits.
 const filmPortraits: Record<string, string> = {
-  peter: 'moments/peter-8',
+  peter: 'characters/versions/peter-1',
   gwen: 'characters/versions/gwen-3',
 };
 
