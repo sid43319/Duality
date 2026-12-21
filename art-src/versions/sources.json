@@ -1,0 +1,340 @@
+[
+ {
+  "file": "lelouch-1.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/4/4d/Lelouch_playing_Chess.png",
+  "shows": "Lelouch at Ashford Academy holding a chess piece, Stage 1",
+  "match": "close"
+ },
+ {
+  "file": "lelouch-2.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/9/9b/Lelouch_fell.jpg",
+  "shows": "Lelouch stabbed by Zero (Suzaku) on the dais during Zero Requiem",
+  "match": "exact"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/d/dd/Yodalukedagobah.png",
+  "shows": "Yodalukedagobah (Luke Skywalker)",
+  "match": "context",
+  "file": "yoda-1.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/9/91/YodaHearsQui-Gon.png",
+  "shows": "YodaHearsQui-Gon (Yoda)",
+  "match": "context",
+  "file": "yoda-2.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/ff/DookuBeheading-ROTS.png",
+  "shows": "DookuBeheading-ROTS (Dooku)",
+  "match": "context",
+  "file": "dooku-1.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/1/1b/DookuVilla-Nightsisters.png",
+  "shows": "DookuVilla-Nightsisters (Dooku)",
+  "match": "context",
+  "file": "dooku-2.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/2/21/Batman_%28BTAS%29.png",
+  "shows": "Batman (BTAS) (Batman)",
+  "match": "context",
+  "file": "bruce-1.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/a/a2/Bruce_dons_the_cowl.png",
+  "shows": "Bruce dons the cowl (Batman: Mask of the Phantasm)",
+  "match": "context",
+  "file": "bruce-2.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/8/8e/Batman_JL.png",
+  "shows": "Batman JL (Batman)",
+  "match": "context",
+  "file": "bruce-3.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/4/49/BATMAN_BEGINS-090.jpg",
+  "shows": "BATMAN BEGINS-090 (Batman (Nolanverse))",
+  "match": "context",
+  "file": "bruce-4.webp"
+ },
+ {
+  "wiki": "dc.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvel_dc/images/8/83/I_need_a_new_suit..jpg",
+  "shows": "I need a new suit. (Bruce Wayne (Nolanverse))",
+  "match": "context",
+  "file": "bruce-5.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/2/2c/Batman%27s_final_moments.JPG",
+  "shows": "Batman's final moments (Batman (Nolanverse))",
+  "match": "context",
+  "file": "bruce-6.webp"
+ },
+ {
+  "file": "bruce-7.webp",
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/b/be/Batman_in_Warehouse.jpg",
+  "shows": "Batman in the warehouse, Telltale S1 Realm of Shadows",
+  "match": "character"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/9/9f/Batman_%26_Joker.jpg",
+  "shows": "Batman & Joker (Joker (Telltale))",
+  "match": "context",
+  "file": "bruce-8.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/3/31/Harvey_knows.png",
+  "shows": "Harvey knows (Two-Face)",
+  "match": "context",
+  "file": "harvey-1.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/c/cc/Dentpress.jpg",
+  "shows": "Dentpress (Two-Face (Aaron Eckhart))",
+  "match": "context",
+  "file": "harvey-2.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/2/22/Harvey_Dent_%28Telltale%29.jpg",
+  "shows": "Harvey Dent (Telltale) (Harvey Dent (Telltale))",
+  "match": "context",
+  "file": "harvey-3.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/4/4c/Joker_%28BTAS%29.png",
+  "shows": "Joker (BTAS) (Joker)",
+  "match": "context",
+  "file": "joker-1.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/a/a9/Joker_reassures_Salvatore.png",
+  "shows": "Joker reassures Salvatore (Batman: Mask of the Phantasm)",
+  "match": "context",
+  "file": "joker-2.webp"
+ },
+ {
+  "wiki": "dcau.fandom.com",
+  "source": "https://static.wikia.nocookie.net/dcanimated/images/b/b5/Joker_%28TNBA%29.png",
+  "shows": "Joker (TNBA) (Joker)",
+  "match": "context",
+  "file": "joker-3.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/e/e4/Heath_Joker.jpg",
+  "shows": "Heath Joker (Joker (Heath Ledger))",
+  "match": "context",
+  "file": "joker-4.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/8/83/Batman-Telltale-S2-Ep-1-Shot-%283%29.jpg",
+  "shows": "Batman-Telltale-S2-Ep-1-Shot-(3) (Joker (Telltale))",
+  "match": "context",
+  "file": "joker-5.webp"
+ },
+ {
+  "wiki": "batman.fandom.com",
+  "source": "https://static.wikia.nocookie.net/batman/images/c/ce/Joker_%28Vigilante%29.jpg",
+  "shows": "Joker (Vigilante) (Joker (Telltale))",
+  "match": "context",
+  "file": "joker-6.webp"
+ },
+ {
+  "file": "matt-1.webp",
+  "wiki": "marvelcinematicuniverse.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/be/John_Healy%27s_Trial.jpg",
+  "shows": "Nelson and Murdock in court (Daredevil S1)",
+  "match": "exact"
+ },
+ {
+  "wiki": "marvelcinematicuniverse.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/28/MMurdock-PlanOnMidlandCircle.png",
+  "shows": "MMurdock-PlanOnMidlandCircle (Daredevil)",
+  "match": "context",
+  "file": "matt-2.webp"
+ },
+ {
+  "wiki": "marvelcinematicuniverse.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/56/Bullseye_saves_Matt_Murdock.png",
+  "shows": "Bullseye saves Matt Murdock (Daredevil)",
+  "match": "context",
+  "file": "matt-3.webp"
+ },
+ {
+  "wiki": "marvel.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marveldatabase/images/4/43/Gwendolyne_Stacy_%28Earth-96283%29_from_Spider-Man_3_%28film%29_001.png",
+  "shows": "Gwendolyne Stacy (Earth-96283) from Spider-Man 3 (film) 001 (Gwendolyne Stacy (Earth-96283))",
+  "match": "context",
+  "file": "gwen-1.webp"
+ },
+ {
+  "file": "gwen-2.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/0/03/Gwen_To_Give_Look_SSM.jpg",
+  "shows": "Gwen Stacy arms crossed and unimpressed in a Spectacular Spider-Man school scene",
+  "match": "character"
+ },
+ {
+  "wiki": "marvel.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marveldatabase/images/d/d5/Gwendolyne_Stacy_%28Earth-120703%29_from_The_Amazing_Spider-Man_%282012_film%29_003.jpg",
+  "shows": "Gwendolyne Stacy (Earth-120703) from The Amazing Spider-Man (2012 film) 003 (Gwendolyne Stacy (Earth-120703))",
+  "match": "context",
+  "file": "gwen-3.webp"
+ },
+ {
+  "wiki": "marvel.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marveldatabase/images/e/ee/Norman_Osborn_%28Earth-96283%29_from_Spider-Man_%282002_film%29_0001.gif",
+  "shows": "Norman Osborn (Earth-96283) from Spider-Man (2002 film) 0001 (Norman Osborn (Earth-96283))",
+  "match": "context",
+  "file": "norman-1.webp"
+ },
+ {
+  "file": "norman-2.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/f/f5/Norman_Berates_Harry_SSM.jpg",
+  "shows": "Norman Osborn berating Harry",
+  "match": "close"
+ },
+ {
+  "wiki": "marvel.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marveldatabase/images/b/b8/Norman_Osborn_%28Earth-120703%29_from_The_Amazing_Spider-Man_2_%28film%29_0001.png",
+  "shows": "Norman Osborn (Earth-120703) from The Amazing Spider-Man 2 (film) 0001 (Norman Osborn (Earth-120703))",
+  "match": "context",
+  "file": "norman-3.webp"
+ },
+ {
+  "wiki": "spiderman-films.fandom.com",
+  "source": "https://static.wikia.nocookie.net/spiderman-films/images/f/f0/Spi1v.jpg",
+  "shows": "Spi1v (Spider-Man 2)",
+  "match": "context",
+  "file": "peter-1.webp"
+ },
+ {
+  "file": "peter-2.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/9/97/NewSymbioteSuit.jpg",
+  "shows": "Peter swinging in the black symbiote suit",
+  "match": "exact"
+ },
+ {
+  "wiki": "marvel.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marveldatabase/images/8/8e/Peter_Parker_%28Earth-120703%29_from_Spider-Man_No_Way_Home_promo_001.jpg",
+  "shows": "Peter Parker (Earth-120703) from Spider-Man No Way Home promo 001 (Peter Parker (Earth-120703))",
+  "match": "context",
+  "file": "peter-3.webp"
+ },
+ {
+  "wiki": "you-zitsu.fandom.com",
+  "source": "https://static.wikia.nocookie.net/youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e/images/c/c4/Episode_012-06.jpg",
+  "shows": "Episode 012-06 (Kiyotaka Ayanokōji/Image Gallery)",
+  "match": "context",
+  "file": "ayanokoji-1.webp"
+ },
+ {
+  "wiki": "you-zitsu.fandom.com",
+  "source": "https://static.wikia.nocookie.net/youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e/images/a/a6/LN_Vol_09-12.jpg",
+  "shows": "LN Vol 09-12 (Kiyotaka Ayanokōji/Image Gallery)",
+  "match": "context",
+  "file": "ayanokoji-2.webp"
+ },
+ {
+  "wiki": "marvelcinematicuniverse.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/3/3a/Peter_Parker_%28NWH%29.png",
+  "shows": "Peter Parker (NWH) (Spider-Man: No Way Home)",
+  "match": "context",
+  "file": "peter-4.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/c/c3/AnakinSkywalkerEpI-SWBC52.png",
+  "shows": "The Phantom Menace (1999)",
+  "file": "anakin-1.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/7/7b/AnakinPadawan-TLC.png",
+  "shows": "Attack of the Clones (2002)",
+  "file": "anakin-2.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/8/82/Anakin-TCWCotF.png",
+  "shows": "Star Wars: The Clone Wars",
+  "file": "anakin-3.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/6/6f/Anakin_Skywalker_RotS.png",
+  "shows": "Revenge of the Sith (2005)",
+  "file": "anakin-4.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/ff/Vader_speaks_to_Tua.png",
+  "shows": "Star Wars Rebels",
+  "file": "anakin-5.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/00/Scariest-Servant-Vader.png",
+  "shows": "Obi-Wan Kenobi (2022)",
+  "file": "anakin-6.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/a/aa/Anakinredeemed.png",
+  "shows": "Return of the Jedi (1983)",
+  "file": "anakin-7.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/5/50/Darth_Maul_profile.png",
+  "shows": "The Phantom Menace (1999)",
+  "file": "maul-1.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/7/71/MaulAndSavageWillBePatient-Revenge.png",
+  "shows": "Star Wars: The Clone Wars",
+  "file": "maul-2.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/05/MSL-Chapter10-Thumbnail.png",
+  "shows": "Star Wars: Maul - Shadow Lord",
+  "file": "maul-3.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/7/79/SASWS_Slashfilm_Maul_HS.png",
+  "shows": "Solo: A Star Wars Story (2018)",
+  "file": "maul-4.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/7/70/Maul_Rebels.jpg",
+  "shows": "Star Wars Rebels",
+  "file": "maul-5.webp"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "file": "anakin-1.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/02/Farewell_to_Jira.jpg",
+  "shows": "Young Anakin and Shmi saying goodbye on Tatooine, Episode I",
+  "match": "exact"
+ },
+ {
+  "file": "anakin-2.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/b/b2/Valley_and_Anakin.png",
+  "shows": "Anakin looking down on the Tusken Raider village at night, Episode II",
+  "match": "exact"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/a/a7/AnakinSeduced-GOM.jpg",
+  "shows": "The vision on Mortis",
+  "file": "anakin-3.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/a/a1/AhsokaLeavesTheOrder.jpg",
+  "shows": "Letting Ahsoka go",
+  "file": "anakin-4.webp"
+ },
+ {
+  "file": "anakin-5.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/ff/DookuBeheading-ROTS.png",
+  "shows": "Anakin about to execute the disarmed Dooku, Episode III",
+  "match": "exact"
+ },
+ {
+  "file": "anakin-6.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/8/8b/ChildrenSlaughter.png",
+  "shows": "Anakin ignites his saber before the younglings in the Jedi Temple, Episode III",
+  "match": "exact"
+ },
+ {
+  "file": "anakin-7.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/b/ba/Kenobi_Vader_Mustafar.png",
+  "shows": "Obi-Wan and Anakin duelling on Mustafar, Episode III",
+  "match": "exact"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/03/Then_you_will_die.png",
+  "shows": "Malachor",
+  "file": "anakin-8.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/5/54/EvilAniVaderFace-OWKpVI.png",
+  "shows": "Not your failure",
+  "file": "anakin-9.webp"
+ },
+ {
+  "file": "anakin-10.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/a/aa/Anakinredeemed.png",
+  "shows": "Luke removes the mask of the dying Vader, Episode VI",
+  "match": "exact"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/09/Qui-Gon_vs_Maul.png",
+  "shows": "Duel of the Fates",
+  "file": "maul-1.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/4/47/Raydonia_Slaughter_Maul.png",
+  "shows": "The bait",
+  "file": "maul-2.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/8/88/Pre_vs_Maul-SOR.png",
+  "shows": "Taking Mandalore",
+  "file": "maul-3.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/b/b3/Maul_Gets_His_Revenge.png",
+  "shows": "Satine",
+  "file": "maul-4.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/08/SidiousVsMaulSavage-TL.png",
+  "shows": "Cast aside",
+  "file": "maul-5.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/9/91/AhsokaVsMaul-TPA.png",
+  "shows": "The warning",
+  "file": "maul-6.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/05/MSL-Chapter10-Thumbnail.png",
+  "shows": "The offered blade",
+  "file": "maul-7.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/f4/MaulHologram-Solo.png",
+  "shows": "Crimson Dawn",
+  "file": "maul-8.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/f7/Maul_and_Ezra.jpg",
+  "shows": "The old master",
+  "file": "maul-9.webp"
+ },
+ {
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/8/8c/Maul_dies_but_for_real_this_time.png",
+  "shows": "Twin Suns",
+  "file": "maul-10.webp"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "file": "harry-1.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:B3C19M1_Shrieking_Shack_Wormtail_revealed.jpg",
+  "shows": "Wormtail revealed in the Shrieking Shack (book art)",
+  "match": "close"
+ },
+ {
+  "file": "harry-2.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Sectumsempra Draco 2.JPG",
+  "shows": "Draco bleeding after Sectumsempra (film)",
+  "match": "exact"
+ },
+ {
+  "file": "harry-3.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:BogrodImperius.png",
+  "shows": "Bogrod under the Imperius Curse (film)",
+  "match": "exact"
+ },
+ {
+  "file": "harry-4.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:AlectoSnapeAmycus.jpg",
+  "shows": "Snape with Alecto and Amycus Carrow at Hogwarts (film)",
+  "match": "close"
+ },
+ {
+  "file": "harry-5.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry's loved ones resurrected in the forest.jpg",
+  "shows": "Harry walking in the forest with the Resurrection Stone (film)",
+  "match": "exact"
+ },
+ {
+  "file": "harry-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry facing Voldemort DHF2.JPG",
+  "shows": "Harry in the final duel (film)",
+  "match": "close"
+ },
+ {
+  "file": "hermione-1.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:B4C21M2_House-elves_in_Hogwarts_kitchens.png",
+  "shows": "House-elves in Hogwarts kitchens (book art)",
+  "match": "close"
+ },
+ {
+  "file": "hermione-2.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry-potter-goblet-rita, harry, and hermione.jpg",
+  "shows": "Rita Skeeter with Harry and Hermione (film)",
+  "match": "close"
+ },
+ {
+  "file": "hermione-3.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:DA meeting ootp.jpg",
+  "shows": "Dumbledore's Army meeting (film)",
+  "match": "close"
+ },
+ {
+  "file": "hermione-4.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:B5C33_Centaurs_and_Umbridge.jpeg",
+  "shows": "Centaurs carrying off Umbridge (book art)",
+  "match": "exact"
+ },
+ {
+  "file": "hermione-5.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry-potter-deathly-hallows1-memory charm.jpg",
+  "shows": "Hermione casting the Memory Charm on her parents (film)",
+  "match": "exact"
+ },
+ {
+  "file": "hermione-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry-potter-deathly-hallows1-bellatrix hermione.jpg",
+  "shows": "Bellatrix holding Hermione at Malfoy Manor (film)",
+  "match": "exact"
+ },
+ {
+  "file": "ron-1.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry-potter1-trio chess.jpg",
+  "shows": "The chess chamber (film)",
+  "match": "exact"
+ },
+ {
+  "file": "ron-2.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Encounter in the Shrieking Shack POAF.jpg",
+  "shows": "Shrieking Shack confrontation (film)",
+  "match": "close"
+ },
+ {
+  "file": "ron-3.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry-potter-goblet-of-fire-ron goblet.jpg",
+  "shows": "Ron and Hermione after the Goblet names Harry (film)",
+  "match": "close"
+ },
+ {
+  "file": "ron-4.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Lavender and Ron at Hogwarts HBPF.jpg",
+  "shows": "Lavender and Ron (film)",
+  "match": "exact"
+ },
+ {
+  "file": "ron-5.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Harry and Hermione in the Forest of Dean DHF1.jpg",
+  "shows": "Harry and Hermione camping in the Forest of Dean after Ron leaves (film)",
+  "match": "close"
+ },
+ {
+  "file": "ron-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:B7C19M1_Pool_in_the_Forest_of_Dean.jpeg",
+  "shows": "Pool in the Forest of Dean (book art)",
+  "match": "exact"
+ },
+ {
+  "file": "portraits/harry.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:HBP promo side Harry cropped.jpg",
+  "shows": "Harry portrait (HBP promo)",
+  "match": "character"
+ },
+ {
+  "file": "portraits/harry-mask.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:TDHp2 Textless Poster Harry close.jpg",
+  "shows": "Harry, Deathly Hallows poster",
+  "match": "character"
+ },
+ {
+  "file": "portraits/hermione.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Hermione Granger OOTP profile.jpg",
+  "shows": "Hermione portrait",
+  "match": "character"
+ },
+ {
+  "file": "portraits/hermione-mask.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Hermione Granger.jpg",
+  "shows": "Hermione promo, background darkened",
+  "match": "character"
+ },
+ {
+  "file": "portraits/ron.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:OOTP promo front Ron cropped.jpg",
+  "shows": "Ron portrait",
+  "match": "character"
+ },
+ {
+  "file": "portraits/ron-mask.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "File:Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg",
+  "shows": "Ron promo, background darkened",
+  "match": "character"
+ }
+]

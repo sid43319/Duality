@@ -1,0 +1,56 @@
+import type { Character } from '../../types';
+import { m } from '../build';
+
+const DD = 'Daredevil (Netflix series)';
+const DEF = 'The Defenders (2017)';
+const BA = 'Daredevil: Born Again (2025)';
+
+export const matt: Character = {
+  id: 'matt', face: 'Matt Murdock', mask: 'Daredevil', universe: 'dd',
+  question: 'Can you serve the law by day and break it by night?',
+  wound: 'Blinded as a boy saving a stranger, he lost his father to men who wanted a fight thrown.',
+  spotlight: true,
+  versions: [DD, DEF, BA],
+  moments: [
+    m('Nelson and Murdock', 'Season 1, Ep. 1', 'face', [5, 90, 20, 30, 3], [1, 2, 2],
+      'He and his best friend Foggy open a tiny law firm in Hell\'s Kitchen, for people who can\'t afford good lawyers.',
+      'He hears the heartbeat of Karen Page, accused of murder, believes she is innocent, and takes her case.',
+      'Can the law protect people it was built to ignore?', DD),
+    m('The hallway', 'Season 1, Ep. 2', 'mask', [70, 95, 70, 60, 4], [2, -1, 1],
+      'A kidnapped boy is held at the end of a hallway full of Russian thugs.',
+      'Wounded and exhausted, he fights through every one of them.',
+      'Is brutality justified when a child\'s life is at stake?', DD),
+    m('The confession', 'Season 1, Ep. 9', 'mask', [15, 70, 60, 70, 3], [0, 0, 1],
+      'In church, he asks Father Lantom whether the Devil is real. He is thinking of Wilson Fisk.',
+      'He asks whether a man should stop the Devil for good if he had the chance, meaning kill Fisk.',
+      'Is wanting to kill a sin if you never do it?', DD),
+    m('The lies', 'Season 1, Ep. 10', 'face', [30, 50, 40, 80, 3], [-1, -1, -1],
+      'Foggy finds him beaten and masked on his apartment floor.',
+      'Matt finally confesses years of lies, and Foggy walks away.',
+      'Who does a secret identity really protect?', DD),
+    m('Fisk', 'Season 1, Ep. 13', 'mask', [50, 90, 70, 70, 5], [-1, 2, 2],
+      'Fisk lies beaten in the street, at his mercy.',
+      'Matt leaves him alive for the police.',
+      'Is mercy right when you know he\'ll be back?', DD),
+    m('The gun', 'Season 2, Ep. 3', 'mask', [10, 80, 90, 40, 4], [0, 2, 2],
+      'The Punisher chains him on a rooftop, tapes a gun to his hand and drags in Grotto, a gangster he means to execute.',
+      'Told to kill Frank, kill Grotto or let him die, Matt refuses to kill and shoots his own chain instead.',
+      'Is refusing to kill noble if someone dies anyway?', DD),
+    m('Telling Karen', 'Season 2, Ep. 13', 'face', [0, 60, 40, 60, 3], [1, 1, 2],
+      'His secret has already broken the firm and his friendship with Foggy. Karen is the last person he is still lying to.',
+      'He invites her in and tells her the truth: he is Daredevil.',
+      'Is honesty brave if it puts the person you tell in danger?', DD),
+    m('Midland Circle', 'Ep. 8', 'mask', [40, 95, 80, 100, 5], [2, 1, 2],
+      'The Defenders rig Midland Circle to bury the Hand. Elektra, the woman he loved, is still down there.',
+      'He sends the others to the surface and stays below with her as the building comes down.',
+      'Is staying behind for someone you love brave or a surrender?', DEF),
+    m('The deal', 'Season 3, Ep. 13', 'mask', [65, 80, 60, 50, 5], [1, 0, 1],
+      'Matt came to kill Fisk, and now he lies beaten at his feet. Vanessa begs him to stop.',
+      'He spares Fisk, then forces a deal: leave his friends alone, or Vanessa goes to prison for ordering a murder.',
+      'Is blackmail justice when the law has already failed?', DD),
+    m('Bullseye', 'Ep. 1', 'mask', [90, 30, 60, 90, 5], [-1, -2, -1],
+      'Bullseye shoots Foggy dead at Josie\'s bar, in front of Karen.',
+      'Matt beats him savagely and throws him off a roof. Afterwards he hangs up the mask for a year.',
+      'Does one moment of rage undo a lifelong code?', BA),
+  ],
+};

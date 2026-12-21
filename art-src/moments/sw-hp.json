@@ -1,54 +1,5 @@
 [
  {
-  "file": "anakin-1.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/0/02/Farewell_to_Jira.jpg",
-  "shows": "Young Anakin and Shmi saying goodbye on Tatooine, Episode I",
-  "match": "exact"
- },
- {
-  "file": "anakin-2.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/b/b2/Valley_and_Anakin.png",
-  "shows": "Anakin looking down on the Tusken Raider village at night, Episode II",
-  "match": "exact"
- },
- {
-  "file": "anakin-3.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/3/3b/AnakinAhsoka-StormOverRyloth.png",
-  "shows": "Anakin and Ahsoka in the field, The Clone Wars",
-  "match": "close"
- },
- {
-  "file": "anakin-4.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/f/ff/DookuBeheading-ROTS.png",
-  "shows": "Anakin about to execute the disarmed Dooku, Episode III",
-  "match": "exact"
- },
- {
-  "file": "anakin-5.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/8/8b/ChildrenSlaughter.png",
-  "shows": "Anakin ignites his saber before the younglings in the Jedi Temple, Episode III",
-  "match": "exact"
- },
- {
-  "file": "anakin-6.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/b/ba/Kenobi_Vader_Mustafar.png",
-  "shows": "Obi-Wan and Anakin duelling on Mustafar, Episode III",
-  "match": "exact"
- },
- {
-  "file": "anakin-7.webp",
-  "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/a/aa/Anakinredeemed.png",
-  "shows": "Luke removes the mask of the dying Vader, Episode VI",
-  "match": "exact"
- },
- {
   "file": "palpatine-1.webp",
   "wiki": "starwars.fandom.com",
   "source": "https://static.wikia.nocookie.net/starwars/images/0/03/Palpatine_and_Anakin.png",
@@ -124,41 +75,6 @@
   "source": "https://static.wikia.nocookie.net/harrypotter/images/0/09/Severus_Snape%27s_death_DHF2.jpg",
   "shows": "Dying Snape giving Harry his memories, Deathly Hallows Part 2 (640px source)",
   "match": "exact"
- },
- {
-  "file": "dumbledore-1.webp",
-  "wiki": "harrypotter.fandom.com",
-  "source": "https://static.wikia.nocookie.net/harrypotter/images/b/b7/Albus_Dumbledore_and_Gellert_Grindelwald%27s_restaurant_meeting_SOD.png",
-  "shows": "Young Dumbledore and Grindelwald at a table, Fantastic Beasts: Secrets of Dumbledore (Wizarding World film, not a Harry Potter film)",
-  "match": "close"
- },
- {
-  "file": "dumbledore-2.webp",
-  "wiki": "harrypotter.fandom.com",
-  "source": "https://static.wikia.nocookie.net/harrypotter/images/a/a3/Dumbledore%2C_McGonagall_and_baby_Harry_Potter.PNG",
-  "shows": "Dumbledore holding baby Harry with McGonagall on Privet Drive, Philosopher's Stone",
-  "match": "exact"
- },
- {
-  "file": "dumbledore-3.webp",
-  "wiki": "harrypotter.fandom.com",
-  "source": "https://static.wikia.nocookie.net/harrypotter/images/5/5c/Lesson_on_Horcruxes.jpg",
-  "shows": "Dumbledore teaching Harry about Horcruxes, Half-Blood Prince",
-  "match": "close"
- },
- {
-  "file": "dumbledore-4.webp",
-  "wiki": "harrypotter.fandom.com",
-  "source": "https://static.wikia.nocookie.net/harrypotter/images/0/07/Dumbledore_and_Harry_at_the_Astronomy_Tower_HBPF.jpg",
-  "shows": "Dumbledore and Harry on the Astronomy Tower, Half-Blood Prince",
-  "match": "exact"
- },
- {
-  "file": "dumbledore-5.webp",
-  "wiki": "harrypotter.fandom.com",
-  "source": "https://static.wikia.nocookie.net/harrypotter/images/6/69/Dumbledore_speech.jpg",
-  "shows": "Dumbledore standing to address the Great Hall feast, Philosopher's Stone",
-  "match": "close"
  },
  {
   "file": "hp.webp",

@@ -1,0 +1,51 @@
+import type { Character } from '../../types';
+import { m } from '../build';
+
+const AN = 'Classroom of the Elite (anime)';
+const LN = 'Classroom of the Elite (light novels)';
+
+export const ayanokoji: Character = {
+  id: 'ayanokoji', face: 'Kiyotaka Ayanokoji', mask: 'The White Room', universe: 'cote',
+  question: 'If everyone is a tool, is winning worth anything?',
+  wound: 'Raised in the White Room, an experiment that never taught him to feel.',
+  spotlight: true,
+  versions: [AN, LN],
+  moments: [
+    m('Fifty points', 'Season 1', 'face', [10, 10, 30, 0, 3], [0, 0, -1],
+      'His homeroom teacher notices something strange about his entrance exam.',
+      'He scored exactly fifty in every subject, so that no one would ever notice him.',
+      'Is hiding your ability a kind of lie?', AN),
+    m('Buying a point', 'Season 1', 'face', [15, 55, 50, 30, 3], [2, 0, 1],
+      'His classmate Sudo fails an exam by a single point and is about to be expelled.',
+      'He asks their teacher to sell him one point, and pays for it with Horikita\'s help.',
+      'Is a rescue kind if you did it to protect your rank?', AN),
+    m('The island exam', 'Season 1, Ep. 12', 'mask', [45, 40, 40, 10, 4], [2, -1, -1],
+      'On a desert island exam, each class hides a leader. Class D\'s leader, Horikita, collapses with a fever.',
+      'He secretly takes her place, unmasks two rival leaders, wins, and gives her all the credit.',
+      'Is giving away every victory humble, or cold?', AN),
+    m('Kei', 'Season 2', 'mask', [85, 30, 10, 10, 5], [1, -2, -2],
+      'Karuizawa hides a past of brutal bullying behind a queen-bee act.',
+      'He secretly steers her new bullies onto her, watches, then saves her and makes her his loyal tool.',
+      'Is a rescue still kind if you planned to own her?', AN),
+    m('The rooftop', 'Season 2, Ep. 12', 'mask', [70, 40, 30, 10, 4], [1, -1, 0],
+      'Ryuen corners Kei on the roof to unmask the strategist behind Class D.',
+      'Ayanokoji walks in and beats Ryuen\'s whole crew alone.',
+      'Is violence acceptable when it ends a bully\'s reign?', AN),
+    m('His father', 'Season 2', 'face', [0, 5, 50, 20, 3], [0, 1, 1],
+      'His father, the man behind the White Room, comes to the school and offers him a way out.',
+      'He refuses, and stays to live a life he chooses for himself.',
+      'Is choosing yourself over your father freedom or selfishness?', AN),
+    m('Ichinose\'s door', 'Year 1, Vol. 9', 'mask', [30, 60, 30, 10, 4], [1, 0, 0],
+      'Sakayanagi\'s rumors about Ichinose\'s past have broken her, and she has stopped coming to school.',
+      'He waits silently at her door every day until she opens up. Her recovery also serves a plan of his.',
+      'Is help still kindness if it also serves your plan?', LN),
+    m('The vote', 'Year 1, Vol. 10', 'mask', [70, 30, 60, 10, 4], [1, -1, -1],
+      'The class must vote one student out. Yamauchi, secretly working for Sakayanagi, is rallying votes to expel Ayanokoji.',
+      'He quietly makes sure Horikita learns the truth, and the class votes Yamauchi out instead.',
+      'Is turning a trap on its maker justice, or just winning?', LN),
+    m('The confession', 'Year 1, Vol. 11.5', 'face', [20, 20, 20, 10, 4], [0, -1, -2],
+      'After a year as his secret ally, Kei has fallen for him. As spring break ends, he plans a confession.',
+      'He asks her out, while privately thinking of her as someone he is using to learn about love.',
+      'Can you love someone you are also studying?', LN),
+  ],
+};

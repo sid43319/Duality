@@ -85,6 +85,11 @@ def main():
     if portraits:
         L += ["## New character portraits", ""] + table(sorted(portraits)) + [""]
 
+    versions = json.load(open(os.path.join(ROOT, "art-src", "versions", "sources.json"), encoding="utf-8"))
+    L += ["## Adaptation portraits", ""] + table([
+        (v["file"], cell(v["shows"]), cell(v["wiki"]), cell(original(v["source"]))) for v in versions
+    ]) + [""]
+
     text = open(CREDITS, encoding="utf-8").read()
     idx = text.find("\n" + MARK)
     head = text[:idx + 1] if idx >= 0 else text

@@ -1,7 +1,7 @@
 /** A verdict from one school of moral philosophy: -2 condemned .. +2 vindicated. */
 export type Lens = -2 | -1 | 0 | 1 | 2;
 
-export type UniverseId = 'spider' | 'bat' | 'dd' | 'sw' | 'atla' | 'hp' | 'cg' | 'cote';
+export type UniverseId = 'spider' | 'bat' | 'dd' | 'sw' | 'atla' | 'hp' | 'cg' | 'cote' | 'sv';
 
 export interface Universe {
   name: string;
@@ -42,6 +42,8 @@ export interface Moment {
   virtue: Lens;
   /** The question this moment forces. */
   q: string;
+  /** Which telling of the story it comes from, when a character spans several: 'The Dark Knight (2008)', 'Batman: The Animated Series'. */
+  source?: string;
 }
 
 export interface Character {
@@ -54,4 +56,8 @@ export interface Character {
   /** The wound that drives them. */
   wound: string;
   moments: Moment[];
+  /** A headline character: graded in depth and featured across the site. */
+  spotlight?: boolean;
+  /** The tellings this file draws on, in the order the site lists them. Moments name theirs in `source`. */
+  versions?: string[];
 }

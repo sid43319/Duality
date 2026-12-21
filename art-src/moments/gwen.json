@@ -1,7 +1,16 @@
 [
- {"file": "gwen.webp", "wiki": "marvelanimated.fandom.com", "source": "https://static.wikia.nocookie.net/marvelanimated/images/3/3b/Gwen_Holds_Peters_Hands_SSM.jpg", "shows": "Gwen (glasses, orange hoodie) talking to Peter at the school lockers, cropped to her", "match": "character"},
- {"file": "gwen-mask.webp", "wiki": "marvelanimated.fandom.com", "source": "https://static.wikia.nocookie.net/marvelanimated/images/3/33/Gwen_Stacy_Date_SSM.png", "shows": "Gwen after her Season 2 makeover, dressed for a date with Harry", "match": "character"},
- {"file": "gwen-1.webp", "wiki": "marvelanimated.fandom.com", "source": "https://static.wikia.nocookie.net/marvelanimated/images/0/04/Gwen_is_both_sad_and_mad.png", "shows": "Gwen, hurt and angry, as Peter walks out of the Connors lab (Natural Selection)", "match": "close"},
- {"file": "gwen-3.webp", "wiki": "marvelanimated.fandom.com", "source": "https://static.wikia.nocookie.net/marvelanimated/images/d/d2/Harry_Shoves_Gwen_SSM.jpg", "shows": "Harry shoves Gwen against the lockers while drinking Globulin Green", "match": "exact"},
- {"file": "gwen-4.webp", "wiki": "marvelanimated.fandom.com", "source": "https://static.wikia.nocookie.net/marvelanimated/images/2/24/Peter_Gwen_Kiss_SSM.jpg", "shows": "Gwen kisses Peter at the door after Thanksgiving dinner", "match": "exact"}
+ {
+  "file": "gwen.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/3/3b/Gwen_Holds_Peters_Hands_SSM.jpg",
+  "shows": "Gwen (glasses, orange hoodie) talking to Peter at the school lockers, cropped to her",
+  "match": "character"
+ },
+ {
+  "file": "gwen-mask.webp",
+  "wiki": "marvelanimated.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvelanimated/images/3/33/Gwen_Stacy_Date_SSM.png",
+  "shows": "Gwen after her Season 2 makeover, dressed for a date with Harry",
+  "match": "character"
+ }
 ]
