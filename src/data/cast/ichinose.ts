@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const ichinose: Character = {
   id: 'ichinose', face: 'Honami Ichinose', mask: 'The shoplifter', universe: 'cote',
+  intro: 'Honami is a warm class leader at a school where students compete for points. Even when an exam rewards betrayal, she looks for a way everyone can pass together.',
   question: 'Can you lead others if you hide your worst mistake?',
   wound: 'A secret from her middle school years, when she shoplifted and nearly quit school, still shadows her.',
   moments: [

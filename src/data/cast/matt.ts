@@ -7,6 +7,7 @@ const BA = 'Daredevil: Born Again (2025)';
 
 export const matt: Character = {
   id: 'matt', face: 'Matt Murdock', mask: 'Daredevil', universe: 'dd',
+  intro: 'Matt is a blind lawyer with a fierce sense of justice and a temper to match. He defends clients who can\'t pay and fights through a gang to rescue a kidnapped child.',
   question: 'Can you serve the law by day and break it by night?',
   wound: 'Blinded as a boy saving a stranger, he lost his father to men who wanted a fight thrown.',
   extended: true,

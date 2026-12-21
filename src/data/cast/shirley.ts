@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const shirley: Character = {
   id: 'shirley', face: 'Shirley Fenette', mask: 'The witness', universe: 'cg',
+  intro: 'Shirley is a cheerful student in love with her classmate Lelouch. Even as she grieves her father, she puts herself in danger to protect the boy she has reason to blame.',
   question: 'Is there anything love should not forgive?',
   wound: 'Her father was buried alive at Narita by a landslide Zero set off, and Zero was the boy she loved.',
   moments: [

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const horikita: Character = {
   id: 'horikita', face: 'Suzune Horikita', mask: 'The perfectionist', universe: 'cote',
+  intro: 'Suzune is a fiercely independent student chasing her older brother’s approval. She wants the top class for herself, yet quietly pays half the cost of saving a classmate from expulsion.',
   question: 'Is a goal worth reaching if you have to walk it alone?',
   wound: 'Her brother is the student council president, and she has never earned a single word of approval from him.',
   moments: [

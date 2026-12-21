@@ -9,6 +9,7 @@ const REB = 'Star Wars Rebels';
 
 export const maul: Character = {
   id: 'maul', face: 'Darth Maul', mask: 'Lord Maul', universe: 'sw',
+  intro: 'Raised as an assassin and discarded by his master, Maul clings to revenge. He slaughters an entire village just to draw out Obi-Wan, the Jedi who defeated him.',
   question: 'Can someone forged into a weapon ever become anything else?',
   wound: 'Taken from his mother as a child and made into Sidious\'s weapon, he was cut in half, thrown away and replaced.',
   extended: true,

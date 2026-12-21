@@ -6,6 +6,7 @@ const CW = 'Star Wars: The Clone Wars';
 
 export const dooku: Character = {
   id: 'dooku', face: 'Count Dooku', mask: 'Darth Tyranus', universe: 'sw',
+  intro: 'Dooku is a proud former Jedi who lost faith in a corrupt government. To keep his new master’s favor, he orders his fleet to fire on his own apprentice.',
   question: 'If the system you served is truly corrupt, does that justify serving a worse one?',
   wound: 'A Jedi Master who saw the Republic\'s rot and chose a Sith master to tear it down, only to become his tool.',
   versions: [F, CW],

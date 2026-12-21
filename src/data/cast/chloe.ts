@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const chloe: Character = {
   id: 'chloe', face: 'Chloe Sullivan', mask: 'The Torch editor', universe: 'sv',
+  intro: 'Chloe edits her school paper and can’t resist a mystery. She wants to help her friend Clark find his birth mother, but posts his adoption details online without asking him.',
   question: 'When does chasing the truth become stealing someone else\'s?',
   wound: 'She keeps finding the biggest story of her life in the one boy who will never let her print it.',
   moments: [

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const peter: Character = {
   id: 'peter', face: 'Peter Parker', mask: 'Spider-Man', universe: 'spider',
+  intro: 'Peter became Spider-Man after a spider bite gave him extraordinary powers. Haunted by a theft he could have stopped, he risks his life to save strangers and even his enemies.',
   question: 'Does great power mean you owe everyone your life?',
   wound: 'He let a thief run past him, and that night Uncle Ben was shot dead.',
   spotlight: true,

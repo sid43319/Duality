@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
-import { verdict, type Point, type Profile } from '../model';
+import type { Point, Profile } from '../model';
 import { Emblem } from './Emblems';
 import { SPOTLIGHT } from './HomeParts';
 import { faceFrame, initials, useArt } from './Portrait';
@@ -171,20 +171,21 @@ function HoverCard({ id, p, at, W, H, compact, touch, onOpen }: {
   const c = BY_ID[id];
   const u = UNIVERSES[c.universe];
   const left = (at.x / W) * 100, top = (at.y / H) * 100;
-  const flip = left > 55;
+  const flip = left > 50;
+  // Align the same fraction of the card and map so longer bios stay inside the edges.
   const style = compact
     ? ({ '--c': u.color, [at.y / H > 0.5 ? 'top' : 'bottom']: '8px' } as CSSProperties)
-    : ({ '--c': u.color, top: `${Math.max(20, Math.min(80, top))}%`, [flip ? 'right' : 'left']: `calc(${flip ? 100 - left : left}% + 3.2%)` } as CSSProperties);
+    : ({ '--c': u.color, top: `${top}%`, transform: `translateY(-${top}%)`, [flip ? 'right' : 'left']: `calc(${flip ? 100 - left : left}% + 4%)` } as CSSProperties);
   return (
     <div className={`hcard${compact ? ' sheet' : ''}${touch ? ' touch' : ''}`} style={style} role="status" aria-live="polite">
       <span className="mc-uni"><Emblem u={c.universe} size={13} /> {u.name} <i>{u.kind}</i></span>
       <b className="mc-name">{c.face}</b>
       <span className="mc-mask"><i>Mask</i> {c.mask}</span>
+      <p>{c.intro}</p>
       <span className="mc-tags">
         <em className="mc-arch">{p.archetype.name}</em>
         {isSpot(id) && <em className="mc-spot">Spotlight</em>}
       </span>
-      <p>{verdict(c, p)}</p>
       <span className="mc-key">
         Harm {Math.round(p.pos.x)} · For others {Math.round(p.pos.y)}
       </span>

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const joker: Character = {
   id: 'joker', face: 'The Joker', mask: 'John Doe', universe: 'bat', extended: true,
+  intro: 'The Joker is a theatrical criminal who loves testing how far ordinary people will go to survive. He rigs two ferries with explosives and gives each boat the power to destroy the other.',
   question: 'Is anyone just one bad day away from madness?',
   wound: 'No one agrees on his past. Not even him.',
   versions: [

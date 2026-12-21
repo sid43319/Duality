@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const kei: Character = {
   id: 'kei', face: 'Kei Karuizawa', mask: 'The parasite', universe: 'cote',
+  intro: 'Kei is a popular student who endured years of bullying. She fakes a relationship to protect herself, but when someone else’s secret is at stake, she can stand her ground alone.',
   question: 'If you were broken once, is clinging to anyone strong enough still a choice?',
   wound: 'Years of brutal bullying taught her that being loud, liked and protected is the only way to survive.',
   moments: [

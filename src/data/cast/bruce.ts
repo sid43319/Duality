@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const bruce: Character = {
   id: 'bruce', face: 'Bruce Wayne', mask: 'Batman', universe: 'bat', extended: true,
+  intro: 'After watching his parents die, Bruce Wayne dedicates himself to protecting Gotham as Batman. He refuses to execute prisoners, yet spies on an entire city to catch one killer.',
   question: 'Does refusing to kill make you good, or make you complicit?',
   wound: 'He watched a mugger kill his parents in Crime Alley when he was a boy.',
   versions: [

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const harry: Character = {
   id: 'harry', face: 'Harry Potter', mask: 'The Horcrux', universe: 'hp',
+  intro: 'Harry is a young wizard who grew up without the parents Voldemort killed. Fiercely loyal and quick to anger, he risks his life for friends and sometimes uses the very curses he fears.',
   question: 'Is mercy a weakness, or the one thing the Dark Lord could never copy?',
   wound: 'He was marked as a baby by a killer, and has never been sure how much of that killer lives in him.',
   moments: [

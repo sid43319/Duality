@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const luke: Character = {
   id: 'luke', face: 'Luke Skywalker', mask: 'Vader\'s son', universe: 'sw',
+  intro: 'Luke is an impatient farm boy training to become a Jedi. He cuts his training short to rescue his friends and still believes he can reach the man behind Darth Vader\'s mask.',
   question: 'If the worst man alive is your father, how much hope do you owe him?',
   wound: 'A farm boy raised on a lie, who learns his hero was killed by his own father and that the same darkness is in him.',
   moments: [

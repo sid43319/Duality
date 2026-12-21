@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const eddie: Character = {
   id: 'eddie', face: 'Eddie Brock', mask: 'Venom', universe: 'spider',
+  intro: 'Eddie once looked out for Peter Parker like an older brother. Bitter over losing his job, he bonds with an alien creature and targets Peter’s loved ones for revenge.',
   question: 'Is resentment ever righteous?',
   wound: 'He lost his job and his health in the chaos around Spider-Man, and nobody told him the truth.',
   moments: [

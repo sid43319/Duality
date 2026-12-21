@@ -51,6 +51,8 @@ export interface Character {
   face: string;
   mask: string;
   universe: UniverseId;
+  /** Brief introduction for readers who haven't seen this story. */
+  intro: string;
   /** The philosophical question this character embodies. */
   question: string;
   /** The wound that drives them. */

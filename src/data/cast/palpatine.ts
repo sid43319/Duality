@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const palpatine: Character = {
   id: 'palpatine', face: 'Sheev Palpatine', mask: 'Darth Sidious', universe: 'sw',
+  intro: 'Palpatine is a soft-spoken senator with the patience to spend years engineering a crisis. He secretly directs both sides of a war so frightened lawmakers will hand him more power.',
   question: 'What does evil look like when it is patient?',
   wound: 'The story never gives him one. That is the point.',
   moments: [

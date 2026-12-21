@@ -32,14 +32,14 @@ try {
     ids.add(c.id);
     if (!castFiles.includes(c.id)) warn(`file name should be src/data/cast/${c.id}.ts`);
     if (!UNIVERSES[c.universe]) err(`unknown universe '${c.universe}'`);
-    for (const k of ['face', 'mask', 'question', 'wound']) if (!c[k]?.trim()) err(`missing ${k}`);
+    for (const k of ['face', 'mask', 'intro', 'question', 'wound']) if (!c[k]?.trim()) err(`missing ${k}`);
 
     const n = c.moments.length;
     if (n === 0) err('no moments');
     else if ((c.spotlight || c.extended) && (n < 8 || n > 10)) warn(`extended profile has ${n} moments (aim for 8 to 10)`);
     else if (!c.spotlight && !c.extended && (n < 5 || n > 7)) warn(`${n} moments (aim for 5 to 6)`);
 
-    const texts = [c.face, c.mask, c.question, c.wound];
+    const texts = [c.face, c.mask, c.intro, c.question, c.wound];
     c.moments.forEach((m, i) => {
       const at = `moment ${i + 1} '${m.title}'`;
       for (const [k, lo, hi] of [['means', 0, 100], ['ends', 0, 100], ['pressure', 0, 100], ['cost', 0, 100], ['impact', 1, 5], ['util', -2, 2], ['duty', -2, 2], ['virtue', -2, 2]]) {

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const jonathan: Character = {
   id: 'jonathan', face: 'Jonathan Kent', mask: 'The keeper', universe: 'sv',
+  intro: 'Jonathan is a proud Kansas farmer raising a boy with extraordinary powers. He risks his own safety to help strangers and bends the law to keep his adopted son safe.',
   question: 'Is protecting a child from the world the same as controlling him?',
   wound: 'He lives by a farmer\'s pride and a father\'s fear, and the son he is protecting is becoming more than he can protect.',
   moments: [

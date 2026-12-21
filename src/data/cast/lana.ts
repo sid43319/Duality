@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const lana: Character = {
   id: 'lana', face: 'Lana Lang', mask: 'The meteor orphan', universe: 'sv',
+  intro: 'Lana lost her parents in the meteor shower that struck Smallville. Tired of being the town sweetheart, she quits cheerleading and takes a job to build a life on her own terms.',
   question: 'How much of yourself can you protect before you stop trusting anyone?',
   wound: 'The meteors that killed her parents also gave her a town full of dangers, and the boy who always saves her never says why.',
   moments: [

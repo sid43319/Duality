@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const kushida: Character = {
   id: 'kushida', face: 'Kikyo Kushida', mask: 'The hidden self', universe: 'cote',
+  intro: 'Kikyo is the friendly classmate everyone confides in, and she craves that attention. When her reputation is at risk, she turns the secrets she collected against the people who trusted her.',
   question: 'Is a mask a lie, or a survival skill?',
   wound: 'She needs to be adored, and hates everyone who makes her work for it.',
   moments: [

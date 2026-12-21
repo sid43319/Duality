@@ -6,6 +6,7 @@ const R2 = 'Code Geass R2';
 
 export const lelouch: Character = {
   id: 'lelouch', face: 'Lelouch Lamperouge', mask: 'Zero', universe: 'cg',
+  intro: 'Lelouch is an exiled prince with a gift for strategy and a soft spot for his little sister. To build a safer world for her, he leads a rebellion and uses mind control to make people obey.',
   question: 'Can you build a just world with unjust means?',
   wound: 'His mother was murdered, his sister left blind and unable to walk, and his father, the emperor, threw them both away.',
   spotlight: true,

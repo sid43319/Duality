@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const iroh: Character = {
   id: 'iroh', face: 'Iroh', mask: 'Dragon of the West', universe: 'atla',
+  intro: 'Iroh is a tea-loving general who lost his son while trying to conquer a city. He brings a gentler touch to raising his nephew, offering patience and forgiveness when the boy lashes out.',
   question: 'Can a man who waged war become the wisest voice for peace?',
   wound: 'His son died at the walls of a city he was trying to conquer.',
   moments: [

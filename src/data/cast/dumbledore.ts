@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const dumbledore: Character = {
   id: 'dumbledore', face: 'Albus Dumbledore', mask: 'The grandmaster', universe: 'hp',
+  intro: 'Dumbledore is a warm, secretive headmaster at a school for young wizards. He cares deeply for Harry but keeps him in the dark about the dangers of defeating Voldemort.',
   question: 'Is it right to raise a child for slaughter if it saves the world?',
   wound: 'His sister died in a fight he started with his brother and Grindelwald.',
   moments: [

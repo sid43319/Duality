@@ -11,6 +11,7 @@ const ROTJ = 'Return of the Jedi (1983)';
 
 export const anakin: Character = {
   id: 'anakin', face: 'Anakin Skywalker', mask: 'Darth Vader', universe: 'sw',
+  intro: 'Anakin is a gifted Jedi who grew up enslaved and fears losing the people he loves. When his mother dies, he takes revenge on an entire village.',
   question: 'Is love that refuses loss a virtue or a sickness?',
   wound: 'Born a slave, he left his mother behind and never stopped fearing he would lose someone again.',
   extended: true,

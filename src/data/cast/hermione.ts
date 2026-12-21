@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const hermione: Character = {
   id: 'hermione', face: 'Hermione Granger', mask: 'The rule-breaker', universe: 'hp',
+  intro: 'Hermione is a meticulous young witch who usually knows the rules by heart. She even changes her parents’ memories to keep them safe, deciding for them what they can afford to know.',
   question: 'When the rules fail the people they protect, who gets to break them?',
   wound: 'She has to be right about everything, because she fears being ordinary without it.',
   moments: [

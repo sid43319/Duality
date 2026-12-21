@@ -6,6 +6,7 @@ const LN = 'Classroom of the Elite (light novels)';
 
 export const ayanokoji: Character = {
   id: 'ayanokoji', face: 'Kiyotaka Ayanokoji', mask: 'The White Room', universe: 'cote',
+  intro: 'Raised in a brutal training program, Ayanokoji hides his brilliance at an elite school. He helps his class win contests, but exploits a classmate’s fears to keep her loyal to him.',
   question: 'If everyone is a tool, is winning worth anything?',
   wound: 'Raised in the White Room, an experiment that never taught him to feel.',
   spotlight: true,

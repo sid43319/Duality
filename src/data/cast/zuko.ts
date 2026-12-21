@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const zuko: Character = {
   id: 'zuko', face: 'Prince Zuko', mask: 'The Blue Spirit', universe: 'atla',
+  intro: 'Zuko is a hotheaded prince hunting the Avatar to win back his father\'s approval. When a storm threatens his crew, he gives up the chase to save a sailor.',
   question: 'Is honor something you are given, or something you choose?',
   wound: 'At thirteen he spoke up for his father\'s soldiers. His father burned his face and banished him for it.',
   extended: true,

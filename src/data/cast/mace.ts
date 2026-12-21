@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const mace: Character = {
   id: 'mace', face: 'Mace Windu', mask: 'Vaapad', universe: 'sw',
+  intro: 'Mace is a stern Jedi Master who guards the Republic and its laws. When he believes its leader controls the courts, he\'s willing to kill him without a trial.',
   question: 'When the law cannot stop a monster, is it right to break the law?',
   wound: 'He built a lightsaber style that rides the edge of the dark side, and spent his life trusting it would never swallow him.',
   moments: [

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const kallen: Character = {
   id: 'kallen', face: 'Kallen Stadtfeld', mask: 'Kallen Kozuki', universe: 'cg',
+  intro: 'Kallen is a headstrong student who hides her life as a rebel pilot behind a sickly schoolgirl act. She fights to free Japan from occupation, even when she doubts the man giving orders.',
   question: 'Is loyalty to a cause still yours when you follow it through someone else\'s lies?',
   wound: 'Half Britannian and half Japanese, she lost her brother Naoto to the resistance and blamed her mother for staying with the people who conquered Japan.',
   moments: [

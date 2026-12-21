@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const norman: Character = {
   id: 'norman', face: 'Norman Osborn', mask: 'Green Goblin', universe: 'spider',
+  intro: 'Norman is a brilliant scientist who can\'t stand losing control of his company. He tests an unsafe serum on himself, then hunts down the board members who forced him out.',
   question: 'Is a monster made, or merely revealed?',
   wound: 'He measures everyone, his own son included, by whether they win, and he cannot bear to lose.',
   extended: true,

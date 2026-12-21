@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const azula: Character = {
   id: 'azula', face: 'Princess Azula', mask: 'Fire Lord Azula', universe: 'atla',
+  intro: 'Azula is a brilliant Fire Nation princess who trusts fear more than affection. She turns a city’s secret police against its rulers and locks up even her closest friends for defying her.',
   question: 'Is fear a better foundation than love?',
   wound: 'Raised as her father\'s weapon, she believed her own mother thought she was a monster.',
   moments: [

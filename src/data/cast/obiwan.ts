@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const obiwan: Character = {
   id: 'obiwan', face: 'Obi-Wan Kenobi', mask: 'Ben Kenobi', universe: 'sw',
+  intro: 'Obi-Wan is a devoted Jedi teacher who treats his apprentice Anakin like a brother. To stop an assassination plot, he goes undercover and lets Anakin mourn him as dead.',
   question: 'Can you keep faith with your duty and the people you love at the same time?',
   wound: 'He promised his dying master he would raise the Chosen One, and watched that boy, his brother, become the Empire\'s monster.',
   moments: [

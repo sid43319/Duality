@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const ron: Character = {
   id: 'ron', face: 'Ron Weasley', mask: 'The jealous friend', universe: 'hp',
+  intro: 'Ron is a young wizard tired of living in his famous best friend\'s shadow. Jealousy can make him turn his back on Harry, but he\'ll also stand between Harry and a killer.',
   question: 'Can you be a good friend while resenting the person you are standing beside?',
   wound: 'He has always been somebody\'s younger brother or somebody\'s best friend, and never the first choice.',
   moments: [

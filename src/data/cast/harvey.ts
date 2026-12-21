@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const harvey: Character = {
   id: 'harvey', face: 'Harvey Dent', mask: 'Two-Face', universe: 'bat', extended: true,
+  intro: 'Harvey is a fearless prosecutor determined to rid Gotham of corruption. When grief feeds his buried anger, he starts flipping a coin to decide who deserves punishment.',
   question: 'If chance decides, who is guilty?',
   wound: 'Half his face was scarred in an attack that set free the anger he had buried for years.',
   versions: [

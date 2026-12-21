@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const suzaku: Character = {
   id: 'suzaku', face: 'Suzaku Kururugi', mask: 'Knight of Zero', universe: 'cg',
+  intro: 'Suzaku is a Japanese soldier desperate to spare his country more bloodshed. He joins the army occupying Japan to change it from within, even if that means fighting his closest friend.',
   question: 'Is it better to change a broken system from within, or tear it down?',
   wound: 'As a child, he killed his own father to stop a war, and never forgave himself.',
   moments: [

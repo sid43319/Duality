@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const aang: Character = {
   id: 'aang', face: 'Aang', mask: 'The Avatar', universe: 'atla',
+  intro: 'Aang is a playful young monk who can control all four elements. Even with a war to end, he looks for ways to stop his enemies without taking a life.',
   question: 'Is there always a third option between killing and losing?',
   wound: 'He woke up a hundred years late and found his entire people gone.',
   moments: [

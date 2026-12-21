@@ -6,6 +6,7 @@ const CW = 'Star Wars: The Clone Wars';
 
 export const yoda: Character = {
   id: 'yoda', face: 'Yoda', mask: 'The general', universe: 'sw',
+  intro: 'Yoda is a centuries-old Jedi teacher who warns his students against acting out of fear. When the Republic comes under threat, he leads an army into battle to defend it.',
   question: 'Can a keeper of peace lead an army and stay a Jedi?',
   wound: 'He is nine hundred years old and carries the order he built, unable to see that his own certainty is the thing blinding it.',
   versions: [F, CW],

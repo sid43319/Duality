@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const lex: Character = {
   id: 'lex', face: 'Lex Luthor', mask: 'The investigator', universe: 'sv',
+  intro: 'Lex is a wealthy young businessman raised by a father who spies on him. He risks his life for strangers, yet secretly investigates the friend who saved him.',
   question: 'Can a man raised by a monster ever be his own?',
   wound: 'His father treats him as a failed project, and the only person who ever saved him will not tell him the truth.',
   moments: [

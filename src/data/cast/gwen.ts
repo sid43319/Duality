@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const gwen: Character = {
   id: 'gwen', face: 'Gwen Stacy', mask: 'The anchor', universe: 'spider',
+  intro: 'Gwen is a gifted science student who stands up to the people she loves. When her friend Harry starts taking a dangerous drug, she keeps trying to reach him even after he lashes out.',
   question: 'Is standing by the people you love loyalty, or self-betrayal?',
   wound: 'The boys she loves keep hiding what they are, and their wars keep reaching the people around her.',
   extended: true,

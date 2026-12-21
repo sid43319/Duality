@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const fisk: Character = {
   id: 'fisk', face: 'Wilson Fisk', mask: 'Kingpin', universe: 'dd',
+  intro: 'Fisk is a New York crime boss who believes he can rebuild the neighborhood he loves. His need for control drives him to force out tenants and have rivals killed.',
   question: 'Can you love a city and destroy it at the same time?',
   wound: 'As a boy he killed his abusive father to protect his mother.',
   moments: [

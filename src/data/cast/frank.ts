@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const frank: Character = {
   id: 'frank', face: 'Frank Castle', mask: 'The Punisher', universe: 'dd',
+  intro: 'Frank is a former Marine who lost his family in a gang shootout. Fiercely protective of innocent people, he hunts down and kills criminals he believes will strike again.',
   question: 'If the system fails, are you allowed to replace it?',
   wound: 'He watched his wife and children die in a gang shootout in a park.',
   moments: [

@@ -3,6 +3,7 @@ import { m } from '../build';
 
 export const snape: Character = {
   id: 'snape', face: 'Severus Snape', mask: 'The double agent', universe: 'hp',
+  intro: 'Snape is a bitter teacher who takes old grudges out on his students. Guilt over the death of his childhood friend Lily drives him to risk his life protecting her son.',
   question: 'Does bravery for one person excuse cruelty to everyone else?',
   wound: 'He lost Lily, the only person who was ever kind to him, to his own choices.',
   moments: [
