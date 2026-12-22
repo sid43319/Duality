@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from './data/characters';
 import { RANKS, profile, type Profile, type RankKey } from './model';
-import { Home, SectionNav, sections, type Section } from './components/Home';
+import { Home } from './components/Home';
+import { SectionNav, sections, type Section } from './components/Nav';
 import { Profile as ProfilePage } from './components/Profile';
 import { Quiz } from './components/Quiz';
 import { Webs } from './components/Webs';

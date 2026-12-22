@@ -1,0 +1,97 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
+import { HISTORIES, mainTelling, stepsIn, tellings, worldOf } from '../data/v3/histories';
+import { IDENTITY, JOURNEY, telling } from '../data/v3/copy';
+import { opening, stillUrl } from '../lib/art';
+import { MoralMap } from './MoralMap';
+
+/** True while the media query matches; follows resizes. */
+export function useMedia(query: string) {
+  const [on, setOn] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const update = () => setOn(m.matches);
+    update();
+    m.addEventListener('change', update);
+    return () => m.removeEventListener('change', update);
+  }, [query]);
+  return on;
+}
+
+/** The moral map with a panel that introduces one person, then walks through their choices one by one. */
+export function Atlas({ start, world }: { start: string; world?: string }) {
+  const compact = useMedia('(max-width: 700px)');
+  const [only, setOnly] = useState(world ?? '');
+  const [id, setId] = useState(start);
+  const [version, setVersion] = useState('');
+  const [step, setStep] = useState(-1);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const cast = useMemo(() => CHARACTERS.filter(c => !only || c.universe === only), [only]);
+  const ids = useMemo(() => cast.map(c => c.id), [cast]);
+  const { summary, byContinuity } = HISTORIES[id];
+  const versions = tellings(id);
+  // Films, shows, books and games are separate stories, so a walk always follows one of them.
+  const told = version || mainTelling(id) || versions[0] || '';
+  const steps = stepsIn(id, told);
+  const now = steps[step];
+  const journey = (byContinuity[told] ?? summary).journey;
+  const still = now && stillUrl(id, now.scene.still);
+
+  function pick(next: string) { setId(next); setVersion(''); setStep(-1); }
+  function walk(to: number) {
+    setStep(to);
+    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+  }
+
+  return <section className="atlas" aria-label="The moral map">
+    <div className="atlas-head">
+      <h2>The moral map</h2>
+      <p>How far will they go, and who is it for?</p>
+      {!world && <select aria-label="Filter by world" value={only} onChange={e => {
+        setOnly(e.target.value);
+        pick(CHARACTERS.find(c => !e.target.value || c.universe === e.target.value)!.id);
+      }}>
+        <option value="">All worlds</option>
+        {Object.entries(UNIVERSES).map(([key, u]) => <option key={key} value={key}>{u.name}</option>)}
+      </select>}
+    </div>
+    <div className="atlas-body">
+      <div className="atlas-map"><MoralMap ids={ids} selected={id} compact={compact} onPick={pick}
+        trail={now ? steps.slice(0, step + 1).map(t => t.reading) : undefined} /></div>
+      <aside>
+        <div className={'atlas-art' + (now ? '' : ' split')} key={id + step}>
+          {now ? still && <img src={still} alt="" /> : opening(id).map(({ src, focus }) => <img key={src} src={src} alt="" style={{ objectPosition: focus }} />)}
+        </div>
+        <div className="atlas-text">
+          {now ? <>
+            <p className="when">Choice {step + 1} of {steps.length} · {now.scene.source ?? now.scene.when}</p>
+            <h3 ref={heading} tabIndex={-1}>{now.scene.title}</h3>
+            <p>{now.scene.setup}</p>
+            <p><b>{now.scene.choice}</b></p>
+            <div className="atlas-steps">
+              <button onClick={() => walk(step - 1)}>← {step ? 'Back' : 'Overview'}</button>
+              {step + 1 < steps.length ? <button className="go" onClick={() => walk(step + 1)}>Next choice →</button>
+                : <a className="go" href={'#/' + id}>See the verdict →</a>}
+            </div>
+          </> : <>
+            <p className="when">{worldOf(id).name}</p>
+            <select className="atlas-name" aria-label="Character" value={id} onChange={e => pick(e.target.value)}>
+              {cast.map(c => <option key={c.id} value={c.id}>{c.face}</option>)}
+            </select>
+            <p>{BY_ID[id].intro}</p>
+            <p className="label" aria-live="polite">{summary.identity.label}</p>
+            <p className="ask">{IDENTITY[summary.identity.label]}</p>
+            {versions.length > 1 && <label>Follow them in <select value={told} onChange={e => setVersion(e.target.value)}>
+              {versions.map(v => <option key={v} value={v}>{telling(v)}</option>)}
+            </select></label>}
+            {journey && <p className="when">Their path: {JOURNEY[journey.pattern].name.toLowerCase()}</p>}
+            <div className="atlas-steps">
+              <button className="go" onClick={() => walk(0)}>Walk through {steps.length} choices →</button>
+              <a href={'#/' + id}>{firstName(BY_ID[id])}’s full story ↗</a>
+            </div>
+          </>}
+        </div>
+      </aside>
+    </div>
+  </section>;
+}

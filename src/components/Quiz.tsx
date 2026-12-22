@@ -236,18 +236,6 @@ function Results({ res, profiles, open, restart }: {
   const top = res.matches[0];
   const topC = BY_ID[top.id];
   const topP = profiles[top.id];
-  const visible = useMemo(() => new Set(Object.keys(profiles)), [profiles]);
-  // Same geometry as the full-size MoralMap (1600 x 900 viewBox).
-  const left = ((90 + (res.pos.x / 100) * 1440) / 1600) * 100;
-  const topPct = ((820 - (res.pos.y / 100) * 760) / 900) * 100;
-
-  // On narrow screens the map scrolls sideways: start it centred on your dot.
-  const scroller = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = scroller.current;
-    if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (left / 100) * el.scrollWidth - el.clientWidth / 2;
-  }, [left]);
-
   const share = async () => {
     const text = `I'm a ${res.archetype.name} on Duality: ${level('ruthless', res.f.ruthless)}, ${level('selfless', res.f.selfless)}. Closest soul: ${topC.face} (${top.match}% match).`;
     try { await navigator.clipboard.writeText(`${text} ${location.origin}${location.pathname}#/quiz`); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ }
@@ -328,14 +316,7 @@ function Results({ res, profiles, open, restart }: {
       <section className="qz-mapsec wrap">
         <h2>Where you stand</h2>
         <p className="qz-mapnote">Your dot among the whole cast. The highlighted path is {topC.face}'s story, your closest match.</p>
-        <div className="qz-mapscroll" ref={scroller}>
-          <div className="qz-mapwrap">
-            <MoralMap profiles={profiles} visible={visible} focus={top.id} onPick={open} />
-            <div className="qz-you" style={{ left: `${left}%`, top: `${topPct}%` }} aria-label={`You: ${level('ruthless', res.pos.x)}, ${level('selfless', res.pos.y)}`}>
-              <span>YOU</span>
-            </div>
-          </div>
-        </div>
+        <MoralMap ids={CHARACTERS.map(c => c.id)} selected={top.id} onPick={open} you={res.pos} />
         <div className="qz-actions">
           <button className="btn red" onClick={restart}>Take it again</button>
           <button className="btn" onClick={share}>{copied ? 'Copied' : 'Copy my result'}</button>

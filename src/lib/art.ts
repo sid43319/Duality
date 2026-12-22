@@ -9,6 +9,7 @@ const SIZES = sizes as Record<string, number[]>;
 
 const url = (path: string) => `${import.meta.env.BASE_URL}${path}.webp`;
 export const stillUrl = (id: string, still?: number) => still ? url(`moments/${id}-${still}`) : null;
+export const sceneUrl = (name: string) => url('scenes/' + name);
 export const faceUrl = (id: string) => url(`characters/face/${id}`);
 
 /** The large picture for a signature scene, or null when the scene is told small. */
@@ -16,7 +17,7 @@ export function signatureScene(id: string, still?: number) {
   const scene = SIGNATURE[id].scenes.find(([n]) => n === still);
   if (!scene) return null;
   const [w, h] = SIZES[`${id}-${still}`];
-  return { src: url(`scenes/${id}-${still}`), focus: `${scene[1]}% ${scene[2]}%`, w, h };
+  return { src: sceneUrl(`${id}-${still}`), focus: `${scene[1]}% ${scene[2]}%`, w, h };
 }
 
 /** The two halves that meet at the seam: an aligned face and mask, or two real scenes. */

@@ -1,93 +1,156 @@
-.topbar .brand span, .topbar .topnav a, .topbar .quiz-cta { border-radius: 0 }
-.topbar .quiz-cta { background: var(--bone); color: var(--bg); box-shadow: none; border: none }
-.topbar .topnav a[aria-current] { background: none; box-shadow: inset 0 -1px var(--bone) }
-.edition { --serif: Newsreader, Georgia, serif; --gutter: clamp(20px,5vw,100px); background: var(--bg); color: var(--bone) }
-.edition button, .edition-toggle { border: 0; padding: 0; background: none }
-.edition a, .edition-toggle, .edition button { color: inherit; text-underline-offset: 5px }
-.edition button:hover, .edition-toggle { text-decoration: underline }
-.edition small, .poster-index, .poster-copy p { display: block; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase }
-.poster { position: relative; isolation: isolate; height: max(650px,calc(100svh - 67px)); overflow: hidden }
-.poster-art { position: absolute; inset: 0 0 17%; background: #08080b }
-.poster-art img, .poster-art input, .poster-art::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.poster-art img:nth-child(2) { clip-path: inset(0 0 0 var(--split)) }
-.poster-art::after { content: ''; background: linear-gradient(#08080b99, transparent 25%, transparent 55%, #08080b),linear-gradient(90deg,#08080bdb,transparent 38% 62%,#08080bdb); pointer-events: none }
-.poster-line { position: absolute; z-index: 1; left: clamp(1px,var(--split),calc(100% - 1px)); top: 0; bottom: 11%; width: 2px; transform: translateX(-50%); background: linear-gradient(var(--red) 80%,transparent); pointer-events: none }
-.poster-line span { position: absolute; top: 57%; left: 50%; transform: translate(-50%,-50%); background: var(--red); color: white; font: 24px/44px Inter,sans-serif; width: 54px; text-align: center; white-space: nowrap }
-.poster-art input { z-index: 2; appearance: none; opacity: 0; cursor: ew-resize; margin: 0; touch-action: pan-y }
-.poster-art input::-webkit-slider-thumb { appearance: none; height: 100%; width: 1px }
-.poster-art:focus-within .poster-line span { outline: 2px solid white; outline-offset: 4px }
-.poster-index, .poster-names { position: absolute; inset: 4% var(--gutter) auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 3 }
-.poster-index button { pointer-events: auto; font-size: 16px; min-height: 44px }
-.poster-names { top: 34%; text-transform: uppercase; font: clamp(44px,5.6vw,120px)/1.05 var(--display); text-shadow: 0 2px 18px #0008 }
-.poster-names div { width: 27%; text-wrap: balance }
-.poster.hermione .poster-names div { width: 34% }
-.hermione .poster-art img { object-position: 100% center }
-.poster-names div:last-child { text-align: right; color: #ff3745 }
-.poster-names small { margin-bottom: 16px; font-family: Inter,sans-serif; color: var(--bone) }
-.poster-copy { position: absolute; bottom: 6%; width: 100%; text-align: center; z-index: 3; pointer-events: none }
-.poster-copy p { margin: 0 0 22px; color: #cec8c2 }
-.poster-copy h1, .dilemmas h2 { font: 400 clamp(44px,6vw,120px)/1.04 var(--serif); letter-spacing: -.045em; text-wrap: balance; padding: 0 3vw }
-.hermione .poster-copy h1 { font-size: clamp(40px,4.9vw,96px) }
-.hermione .poster-names { font-size: clamp(40px,4.6vw,92px) }
-.edition .paper-button { display: inline-block; background: var(--bone); color: var(--bg); padding: 15px 26px; margin-top: 26px; font-weight: 600; pointer-events: auto; text-decoration: none }
-.edition .paper-button:hover { background: white; text-decoration: none }
-.atlas { outline: none; background: var(--bone); color: var(--bg) }
-.atlas-head { display: flex; align-items: center; gap: 24px; padding: 28px var(--gutter) }
-.atlas-head h2 { font-size: clamp(32px,3.2vw,72px); text-transform: uppercase }
-.atlas-head p { font: 24px/1.15 var(--serif); margin: 0 }
-.atlas select { color-scheme: light; color: inherit; background: transparent; font: inherit; border: 0; border-bottom: 1px solid; padding: 8px 0; max-width: 100%; cursor: pointer }
-.atlas-head select { margin-left: auto }
-.atlas-body { display: grid; grid-template-columns: 1fr clamp(310px,26vw,480px); background: var(--bg); color: var(--bone) }
-.atlas-plot { align-self: center }
-.atlas-plot > p { text-align: center; padding: 0 16px; font-size: 13px; min-height: 2lh }
-.atlas .map { width: 100%; box-shadow: none; border-radius: 0 }
-.atlas .map .seam { filter: none }
-.atlas .map :is(.glow,.spot-ring,.quad,ellipse) { display: none }
-.atlas .map .token .halo { animation: none; stroke: var(--red); stroke-width: 6 }
-.atlas .map .ax text { font-size: 21px }
-.atlas .map.compact .ax text { font-size: 30px }
-.atlas aside { padding: clamp(22px,2.6vw,48px); border-left: 1px solid #ffffff30; align-self: stretch }
-.atlas aside select { width: 100%; color-scheme: dark; background: var(--bg); margin-bottom: 16px; text-transform: capitalize }
-.atlas select.atlas-name { font: 32px var(--display); text-transform: uppercase }
-.atlas aside small { color: #b7b4b2 }
-.atlas aside div p { margin-top: 2px }
-.atlas aside div p::first-letter { text-transform: uppercase }
-.atlas aside label { display: block; margin-bottom: 12px }
-.atlas aside span { float: right; font-size: 13px }
-.atlas aside input { display: block; accent-color: var(--red); width: 100%; margin: 0; height: 36px; cursor: pointer }
-.atlas aside a, .atlas aside button, .edition-toggle { display: inline-block; margin: 14px 0; font-size: 13px }
-.dilemmas { text-align: center; padding: 80px var(--gutter); background: var(--bone); color: var(--bg) }
-.dilemmas > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 3vw; text-align: left; margin: 44px 0 }
-.dilemmas img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 20px }
-.dilemmas h3 { font: clamp(28px,2.4vw,44px)/1.1 var(--serif); margin-top: 16px; letter-spacing: -.02em }
-.dilemmas article button { display: block; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid #08080b66 }
-.dilemmas .paper-button { background: var(--bg); color: var(--bone) }
-.dilemmas .paper-button:hover { background: #333 }
+/* Shared surface: bone and black, squared corners, one red line. */
+.topbar :is(.brand span, .topnav a, .quiz-cta) { border-radius: 0; }
+.topbar .quiz-cta { background: var(--bone); color: var(--bg); padding: 11px 18px; font: 16px/1.2 var(--display); text-decoration: none; }
+.topbar .quiz-cta:hover { background: #fff; }
+.topbar .topnav a[aria-current] { background: none; box-shadow: inset 0 -2px var(--bone); }
+.home, .profile, .world-page { --serif: Newsreader, Georgia, serif; --gutter: clamp(20px, 5vw, 100px); --dark: #08080b; --hot: #ff4a58; }
+.home button { border: 0; background: none; padding: 0; color: inherit; }
+.home a { color: inherit; text-underline-offset: 5px; }
+.when { font-size: 14px; font-weight: 600; opacity: .8; }
+.paper-button { display: inline-block; font-weight: 600; text-decoration: none; }
+.home .paper-button { background: var(--bone); color: var(--bg); padding: 15px 26px; }
+.home .paper-button:hover { background: #fff; }
+
+/* ── The poster ── */
+.poster { position: relative; isolation: isolate; height: max(640px, calc(100svh - 67px)); overflow: hidden; background: var(--dark); }
+.poster-art { position: absolute; inset: 0 0 17%; }
+.poster-art :is(img, input), .poster-art::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster-art img:nth-child(2) { clip-path: inset(0 0 0 var(--split)); }
+.poster-art::after { content: ''; background: linear-gradient(#08080b99, transparent 25% 55%, #08080b), linear-gradient(90deg, #08080bdb, transparent 38% 62%, #08080bdb); pointer-events: none; }
+.poster-line { position: absolute; z-index: 1; left: clamp(1px, var(--split), calc(100% - 1px)); top: 0; bottom: 11%; width: 2px; translate: -50% 0; background: linear-gradient(var(--red) 80%, transparent); pointer-events: none; }
+.poster-line span { position: absolute; top: 57%; left: 50%; translate: -50% -50%; background: var(--red); color: #fff; font: 24px/44px Inter, sans-serif; width: 54px; text-align: center; white-space: nowrap; }
+.poster-art input { z-index: 2; appearance: none; opacity: 0; cursor: ew-resize; margin: 0; touch-action: pan-y; }
+.poster-art input::-webkit-slider-thumb { appearance: none; height: 100%; width: 1px; }
+.poster-art:focus-within .poster-line span { outline: 2px solid #fff; outline-offset: 4px; }
+.poster-index, .poster-names { position: absolute; z-index: 3; inset: 24px var(--gutter) auto; display: flex; justify-content: space-between; pointer-events: none; }
+.poster-index > * { pointer-events: auto; min-height: 44px; font-size: 14px; font-weight: 600; text-align: left; text-decoration: none; text-shadow: 0 1px 10px #000; }
+.poster-index button { text-align: right; }
+.poster-index span { display: block; font: 20px/1.3 var(--display); text-transform: uppercase; }
+.poster-index :hover span { text-decoration: underline; }
+.poster-names { top: 34%; align-items: center; text-transform: uppercase; font: clamp(44px, 5.4vw, 112px)/1.05 var(--display); text-shadow: 0 2px 18px #0008; }
+.poster-names div { width: 27%; text-wrap: balance; }
+.poster-names div:last-child { text-align: right; color: var(--hot); }
+.poster-names small { display: block; margin-bottom: 14px; font: 600 15px/1.2 Inter, sans-serif; text-transform: none; color: var(--bone); }
+.poster-copy { position: absolute; bottom: 5%; width: 100%; padding: 0 4vw; text-align: center; z-index: 3; pointer-events: none; }
+.poster-copy p { margin: 0 0 14px; font-size: 15px; font-weight: 500; }
+.poster-copy h1 { font: 400 clamp(42px, 5.4vw, 104px)/1.04 var(--serif); letter-spacing: -.04em; text-wrap: balance; }
+.poster-copy .paper-button { margin-top: 24px; pointer-events: auto; }
+.poster.hermione .poster-names { font-size: clamp(40px, 4.4vw, 88px); }
+.poster.hermione .poster-names div { width: 34%; }
+.poster.hermione .poster-art img { object-position: 100% center; }
+@media (prefers-reduced-motion: no-preference) {
+  .poster-art { animation: develop .7s ease-out both; }
+  .atlas-art { animation: develop .45s ease-out both; }
+  @keyframes develop { from { opacity: 0; filter: brightness(1.6) saturate(0); } }
+}
+
+/* ── The map and its panel ── */
+.landing-map { outline: none; scroll-margin-top: 0; }
+.atlas { background: var(--bone); color: var(--dark); }
+.atlas-head { display: flex; align-items: baseline; gap: 8px 28px; flex-wrap: wrap; padding: 26px var(--gutter); }
+.atlas-head h2 { font-size: clamp(32px, 3.4vw, 64px); text-transform: uppercase; }
+.atlas-head p { font: clamp(20px, 1.7vw, 28px)/1.2 var(--serif); margin: 0; }
+.atlas select { font: inherit; color: inherit; color-scheme: light; background: transparent; border: 0; border-bottom: 1px solid; border-radius: 0; padding: 6px 0; min-height: 44px; max-width: 100%; cursor: pointer; }
+.atlas-head select { margin-left: auto; font-weight: 600; }
+.atlas-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 480px); background: var(--dark); color: var(--bone); }
+/* The seam continues past the map when the panel beside it is taller. */
+.atlas-map { display: grid; align-items: center; background: linear-gradient(90deg, var(--bone) 51%, var(--red) 51% 51.25%, #0d0d11 51.25%); }
+.atlas aside { display: grid; grid-template-rows: auto 1fr; border-left: 1px solid #ece6dc30; container-type: inline-size; }
+.atlas-art { position: relative; aspect-ratio: 16 / 9; display: grid; background: #000; }
+.atlas-art:empty { display: none; }
+.atlas-art img { width: 100%; height: 100%; object-fit: cover; }
+.atlas-art.split { grid-template-columns: 1fr 1fr; overflow: hidden; }
+.atlas-art.split::after { content: ''; position: absolute; left: calc(50% - 1px); width: 2px; height: 100%; background: var(--red); }
+.atlas-text { padding: 20px clamp(20px, 2vw, 36px) 24px; display: flex; flex-direction: column; gap: 10px; }
+.atlas-text p { margin: 0; font-size: 15px; line-height: 1.5; }
+.atlas-text h3 { font-size: 34px; text-transform: uppercase; outline: none; }
+.atlas-text select { color-scheme: dark; }
+.atlas select.atlas-name { font: 34px/1.1 var(--display); text-transform: uppercase; background: var(--dark); }
+.atlas-text .label { font: 24px/1.15 var(--display); text-transform: uppercase; color: var(--hot); margin-top: 6px; }
+.atlas-text .ask { font: 20px/1.25 var(--serif); }
+.atlas-text label { font-size: 15px; }
+.atlas-steps { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 15px; font-weight: 600; }
+.atlas-steps > * { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+.atlas-steps .go { background: var(--bone); color: var(--dark); padding: 0 18px; text-decoration: none; }
+.atlas-steps .go:hover { background: #fff; }
+
+.moral-map { position: relative; container-type: inline-size; overflow: hidden; align-self: center; width: 100%; }
+.moral-map svg { position: absolute; inset: 0; width: 100%; height: 100%; font: 600 19px Inter, sans-serif; }
+.moral-map .quarter text { font: 46px var(--display); text-transform: uppercase; opacity: .28; }
+.moral-map .quarter .line { font: 500 19px Inter, sans-serif; text-transform: none; opacity: .75; }
+.moral-map.tall svg { font-size: 32px; }
+.moral-map.tall .quarter text { font-size: 58px; }
+.moral-map.tall .quarter .line { font-size: 27px; }
+.moral-map .trail { stroke: var(--red); fill: var(--red); stroke-linecap: round; }
+.moral-map ul { list-style: none; margin: 0; padding: 0; }
+.moral-map li { position: absolute; width: 0; height: 0; }
+.moral-map button { position: absolute; width: var(--size); height: var(--size); translate: -50% -50%; border-radius: 50%; padding: 0; cursor: pointer; }
+.moral-map button::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.moral-map img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 50%; box-shadow: 0 0 0 2px var(--c); transition: scale .2s, box-shadow .2s; background: #15151b; }
+.moral-map button span { position: absolute; z-index: 1; left: 50%; top: calc(100% + 8px); translate: -50% 0; padding: 3px 9px; background: var(--dark); color: var(--bone); font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; }
+.moral-map li.above button span { top: auto; bottom: calc(100% + 8px); }
+.moral-map li.start button span { left: 0; translate: 0; }
+.moral-map li.end button span { left: auto; right: 0; translate: 0; }
+.moral-map li:hover { z-index: 4; }
+.moral-map li:focus-within { z-index: 3; }
+.moral-map li.on { z-index: 2; }
+.moral-map button:is(:hover, :focus-visible) span, .moral-map li.on button span { opacity: 1; }
+.moral-map button:hover img { scale: 1.15; }
+.moral-map li.on img { scale: 1.3; box-shadow: 0 0 0 3px var(--red); }
+.moral-map li.on button span { background: var(--red); color: #fff; margin-block: 4px; }
+.moral-map ul:has(li:not(.on):hover) li.on button span { opacity: 0; }
+.moral-map.walking li:not(.on):not(:hover):not(:focus-within) img { opacity: .22; }
+.moral-map .you { z-index: 5; }
+.moral-map .you b { position: absolute; translate: -50% -50%; background: var(--red); color: #fff; font: 20px/1 var(--display); text-transform: uppercase; padding: 10px 12px; box-shadow: 0 0 0 3px var(--bone); }
+@media (prefers-reduced-motion: no-preference) { .moral-map li { transition: left .6s cubic-bezier(.65, 0, .25, 1), top .6s cubic-bezier(.65, 0, .25, 1); } }
+
+/* ── What would you do? ── */
+.dilemma { position: relative; isolation: isolate; min-height: min(860px, 100svh); display: grid; align-items: end; padding: 38vh var(--gutter) clamp(40px, 7vh, 80px); background: var(--dark); color: var(--bone); overflow: hidden; }
+.dilemma > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dilemma::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#08080b66, transparent 25%, #08080bd9 62%, #08080b); }
+.dilemma > div { max-width: 900px; }
+.dilemma p { margin: 0; font-size: 17px; max-width: 62ch; }
+.dilemma h2 { font: clamp(38px, 4.4vw, 76px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; margin: 10px 0 18px; }
+.dilemma-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.dilemma-options button { background: var(--bone); color: var(--dark); min-height: 64px; padding: 12px 22px; font-size: 17px; font-weight: 600; text-align: left; }
+.dilemma-options button:hover { background: var(--red); color: #fff; }
+.dilemma .did { margin-top: 18px; font-size: 19px; font-weight: 600; outline: none; }
+.dilemma .did small { display: block; font-size: 14px; font-weight: 500; opacity: .85; }
+.dilemma-next { display: flex; gap: 28px; margin-top: 22px; font-weight: 600; }
+.dilemma-next > * { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+
 @media (max-width: 1100px) {
-  .atlas-body { grid-template-columns: 1fr }
-  .atlas aside { display: flex; flex-direction: column; border: 0; padding: 20px var(--gutter); border-top: 1px solid #ffffff30 }
-  .atlas aside label { order: -2 }
-  .atlas-choice { order: -1 }
-  .atlas-head p { display: none }
+  .atlas-body { grid-template-columns: 1fr; }
+  .atlas aside { grid-template-columns: 42% 1fr; grid-template-rows: auto; border: 0; border-top: 1px solid #ece6dc30; }
+  .atlas-art { aspect-ratio: auto; min-height: 100%; }
+  .atlas-art img { position: absolute; }
+  .atlas-art.split img { width: 50%; }
+  .atlas-art.split img + img { left: 50%; }
 }
 @media (max-width: 700px) {
-  .poster { height: max(610px,calc(100svh - 108px)) }
-  .poster-art { bottom: 26% }
-  .poster-index { top: 1%; letter-spacing: .06em; gap: 8px }
-  .poster-index span { max-width: 46% }
-  .poster-index button { font-size: 13px }
-  .poster-names, .hermione .poster-names { top: 49%; font-size: clamp(28px,8vw,44px) }
-  .poster-names div, .poster.hermione .poster-names div { width: 44% }
-  .hermione .poster-art img:first-child { object-position: 58% center }
-  .hermione .poster-art img:nth-child(2) { object-position: 91% center }
-  .poster-names small { margin-bottom: 8px; letter-spacing: .08em }
-  .poster-copy { bottom: 4% }
-  .poster-copy p { letter-spacing: .05em; margin-bottom: 14px }
-  .poster-copy h1, .hermione .poster-copy h1 { font-size: clamp(34px,10vw,48px) }
-  .poster-copy .paper-button { margin-top: 16px }
-  .atlas-head { gap: 12px; padding-block: 20px }
-  .atlas-head h2 { font-size: 28px }
-  .atlas-head select { max-width: 43%; font-size: 13px }
-  .dilemmas { padding-block: 48px }
-  .dilemmas > div { grid-template-columns: 1fr; gap: 44px }
+  .topbar .quiz-cta { position: absolute; right: 12px; top: 12px; }
+  .poster { height: max(620px, calc(100svh - 104px)); }
+  .poster-art { bottom: 26%; }
+  .poster-index { top: 10px; }
+  .poster-index > * { font-size: 13px; }
+  .poster-index span { font-size: 16px; }
+  .poster-names, .poster.hermione .poster-names { top: 49%; font-size: clamp(28px, 8vw, 44px); }
+  .poster-names div, .poster.hermione .poster-names div { width: 45%; }
+  .poster-names small { margin-bottom: 6px; font-size: 13px; }
+  .poster.hermione .poster-art img:first-child { object-position: 58% center; }
+  .poster.hermione .poster-art img:nth-child(2) { object-position: 91% center; }
+  .poster-copy { bottom: 4%; }
+  .poster-copy h1 { font-size: clamp(32px, 9.4vw, 46px); }
+  .poster-copy .paper-button { margin-top: 16px; }
+  .atlas-map { background: none; }
+  .atlas-head { padding-block: 20px; }
+  .atlas-head select { margin-left: 0; }
+  .atlas aside { grid-template-columns: 1fr; }
+  .atlas-art { aspect-ratio: 16 / 9; min-height: 0; }
+  .moral-map button::before { inset: -7px; }
+  .moral-map li.start button span { left: -6px; }
+  .dilemma { padding-top: 44vh; }
+  .dilemma > img { height: 62%; }
+  .dilemma::before { background: linear-gradient(#08080b66, transparent 20%, #08080b 60%); }
+  .dilemma-options { grid-template-columns: 1fr; }
 }
