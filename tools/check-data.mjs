@@ -19,6 +19,8 @@ const errors = [];
 const warns = [];
 try {
   const { CHARACTERS, UNIVERSES } = await server.ssrLoadModule('/src/data/characters.ts');
+  const { profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
+  const signature = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/signature.json'), 'utf8'));
   const { SCENARIOS } = await server.ssrLoadModule('/src/data/quiz.ts');
   const castFiles = fs.readdirSync(path.join(ROOT, 'src/data/cast')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3));
   const ids = new Set();
@@ -63,7 +65,13 @@ try {
     if (!has(`characters/hero/${c.id}-face`) || !has(`characters/hero/${c.id}-mask`)) warn('no split portrait (public/characters/hero)');
     const missing = c.moments.map((_, i) => i + 1).filter((i) => !has(`moments/${c.id}-${i}`));
     if (missing.length) warn(`no still for moment ${missing.join(', ')}`);
-    for (let i = n + 1; has(`moments/${c.id}-${i}`); i++) warn(`stale still moments/${c.id}-${i} (only ${n} moments)`);
+    const stills = profileV3(c).timeline.map(({ scene }) => scene.still);
+    for (const [k] of signature[c.id]?.scenes ?? []) {
+      if (!stills.includes(k)) err(`signature scene ${k} is not in the v3 timeline`);
+      if (!has(`scenes/${c.id}-${k}`)) err(`no large still for signature scene ${k} (run tools/stills.py)`);
+    }
+    if (signature[c.id]?.scenes.length !== 3) err('needs three signature scenes (src/data/signature.json)');
+    for (let i = n + 1; has(`moments/${c.id}-${i}`); i++) if (!stills.includes(i)) warn(`stale still moments/${c.id}-${i} (only ${n} moments)`);
     (c.versions ?? []).forEach((v, i) => { if (!has(`characters/versions/${c.id}-${i + 1}`)) warn(`no portrait for version ${i + 1} '${v}'`); });
   }
 

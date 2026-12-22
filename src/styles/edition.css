@@ -21,8 +21,7 @@
 .poster-names { top: 34%; text-transform: uppercase; font: clamp(44px,5.6vw,120px)/1.05 var(--display); text-shadow: 0 2px 18px #0008 }
 .poster-names div { width: 27%; text-wrap: balance }
 .poster.hermione .poster-names div { width: 34% }
-.hermione .poster-art img:first-child { object-position: 65% center }
-.hermione .poster-art img:nth-child(2) { object-position: 49% center }
+.hermione .poster-art img { object-position: 100% center }
 .poster-names div:last-child { text-align: right; color: #ff3745 }
 .poster-names small { margin-bottom: 16px; font-family: Inter,sans-serif; color: var(--bone) }
 .poster-copy { position: absolute; bottom: 6%; width: 100%; text-align: center; z-index: 3; pointer-events: none }
@@ -79,8 +78,8 @@
   .poster-index button { font-size: 13px }
   .poster-names, .hermione .poster-names { top: 49%; font-size: clamp(28px,8vw,44px) }
   .poster-names div, .poster.hermione .poster-names div { width: 44% }
-  .hermione .poster-art img:first-child { object-position: 48% center }
-  .hermione .poster-art img:nth-child(2) { object-position: 46% center }
+  .hermione .poster-art img:first-child { object-position: 58% center }
+  .hermione .poster-art img:nth-child(2) { object-position: 91% center }
   .poster-names small { margin-bottom: 8px; letter-spacing: .08em }
   .poster-copy { bottom: 4% }
   .poster-copy p { letter-spacing: .05em; margin-bottom: 14px }

@@ -1,9 +1,51 @@
 [
- {"file": "shirley.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/7/7d/Shirleyfenette.png", "shows": "Shirley Fenette in her Ashford Academy uniform (portrait)", "match": "character"},
- {"file": "shirley-mask.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/9/9a/Character_-_Shirley_Fenette_%28D%29.jpg", "shows": "Shirley pointing Zero's gun at the unconscious Zero (Season 1, Ep. 13)", "match": "exact"},
- {"file": "shirley-1.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/1/14/Shirley_and_her_father.png", "shows": "Flashback of young Shirley with her father Joseph, shown at his funeral (Season 1, Ep. 13)", "match": "close"},
- {"file": "shirley-2.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/7/78/Shirley_at_Gunpoint.jpg", "shows": "Shirley holding Zero's gun before his helmet falls away (Shirley at Gunpoint, Season 1, Ep. 13)", "match": "exact"},
- {"file": "shirley-3.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/0/00/Mao_and_shirley_meet.png", "shows": "Mao approaches Shirley at Narita (Geass vs. Geass, Season 1, Ep. 14)", "match": "exact"},
- {"file": "shirley-4.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/3/3a/Shirley_at_the_settlement_border.png", "shows": "Shirley at the settlement border with Lelouch and Suzaku behind her (Season 2)", "match": "close"},
- {"file": "shirley-5.webp", "wiki": "codegeass.fandom.com", "source": "https://static.wikia.nocookie.net/codegeass/images/7/7a/Shirley_Final.jpg", "shows": "Shirley's final moments in Lelouch's arms (Assassin from the Past, Season 2, Ep. 13)", "match": "exact"}
+ {
+  "file": "shirley.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/7/7d/Shirleyfenette.png",
+  "shows": "Shirley Fenette in her Ashford Academy uniform (portrait)",
+  "match": "character"
+ },
+ {
+  "file": "shirley-mask.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/9/9a/Character_-_Shirley_Fenette_%28D%29.jpg",
+  "shows": "Shirley pointing Zero's gun at the unconscious Zero (Season 1, Ep. 13)",
+  "match": "exact"
+ },
+ {
+  "file": "shirley-1.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/1/14/Shirley_and_her_father.png",
+  "shows": "Flashback of young Shirley with her father Joseph, shown at his funeral (Season 1, Ep. 13)",
+  "match": "close"
+ },
+ {
+  "file": "shirley-2.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/7/78/Shirley_at_Gunpoint.jpg",
+  "shows": "Shirley holding Zero's gun before his helmet falls away (Shirley at Gunpoint, Season 1, Ep. 13)",
+  "match": "exact"
+ },
+ {
+  "file": "shirley-3.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/0/00/Mao_and_shirley_meet.png",
+  "shows": "Mao approaches Shirley at Narita (Geass vs. Geass, Season 1, Ep. 14)",
+  "match": "exact"
+ },
+ {
+  "file": "shirley-4.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/3/3a/Shirley_at_the_settlement_border.png",
+  "shows": "Shirley at the settlement border with Lelouch and Suzaku behind her (Season 2)",
+  "match": "close"
+ },
+ {
+  "file": "shirley-5.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/7/7a/Shirley_Final.jpg",
+  "shows": "Shirley's final moments in Lelouch's arms (Assassin from the Past, Season 2, Ep. 13)",
+  "match": "exact"
+ }
 ]

@@ -79,14 +79,14 @@ These images are screenshots and stills from the community wikis named below (im
 | aang-1.webp | Aang fleeing on Appa into the storm as Gyatso vanishes | avatar.fandom.com | Gyatso_vanishes_from_Aang.png |
 | aang-2.webp | Koizilla destroys the Navy (The Siege of the North, Part 2) | avatar.fandom.com | Koizilla_destroys_the_Navy.png |
 | aang-3.webp | Aang runs to save Katara (The Guru) | avatar.fandom.com | Aang_runs_to_save_Katara.png |
-| aang-4.webp | Zuko and Aang bow (The Western Air Temple) | avatar.fandom.com | Zuko_and_Aang_bow.png |
-| aang-5.webp | Aang energybending Ozai | avatar.fandom.com | Energybending.png |
+| aang-4.webp | Aang and his friends at the Western Air Temple | nickelodeon.fandom.com | S03E12_-_The_Western_Air_Temple_-_Team_Avatar_02.png |
+| aang-5.webp | Aang takes away Ozai's bending, Sozin's Comet | nickelodeon.fandom.com | S03E21_Sozin's_Comet_Part_4_Avatar_Aang-163536.png |
 
 #### anakin
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| anakin-1.webp | Young Anakin and Shmi saying goodbye on Tatooine, Episode I | starwars.fandom.com | Farewell_to_Jira.jpg |
+| anakin-1.webp | Anakin between Qui-Gon Jinn and Shmi as he leaves Mos Espa, The Phantom Menace | starwars.fandom.com | JinnAnakinShmi-TPM.png |
 | anakin-2.webp | Anakin looking down on the Tusken Raider village at night, Episode II | starwars.fandom.com | Valley_and_Anakin.png |
 | anakin-3.webp | The vision on Mortis | starwars.fandom.com | AnakinSeduced-GOM.jpg |
 | anakin-4.webp | Letting Ahsoka go | starwars.fandom.com | AhsokaLeavesTheOrder.jpg |
@@ -115,21 +115,21 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| azula-1.webp | Azula, Mai and Ty Lee disguised as Kyoshi Warriors infiltrating Ba Sing Se | avatar.fandom.com | Impersonating_Kyoshi_Warriors.png |
-| azula-2.webp | Aang in the Avatar State struck by Azula's lightning | avatar.fandom.com | Aang_struck.png |
+| azula-1.webp | Azula takes the throne room of Ba Sing Se, The Crossroads of Destiny | nickelodeon.fandom.com | S02E20_-_The_Crossroads_of_Destiny_-_Zuko_and_Azula.png |
+| azula-2.webp | Aang struck by Azula's lightning | nickelodeon.fandom.com | S03E01_-_The_Awakening-_Aang_gets_lightning_shot_by_Azula.jpeg |
 | azula-3.webp | Mai and Azula face off at the Boiling Rock | avatar.fandom.com | Mai_and_Azula's_standoff.png |
-| azula-4.webp | Fire Lord Azula surrounded by blue fire (coronation-era Azula) | avatar.fandom.com | Fire_Lord_Azula.png |
-| azula-5.webp | Azula firing lightning at the final Agni Kai arena | avatar.fandom.com | Azula_fires_lightning.png |
+| azula-4.webp | Azula breaking down, Sozin's Comet | villains.fandom.com | 6633036.jpg |
+| azula-5.webp | Azula's lightning in the final Agni Kai | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-162511.png |
 
 #### bruce
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| bruce-1.webp | Batman-begins05 (Batman (Nolanverse)) | batman.fandom.com | Batman-begins05.jpg |
+| bruce-1.webp | Bruce Wayne before Batman, Batman Begins | hero.fandom.com | Batman-Begins-christian-bale-6096898-1019-425.jpg |
 | bruce-2.webp | Batman Begins-3 (Bruce Wayne (Nolanverse)) | dc.fandom.com | Batman_Begins-3.jpg |
 | bruce-3.webp | Bruce begs his parents (Batman: Mask of the Phantasm) | dcau.fandom.com | Bruce_begs_his_parents.png |
 | bruce-4.webp | Batman (BTAS) (Batman) | dcau.fandom.com | Batman_(BTAS).png |
-| bruce-5.webp | I need a new suit. (Bruce Wayne (Nolanverse)) | dc.fandom.com | I_need_a_new_suit..jpg |
+| bruce-5.webp | Batman, The Dark Knight | marvel_dc.fandom.com | Batman_(Dark_Knight_Trilogy)3.jpg |
 | bruce-6.webp | Gordondentbatman (The Dark Knight (film)) | batman.fandom.com | Gordondentbatman.jpg |
 | bruce-7.webp | Two Batmen (A Better World) | dcau.fandom.com | Two_Batmen.png |
 | bruce-8.webp | Security footage of Thomas Wayne having Esther Cobblepot committed (Telltale S1) | batman.fandom.com | Thomas_Wayne_interning_Esther_Cobblepot.jpg |
@@ -144,7 +144,7 @@ These images are screenshots and stills from the community wikis named below (im
 | chloe-2.webp | Lineage1 (Lineage) | smallville.fandom.com | Lineage1.jpg |
 | chloe-3.webp | Dichotic4 (Dichotic) | smallville.fandom.com | Dichotic4.jpg |
 | chloe-4.webp | The Torch (The Torch) | smallville.fandom.com | The_Torch.jpg |
-| chloe-5.webp | Magnetic2 (Magnetic) | smallville.fandom.com | Magnetic2.jpg |
+| chloe-5.webp | Chloe Sullivan, Smallville | smallville.fandom.com | Oc2-19.jpg |
 | chloe-6.webp | Forsaken3 (Forsaken) | smallville.fandom.com | Forsaken3.jpg |
 
 #### clark
@@ -213,18 +213,19 @@ These images are screenshots and stills from the community wikis named below (im
 | frank-4.webp | FrankCastle-BuildingWork (Punisher) | marvelcinematicuniverse.fandom.com | FrankCastle-BuildingWork.jpg |
 | frank-5.webp | BloodyPunisherStandingOverWRawlins (Punisher) | marvelcinematicuniverse.fandom.com | BloodyPunisherStandingOverWRawlins.png |
 | frank-6.webp | BillyRusso-KnifeFight-Carousel | marvelcinematicuniverse.fandom.com | BillyRusso-KnifeFight-Carousel.jpg |
+| frank-7.webp | Frank with one of Donny's attackers, The Punisher S1E1 | marvelcinematicuniverse.fandom.com | BeardedCastle-InterrogatingLance.jpg |
 
 #### gwen
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| gwen-1.webp | Gwendolyne Stacy (Earth-96283) from Spider-Man 3 (film) 001 (Gwendolyne Stacy (Earth-96283)) | marvel.fandom.com | Gwendolyne_Stacy_(Earth-96283)_from_Spider-Man_3_(film)_001.png |
+| gwen-1.webp | Gwen Stacy at the jazz club, Spider-Man 3 | spiderman-films.fandom.com | Bryce-dallas-howard-gwen-stacy-in-spider-man-3_1280x1024_21239.jpg |
 | gwen-2.webp | Gwen Stacy arms crossed and unimpressed in a Spectacular Spider-Man school scene | marvelanimated.fandom.com | Gwen_To_Give_Look_SSM.jpg |
 | gwen-3.webp | Harry shoves Gwen against the lockers while drinking Globulin Green | marvelanimated.fandom.com | Harry_Shoves_Gwen_SSM.jpg |
 | gwen-4.webp | Gwen kisses Peter at the door after Thanksgiving dinner | marvelanimated.fandom.com | Peter_Gwen_Kiss_SSM.jpg |
 | gwen-5.webp | Gwen Stacy in an evening dress in The Spectacular Spider-Man | marvelanimated.fandom.com | Gwen_Stacy_Date_SSM.png |
 | gwen-6.webp | Spider-Man vs the Green Goblin in the Final Curtain finale | marvelanimated.fandom.com | SSM-_Final_Curtain.jpg |
-| gwen-7.webp | Gwendolyne Stacy (Earth-120703) from The Amazing Spider-Man (2012 film) 003 (Gwendolyne Stacy (Earth-120703)) | marvel.fandom.com | Gwendolyne_Stacy_(Earth-120703)_from_The_Amazing_Spider-Man_(2012_film)_003.jpg |
+| gwen-7.webp | Gwen and Peter in class, The Amazing Spider-Man | hero.fandom.com | Gwen_Stacy_38.jpg |
 | gwen-8.webp | Gwendolyne Stacy (Earth-120703) from The Amazing Spider-Man 2 (film) 001 (Gwendolyne Stacy (Earth-120703)) | marvel.fandom.com | Gwendolyne_Stacy_(Earth-120703)_from_The_Amazing_Spider-Man_2_(film)_001.png |
 
 #### harry
@@ -234,7 +235,7 @@ These images are screenshots and stills from the community wikis named below (im
 | harry-1.webp | Wormtail revealed in the Shrieking Shack (book art) | harrypotter.fandom.com | B3C19M1_Shrieking_Shack_Wormtail_revealed.jpg |
 | harry-2.webp | Draco bleeding after Sectumsempra (film) | harrypotter.fandom.com | Sectumsempra Draco 2.JPG |
 | harry-3.webp | Bogrod under the Imperius Curse (film) | harrypotter.fandom.com | BogrodImperius.png |
-| harry-4.webp | Snape with Alecto and Amycus Carrow at Hogwarts (film) | harrypotter.fandom.com | AlectoSnapeAmycus.jpg |
+| harry-4.webp | Harry and Luna at Ravenclaw Tower, Deathly Hallows Part 2 | harrypotter.fandom.com | Harry_and_Luna_at_Ravenclaw_Tower.jpg |
 | harry-5.webp | Harry walking in the forest with the Resurrection Stone (film) | harrypotter.fandom.com | Harry's loved ones resurrected in the forest.jpg |
 | harry-6.webp | Harry in the final duel (film) | harrypotter.fandom.com | Harry facing Voldemort DHF2.JPG |
 
@@ -245,12 +246,12 @@ These images are screenshots and stills from the community wikis named below (im
 | harvey-1.webp | Harvey knows (Two-Face) | dcau.fandom.com | Harvey_knows.png |
 | harvey-2.webp | Bruce and Harvey at the campaign event (Telltale S1) | batman.fandom.com | Bruce_&_Harvey.jpg |
 | harvey-3.webp | Bruce Wayne Dark Knight Trilogy 001 (Harvey Dent (Nolanverse)) | dc.fandom.com | Bruce_Wayne_Dark_Knight_Trilogy_001.png |
-| harvey-4.webp | Harvey Dent Dark Knight Trilogy 002 (Harvey Dent (Nolanverse)) | dc.fandom.com | Harvey_Dent_Dark_Knight_Trilogy_002.png |
-| harvey-5.webp | Dentpress (Two-Face (Aaron Eckhart)) | batman.fandom.com | Dentpress.jpg |
+| harvey-4.webp | Harvey Dent with the coin, The Dark Knight | villains.fandom.com | Darkknight-movie-screencaps.com-7911.jpg |
+| harvey-5.webp | Harvey Dent at the press conference, The Dark Knight | villains.fandom.com | Darkknight-movie-screencaps.com-8481.jpg |
 | harvey-6.webp | Joker Dark Knight Trilogy 004 (Harvey Dent (Nolanverse)) | dc.fandom.com | Joker_Dark_Knight_Trilogy_004.png |
 | harvey-7.webp | Harvey's accident (Two-Face) | dcau.fandom.com | Harvey's_accident.png |
 | harvey-8.webp | Two-Face holding a cop at gunpoint in Wayne Manor (Telltale S1) | batman.fandom.com | Two-Face_in_Wayne_Manor.jpg |
-| harvey-9.webp | Two Face (Dark Knight Trilogy) (Harvey Dent (Nolanverse)) | dc.fandom.com | Two_Face_(Dark_Knight_Trilogy).jpg |
+| harvey-9.webp | Harvey holds Gordon's son, The Dark Knight | villains.fandom.com | Darkknight-movie-screencaps.com-16341.jpg |
 
 #### hermione
 
@@ -262,6 +263,7 @@ These images are screenshots and stills from the community wikis named below (im
 | hermione-4.webp | Centaurs carrying off Umbridge (book art) | harrypotter.fandom.com | B5C33_Centaurs_and_Umbridge.jpeg |
 | hermione-5.webp | Hermione casting the Memory Charm on her parents (film) | harrypotter.fandom.com | Harry-potter-deathly-hallows1-memory charm.jpg |
 | hermione-6.webp | Bellatrix holding Hermione at Malfoy Manor (film) | harrypotter.fandom.com | Harry-potter-deathly-hallows1-bellatrix hermione.jpg |
+| hermione-7.webp | Hermione and Harry alone on the rocks, Deathly Hallows Part 1 | harrypotter.fandom.com | Harry-potter-deathly-harry_hermione.jpg |
 
 #### horikita
 
@@ -291,8 +293,8 @@ These images are screenshots and stills from the community wikis named below (im
 | iroh-1.webp | The Fire Nation siege of Ba Sing Se | avatar.fandom.com | Siege_of_Ba_Sing_Se.png |
 | iroh-2.webp | General Iroh with his son Lu Ten | avatar.fandom.com | General_Iroh_and_Lu_Ten.png |
 | iroh-3.webp | Iroh's fire breath (Iroh) | avatar.fandom.com | Iroh's_fire_breath.png |
-| iroh-4.webp | Iroh embracing and forgiving Zuko | avatar.fandom.com | Iroh_forgives_Zuko.png |
-| iroh-5.webp | Liberation of Ba Sing Se (Iroh) | avatar.fandom.com | Liberation_of_Ba_Sing_Se.png |
+| iroh-4.webp | Iroh hugs Zuko, The Old Masters | hero.fandom.com | Iroh_hugs_Zuko_tighter.png |
+| iroh-5.webp | Iroh leads the White Lotus at Ba Sing Se, Into the Inferno | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-161545.png |
 
 #### joker
 
@@ -305,7 +307,7 @@ These images are screenshots and stills from the community wikis named below (im
 | joker-5.webp | Joker reassures Salvatore (Batman: Mask of the Phantasm) | dcau.fandom.com | Joker_reassures_Salvatore.png |
 | joker-6.webp | Harley defenestrated (Mad Love) | dcau.fandom.com | Harley_defenestrated.png |
 | joker-7.webp | BatmanJoker (Dark Knight Trilogy)2 (Joker (Nolanverse)) | dc.fandom.com | BatmanJoker_(Dark_Knight_Trilogy)2.jpg |
-| joker-8.webp | Jokernurse04 (The Dark Knight (film)) | batman.fandom.com | Jokernurse04.jpg |
+| joker-8.webp | The Joker gives Harvey the gun in the hospital, The Dark Knight | villains.fandom.com | Joker_making_Harvel_Dent_shoot_him..jpg |
 | joker-9.webp | Joker (Dark Knight Trilogy)9 (Joker (Nolanverse)) | dc.fandom.com | Joker_(Dark_Knight_Trilogy)9.jpg |
 
 #### jonathan
@@ -313,7 +315,7 @@ These images are screenshots and stills from the community wikis named below (im
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
 | jonathan-1.webp | Cool12 (Cool) | smallville.fandom.com | Cool12.jpg |
-| jonathan-2.webp | Smallville s01e01 115 (Pilot) | smallville.fandom.com | Smallville_s01e01_115.jpg |
+| jonathan-2.webp | Jonathan and Martha carry Clark from the meteor shower, Smallville | smallville.fandom.com | Oc1-30.jpg |
 | jonathan-3.webp | Lineage2 (Lineage) | smallville.fandom.com | Lineage2.jpg |
 | jonathan-4.webp | Smallville212 200 (Insurgence) | smallville.fandom.com | Smallville212_200.jpg |
 | jonathan-5.webp | Sv301Jonathan (Exile) | smallville.fandom.com | Sv301Jonathan.JPG |
@@ -357,11 +359,11 @@ These images are screenshots and stills from the community wikis named below (im
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
 | lana-1.webp | Clana scream (Hothead) | smallville.fandom.com | Clana_scream.JPG |
-| lana-2.webp | Prodigal2 (Talon) | smallville.fandom.com | Prodigal2.jpg |
+| lana-2.webp | Lana Lang, Smallville | smallville.fandom.com | Oc2-16.jpg |
 | lana-3.webp | Season Two Lana martial arts (Precipice) | smallville.fandom.com | Season_Two_Lana_martial_arts.png |
 | lana-4.webp | 223x0748 (Exodus) | smallville.fandom.com | 223x0748.jpg |
 | lana-5.webp | Clana Extinction  (Extinction) | smallville.fandom.com | Clana_Extinction_.jpg |
-| lana-6.webp | Normal covenant010 (Covenant) | smallville.fandom.com | Normal_covenant010.jpg |
+| lana-6.webp | Lana Lang, Smallville | smallville.fandom.com | Oc4-39.jpg |
 
 #### lelouch
 
@@ -383,11 +385,11 @@ These images are screenshots and stills from the community wikis named below (im
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
 | lex-1.webp | Clark and Lex (Pilot) | smallville.fandom.com | Clark_and_Lex.jpg |
-| lex-2.webp | Season1-jitters-handitover (Jitters) | smallville.fandom.com | Season1-jitters-handitover.jpg |
+| lex-2.webp | Lex Luthor in his mansion, Smallville | smallville.fandom.com | Oc4-13.jpg |
 | lex-3.webp | Insurgence 354 (Insurgence) | smallville.fandom.com | Insurgence_354.jpg |
 | lex-4.webp | Chloe and Lex shoked (Luthor Mansion) | smallville.fandom.com | Chloe_and_Lex_shoked.jpg |
 | lex-5.webp | Forsaken2 (Forsaken) | smallville.fandom.com | Forsaken2.jpg |
-| lex-6.webp | Sv321Room (Covenant) | smallville.fandom.com | Sv321Room.JPG |
+| lex-6.webp | Lex and Clark, Smallville | smallville.fandom.com | Oc2-13.jpg |
 
 #### luke
 
@@ -396,9 +398,9 @@ These images are screenshots and stills from the community wikis named below (im
 | luke-1.webp | Kenobi and Luke Chatting | starwars.fandom.com | Kenobi_and_Luke_Chatting.png |
 | luke-2.webp | Yodalukedagobah (Luke Skywalker) | starwars.fandom.com | Yodalukedagobah.png |
 | luke-3.webp | VadersRevelation-TESB (Duel on Cloud City) | starwars.fandom.com | VadersRevelation-TESB.png |
-| luke-4.webp | Luke on Endor (Luke Skywalker) | starwars.fandom.com | Luke_on_Endor.jpg |
+| luke-4.webp | Luke in Imperial custody on Endor, Return of the Jedi | starwars.fandom.com | Igar_and_Vader.png |
 | luke-5.webp | RotJ-DeathStarDuel | starwars.fandom.com | RotJ-DeathStarDuel.png |
-| luke-6.webp | WhatdYouCallMe-ROTJ | starwars.fandom.com | WhatdYouCallMe-ROTJ.png |
+| luke-6.webp | Luke stops his attack and looks at his hand, Return of the Jedi | starwars.fandom.com | LukeRealization-RotJAVA.png |
 
 #### mace
 
@@ -445,8 +447,8 @@ These images are screenshots and stills from the community wikis named below (im
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
 | norman-1.webp | Norman Osborn (Earth-96283) from Spider-Man (2002 film) 0001 (Norman Osborn (Earth-96283)) | marvel.fandom.com | Norman_Osborn_(Earth-96283)_from_Spider-Man_(2002_film)_0001.gif |
-| norman-2.webp | Out am I (Norman Osborn (Willem Dafoe)) | spiderman-films.fandom.com | Out_am_I.png |
-| norman-3.webp | Norman Osborn (Earth-96283) from Spider-Man (2002 film) 0004 (Norman Osborn (Earth-96283)) | marvel.fandom.com | Norman_Osborn_(Earth-96283)_from_Spider-Man_(2002_film)_0004.jpg |
+| norman-2.webp | The Green Goblin attacks the World Unity Festival, Spider-Man (2002) | villains.fandom.com | Green_Goblin_attacking_the_Festival.jpg |
+| norman-3.webp | The Green Goblin fights Spider-Man, Spider-Man (2002) | villains.fandom.com | Green_Goblin_I_movie_h1.jpg |
 | norman-4.webp | SM (2002) - Spider-Man Defeats Green Goblin (Norman Osborn (Willem Dafoe)) | spiderman-films.fandom.com | SM_(2002)_-_Spider-Man_Defeats_Green_Goblin.jpg |
 | norman-5.webp | Norman Osborn is cured (Green Goblin) | marvelcinematicuniverse.fandom.com | Norman_Osborn_is_cured.png |
 | norman-6.webp | Norman Osborn berating Harry | marvelanimated.fandom.com | Norman_Berates_Harry_SSM.jpg |
@@ -519,7 +521,7 @@ These images are screenshots and stills from the community wikis named below (im
 | snape-2.webp | Young Lily and Severus lying in the grass, Deathly Hallows Part 2 flashback | harrypotter.fandom.com | Lily_and_Snape_flashback_DHF2.png |
 | snape-3.webp | Snape at his desk in Potions class, Philosopher's Stone | harrypotter.fandom.com | Severus_Snape_at_Potions_class_(1991).JPG |
 | snape-4.webp | Snape leading the Death Eaters out of Hogwarts after killing Dumbledore, Half-Blood Prince | harrypotter.fandom.com | Snape_fleeing.jpg |
-| snape-5.webp | Dying Snape giving Harry his memories, Deathly Hallows Part 2 (640px source) | harrypotter.fandom.com | Severus_Snape's_death_DHF2.jpg |
+| snape-5.webp | Snape gives Harry his memories, Deathly Hallows Part 2 | harrypotter.fandom.com | Snape's_Death...png |
 
 #### suzaku
 
@@ -551,12 +553,12 @@ These images are screenshots and stills from the community wikis named below (im
 | zuko-2.webp | Zuko and Zhao's rematch (Zuko) | avatar.fandom.com | Zuko_and_Zhao's_rematch.png |
 | zuko-3.webp | Zuko fighting the Kyoshi Warriors on Kyoshi Island | avatar.fandom.com | Zuko_and_Kyoshi_Warriors.png |
 | zuko-4.webp | Jee and Zuko (The Storm) | avatar.fandom.com | Jee_and_Zuko.png |
-| zuko-5.webp | The masked Blue Spirit leading Aang out of Zhao's fortress | avatar.fandom.com | The_Blue_Spirit_and_Aang.png |
-| zuko-6.webp | Secret Dai Li headquarters (Lake Laogai) | avatar.fandom.com | Secret_Dai_Li_headquarters.png |
-| zuko-7.webp | Zuko in the crystal catacombs facing Aang as he chooses Azula over Iroh | avatar.fandom.com | Zuko's_choice.png |
-| zuko-8.webp | Zuko with his swords confronting Fire Lord Ozai in the war room during the eclipse | avatar.fandom.com | Zuko_confronting_Ozai.png |
-| zuko-9.webp | Katara threatens Zuko (The Western Air Temple) | avatar.fandom.com | Katara_threatens_Zuko.png |
-| zuko-10.webp | Zuko taking Azula's lightning meant for Katara | avatar.fandom.com | Zuko_absorbing_lightning.png |
+| zuko-5.webp | Zuko in the Blue Spirit mask, The Blue Spirit | nickelodeon.fandom.com | S01E13_-_The_Blue_Spirit_-142416.png |
+| zuko-6.webp | The Blue Spirit mask Zuko gives up after Lake Laogai | nickelodeon.fandom.com | S02E17_-_Lake_Laogai_(S02E37)-145314_-_Blue_Spirit_mask.jpg |
+| zuko-7.webp | Zuko and Azula in the crystal catacombs, The Crossroads of Destiny | villains.fandom.com | Screenshot_(151).png |
+| zuko-8.webp | Zuko faces Ozai with both swords, The Day of Black Sun | villains.fandom.com | S3E11_Zuko_learn_everything.jpg |
+| zuko-9.webp | Zuko orders the assassin to stop, The Western Air Temple | nickelodeon.fandom.com | S03E12_-_The_Western_Air_Temple_-_Zuko_orders_Combustion_Man_to_stop.png |
+| zuko-10.webp | Zuko takes Azula's lightning, Sozin's Comet | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-162518.png |
 
 ## New character portraits
 
@@ -571,7 +573,7 @@ These images are screenshots and stills from the community wikis named below (im
 | harry-mask.webp | Harry, Deathly Hallows poster | harrypotter.fandom.com | TDHp2 Textless Poster Harry close.jpg |
 | harry.webp | Harry portrait (HBP promo) | harrypotter.fandom.com | HBP promo side Harry cropped.jpg |
 | hermione-mask.webp | Hermione promo, background darkened | harrypotter.fandom.com | Hermione Granger.jpg |
-| hermione.webp | Hermione portrait | harrypotter.fandom.com | Hermione Granger OOTP profile.jpg |
+| hermione.webp | Hermione Granger, Deathly Hallows Part 1 promotional portrait | harrypotter.fandom.com | DH1_Hermione_Granger_headshot_01.jpg |
 | horikita-mask.webp | Suzune Horikita (mask) | you-zitsu.fandom.com | Episode_011-05.jpg |
 | horikita.webp | Suzune Horikita (face) | you-zitsu.fandom.com | Episode_001-097.jpg |
 | ichinose-mask.webp | Honami Ichinose (mask) | you-zitsu.fandom.com | Episode_006-05.jpg |
@@ -587,7 +589,7 @@ These images are screenshots and stills from the community wikis named below (im
 | lex-mask.webp | Lex Luthor (mask) | smallville.fandom.com | Tempest764.jpg |
 | lex.webp | Lex Luthor (face) | smallville.fandom.com | Smallville308_601.jpg |
 | obiwan-mask.webp | Ben Kenobi (Alec Guinness), A New Hope headshot | starwars.fandom.com | ObiWanHS-SWE.jpg |
-| obiwan.webp | Obi-Wan Kenobi (Ewan McGregor), Revenge of the Sith era headshot | starwars.fandom.com | ObiSWC.png |
+| obiwan.webp | Obi-Wan Kenobi at the Jedi beacon, Revenge of the Sith | starwars.fandom.com | JediBeacon-ROTS.png |
 | ron-mask.webp | Ron promo, background darkened | harrypotter.fandom.com | Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg |
 | ron.webp | Ron portrait | harrypotter.fandom.com | OOTP promo front Ron cropped.jpg |
 | shirley-mask.webp | Shirley pointing Zero's gun at the unconscious Zero (Season 1, Ep. 13) | codegeass.fandom.com | Character_-_Shirley_Fenette_(D).jpg |
@@ -647,9 +649,3 @@ These images are screenshots and stills from the community wikis named below (im
 | maul-3.webp | Star Wars: Maul - Shadow Lord | starwars.fandom.com | MSL-Chapter10-Thumbnail.png |
 | maul-4.webp | Solo: A Star Wars Story (2018) | starwars.fandom.com | SASWS_Slashfilm_Maul_HS.png |
 | maul-5.webp | Star Wars Rebels | starwars.fandom.com | Maul_Rebels.jpg |
-
-## Live-action split portraits
-
-- Peter Parker's mask — Spider-Man (2002), Columbia Pictures, via [Looper](https://www.looper.com/345731/the-ending-of-sam-raimis-spider-man-explained/).
-- Bruce Wayne — The Dark Knight, Warner Bros., via [AceShowbiz](https://www.aceshowbiz.com/images/still/dark_knight07.jpg).
-- Lana Lang — Kristin Kreuk, Smallville season one, The WB, [promotional portrait](https://www.pinterest.com/pin/smallville-season-1-promo--682436149760215664/).

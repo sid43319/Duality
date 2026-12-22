@@ -196,11 +196,11 @@
   "file": "luke-3.webp"
  },
  {
+  "file": "luke-4.webp",
   "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/c/c1/Luke_on_Endor.jpg",
-  "shows": "Luke on Endor (Luke Skywalker)",
-  "match": "context",
-  "file": "luke-4.webp"
+  "source": "https://static.wikia.nocookie.net/starwars/images/e/e2/Igar_and_Vader.png",
+  "shows": "Luke in Imperial custody on Endor, Return of the Jedi",
+  "match": "exact"
  },
  {
   "wiki": "starwars.fandom.com",
@@ -210,11 +210,11 @@
   "file": "luke-5.webp"
  },
  {
+  "file": "luke-6.webp",
   "wiki": "starwars.fandom.com",
-  "source": "https://static.wikia.nocookie.net/starwars/images/f/fe/WhatdYouCallMe-ROTJ.png",
-  "shows": "WhatdYouCallMe-ROTJ",
-  "match": "context",
-  "file": "luke-6.webp"
+  "source": "https://static.wikia.nocookie.net/starwars/images/e/e8/LukeRealization-RotJAVA.png",
+  "shows": "Luke stops his attack and looks at his hand, Return of the Jedi",
+  "match": "exact"
  },
  {
   "file": "zuko-1.webp",
@@ -246,37 +246,37 @@
  },
  {
   "file": "zuko-5.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/2/2e/The_Blue_Spirit_and_Aang.png",
-  "shows": "The masked Blue Spirit leading Aang out of Zhao's fortress",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/a/af/S01E13_-_The_Blue_Spirit_-142416.png",
+  "shows": "Zuko in the Blue Spirit mask, The Blue Spirit",
   "match": "exact"
  },
  {
   "file": "zuko-7.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/c/c3/Zuko%27s_choice.png",
-  "shows": "Zuko in the crystal catacombs facing Aang as he chooses Azula over Iroh",
-  "match": "close"
- },
- {
-  "file": "zuko-8.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/a/a2/Zuko_confronting_Ozai.png",
-  "shows": "Zuko with his swords confronting Fire Lord Ozai in the war room during the eclipse",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/6/63/Screenshot_%28151%29.png",
+  "shows": "Zuko and Azula in the crystal catacombs, The Crossroads of Destiny",
   "match": "exact"
  },
  {
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/e/e9/Katara_threatens_Zuko.png",
-  "shows": "Katara threatens Zuko (The Western Air Temple)",
-  "match": "context",
-  "file": "zuko-9.webp"
+  "file": "zuko-8.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/e/e5/S3E11_Zuko_learn_everything.jpg",
+  "shows": "Zuko faces Ozai with both swords, The Day of Black Sun",
+  "match": "exact"
+ },
+ {
+  "file": "zuko-9.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/f/f2/S03E12_-_The_Western_Air_Temple_-_Zuko_orders_Combustion_Man_to_stop.png",
+  "shows": "Zuko orders the assassin to stop, The Western Air Temple",
+  "match": "exact"
  },
  {
   "file": "zuko-10.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/1/10/Zuko_absorbing_lightning.png",
-  "shows": "Zuko taking Azula's lightning meant for Katara",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/a/a7/S03E20_Sozin%27s_Comet_Part_3_Into_the_Inferno-162518.png",
+  "shows": "Zuko takes Azula's lightning, Sozin's Comet",
   "match": "exact"
  },
  {
@@ -301,17 +301,17 @@
   "file": "aang-3.webp"
  },
  {
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/3/3b/Zuko_and_Aang_bow.png",
-  "shows": "Zuko and Aang bow (The Western Air Temple)",
-  "match": "context",
-  "file": "aang-4.webp"
+  "file": "aang-4.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/d/d0/S03E12_-_The_Western_Air_Temple_-_Team_Avatar_02.png",
+  "shows": "Aang and his friends at the Western Air Temple",
+  "match": "close"
  },
  {
   "file": "aang-5.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/7/7c/Energybending.png",
-  "shows": "Aang energybending Ozai",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/8/8b/S03E21_Sozin%27s_Comet_Part_4_Avatar_Aang-163536.png",
+  "shows": "Aang takes away Ozai's bending, Sozin's Comet",
   "match": "exact"
  },
  {
@@ -337,24 +337,24 @@
  },
  {
   "file": "iroh-4.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/3/3a/Iroh_forgives_Zuko.png",
-  "shows": "Iroh embracing and forgiving Zuko",
+  "wiki": "hero.fandom.com",
+  "source": "https://static.wikia.nocookie.net/p__/images/b/b7/Iroh_hugs_Zuko_tighter.png",
+  "shows": "Iroh hugs Zuko, The Old Masters",
   "match": "exact"
  },
  {
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/2/27/Liberation_of_Ba_Sing_Se.png",
-  "shows": "Liberation of Ba Sing Se (Iroh)",
-  "match": "context",
-  "file": "iroh-5.webp"
+  "file": "iroh-5.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/e/ea/S03E20_Sozin%27s_Comet_Part_3_Into_the_Inferno-161545.png",
+  "shows": "Iroh leads the White Lotus at Ba Sing Se, Into the Inferno",
+  "match": "exact"
  },
  {
-  "wiki": "batman.fandom.com",
-  "source": "https://static.wikia.nocookie.net/batman/images/d/d9/Batman-begins05.jpg",
-  "shows": "Batman-begins05 (Batman (Nolanverse))",
-  "match": "context",
-  "file": "bruce-1.webp"
+  "file": "bruce-1.webp",
+  "wiki": "hero.fandom.com",
+  "source": "https://static.wikia.nocookie.net/p__/images/b/bf/Batman-Begins-christian-bale-6096898-1019-425.jpg",
+  "shows": "Bruce Wayne before Batman, Batman Begins",
+  "match": "close"
  },
  {
   "wiki": "dc.fandom.com",
@@ -378,11 +378,11 @@
   "file": "bruce-4.webp"
  },
  {
-  "wiki": "dc.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marvel_dc/images/8/83/I_need_a_new_suit..jpg",
-  "shows": "I need a new suit. (Bruce Wayne (Nolanverse))",
-  "match": "context",
-  "file": "bruce-5.webp"
+  "file": "bruce-5.webp",
+  "wiki": "marvel_dc.fandom.com",
+  "source": "https://static.wikia.nocookie.net/marvel_dc/images/b/b4/Batman_%28Dark_Knight_Trilogy%293.jpg",
+  "shows": "Batman, The Dark Knight",
+  "match": "close"
  },
  {
   "wiki": "batman.fandom.com",
@@ -441,18 +441,18 @@
   "file": "harvey-3.webp"
  },
  {
-  "wiki": "dc.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marvel_dc/images/2/26/Harvey_Dent_Dark_Knight_Trilogy_002.png",
-  "shows": "Harvey Dent Dark Knight Trilogy 002 (Harvey Dent (Nolanverse))",
-  "match": "context",
-  "file": "harvey-4.webp"
+  "file": "harvey-4.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/7/75/Darkknight-movie-screencaps.com-7911.jpg",
+  "shows": "Harvey Dent with the coin, The Dark Knight",
+  "match": "exact"
  },
  {
-  "wiki": "batman.fandom.com",
-  "source": "https://static.wikia.nocookie.net/batman/images/c/cc/Dentpress.jpg",
-  "shows": "Dentpress (Two-Face (Aaron Eckhart))",
-  "match": "context",
-  "file": "harvey-5.webp"
+  "file": "harvey-5.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/c/c7/Darkknight-movie-screencaps.com-8481.jpg",
+  "shows": "Harvey Dent at the press conference, The Dark Knight",
+  "match": "exact"
  },
  {
   "wiki": "dc.fandom.com",
@@ -476,11 +476,11 @@
   "match": "close"
  },
  {
-  "wiki": "dc.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marvel_dc/images/3/35/Two_Face_%28Dark_Knight_Trilogy%29.jpg",
-  "shows": "Two Face (Dark Knight Trilogy) (Harvey Dent (Nolanverse))",
-  "match": "context",
-  "file": "harvey-9.webp"
+  "file": "harvey-9.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/b/b1/Darkknight-movie-screencaps.com-16341.jpg",
+  "shows": "Harvey holds Gordon's son, The Dark Knight",
+  "match": "exact"
  },
  {
   "file": "joker-1.webp",
@@ -532,11 +532,11 @@
   "file": "joker-7.webp"
  },
  {
-  "wiki": "batman.fandom.com",
-  "source": "https://static.wikia.nocookie.net/batman/images/5/57/Jokernurse04.jpg",
-  "shows": "Jokernurse04 (The Dark Knight (film))",
-  "match": "context",
-  "file": "joker-8.webp"
+  "file": "joker-8.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/5/54/Joker_making_Harvel_Dent_shoot_him..jpg",
+  "shows": "The Joker gives Harvey the gun in the hospital, The Dark Knight",
+  "match": "exact"
  },
  {
   "wiki": "dc.fandom.com",
@@ -700,11 +700,11 @@
   "file": "fisk-6.webp"
  },
  {
-  "wiki": "marvel.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marveldatabase/images/4/43/Gwendolyne_Stacy_%28Earth-96283%29_from_Spider-Man_3_%28film%29_001.png",
-  "shows": "Gwendolyne Stacy (Earth-96283) from Spider-Man 3 (film) 001 (Gwendolyne Stacy (Earth-96283))",
-  "match": "context",
-  "file": "gwen-1.webp"
+  "file": "gwen-1.webp",
+  "wiki": "spiderman-films.fandom.com",
+  "source": "https://static.wikia.nocookie.net/spiderman-films/images/7/7f/Bryce-dallas-howard-gwen-stacy-in-spider-man-3_1280x1024_21239.jpg",
+  "shows": "Gwen Stacy at the jazz club, Spider-Man 3",
+  "match": "exact"
  },
  {
   "file": "gwen-2.webp",
@@ -742,11 +742,11 @@
   "match": "close"
  },
  {
-  "wiki": "marvel.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marveldatabase/images/d/d5/Gwendolyne_Stacy_%28Earth-120703%29_from_The_Amazing_Spider-Man_%282012_film%29_003.jpg",
-  "shows": "Gwendolyne Stacy (Earth-120703) from The Amazing Spider-Man (2012 film) 003 (Gwendolyne Stacy (Earth-120703))",
-  "match": "context",
-  "file": "gwen-7.webp"
+  "file": "gwen-7.webp",
+  "wiki": "hero.fandom.com",
+  "source": "https://static.wikia.nocookie.net/p__/images/c/cd/Gwen_Stacy_38.jpg",
+  "shows": "Gwen and Peter in class, The Amazing Spider-Man",
+  "match": "close"
  },
  {
   "wiki": "marvel.fandom.com",
@@ -763,18 +763,18 @@
   "file": "norman-1.webp"
  },
  {
-  "wiki": "spiderman-films.fandom.com",
-  "source": "https://static.wikia.nocookie.net/spiderman-films/images/6/62/Out_am_I.png",
-  "shows": "Out am I (Norman Osborn (Willem Dafoe))",
-  "match": "context",
-  "file": "norman-2.webp"
+  "file": "norman-2.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/7/79/Green_Goblin_attacking_the_Festival.jpg",
+  "shows": "The Green Goblin attacks the World Unity Festival, Spider-Man (2002)",
+  "match": "exact"
  },
  {
-  "wiki": "marvel.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marveldatabase/images/b/b9/Norman_Osborn_%28Earth-96283%29_from_Spider-Man_%282002_film%29_0004.jpg",
-  "shows": "Norman Osborn (Earth-96283) from Spider-Man (2002 film) 0004 (Norman Osborn (Earth-96283))",
-  "match": "context",
-  "file": "norman-3.webp"
+  "file": "norman-3.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/c/ce/Green_Goblin_I_movie_h1.jpg",
+  "shows": "The Green Goblin fights Spider-Man, Spider-Man (2002)",
+  "match": "close"
  },
  {
   "wiki": "spiderman-films.fandom.com",
@@ -1022,11 +1022,11 @@
   "file": "clark-8.webp"
  },
  {
+  "file": "lex-2.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/0/01/Season1-jitters-handitover.jpg",
-  "shows": "Season1-jitters-handitover (Jitters)",
-  "match": "context",
-  "file": "lex-2.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/a/ab/Oc4-13.jpg",
+  "shows": "Lex Luthor in his mansion, Smallville",
+  "match": "close"
  },
  {
   "wiki": "smallville.fandom.com",
@@ -1050,11 +1050,11 @@
   "file": "lex-5.webp"
  },
  {
+  "file": "lex-6.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/1/15/Sv321Room.JPG",
-  "shows": "Sv321Room (Covenant)",
-  "match": "context",
-  "file": "lex-6.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/c/cb/Oc2-13.jpg",
+  "shows": "Lex and Clark, Smallville",
+  "match": "close"
  },
  {
   "wiki": "smallville.fandom.com",
@@ -1085,11 +1085,11 @@
   "file": "chloe-4.webp"
  },
  {
+  "file": "chloe-5.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/7/7c/Magnetic2.jpg",
-  "shows": "Magnetic2 (Magnetic)",
-  "match": "context",
-  "file": "chloe-5.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/6/61/Oc2-19.jpg",
+  "shows": "Chloe Sullivan, Smallville",
+  "match": "close"
  },
  {
   "wiki": "smallville.fandom.com",
@@ -1106,11 +1106,11 @@
   "file": "jonathan-1.webp"
  },
  {
+  "file": "jonathan-2.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/6/68/Smallville_s01e01_115.jpg",
-  "shows": "Smallville s01e01 115 (Pilot)",
-  "match": "context",
-  "file": "jonathan-2.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/2/28/Oc1-30.jpg",
+  "shows": "Jonathan and Martha carry Clark from the meteor shower, Smallville",
+  "match": "exact"
  },
  {
   "wiki": "smallville.fandom.com",
@@ -1148,11 +1148,11 @@
   "file": "lana-1.webp"
  },
  {
+  "file": "lana-2.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/7/76/Prodigal2.jpg",
-  "shows": "Prodigal2 (Talon)",
-  "match": "context",
-  "file": "lana-2.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/5/54/Oc2-16.jpg",
+  "shows": "Lana Lang, Smallville",
+  "match": "close"
  },
  {
   "wiki": "smallville.fandom.com",
@@ -1176,11 +1176,11 @@
   "file": "lana-5.webp"
  },
  {
+  "file": "lana-6.webp",
   "wiki": "smallville.fandom.com",
-  "source": "https://static.wikia.nocookie.net/smallville/images/c/cf/Normal_covenant010.jpg",
-  "shows": "Normal covenant010 (Covenant)",
-  "match": "context",
-  "file": "lana-6.webp"
+  "source": "https://static.wikia.nocookie.net/smallville/images/b/b9/Oc4-39.jpg",
+  "shows": "Lana Lang, Smallville",
+  "match": "close"
  },
  {
   "file": "ayanokoji-1.webp",
@@ -1421,11 +1421,11 @@
   "file": "peter-10.webp"
  },
  {
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/c/ca/Secret_Dai_Li_headquarters.png",
-  "shows": "Secret Dai Li headquarters (Lake Laogai)",
-  "match": "context",
-  "file": "zuko-6.webp"
+  "file": "zuko-6.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/8/8e/S02E17_-_Lake_Laogai_%28S02E37%29-145314_-_Blue_Spirit_mask.jpg",
+  "shows": "The Blue Spirit mask Zuko gives up after Lake Laogai",
+  "match": "close"
  },
  {
   "wiki": "starwars.fandom.com",

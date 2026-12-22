@@ -1,16 +1,16 @@
 [
  {
   "file": "azula-1.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/8/8d/Impersonating_Kyoshi_Warriors.png",
-  "shows": "Azula, Mai and Ty Lee disguised as Kyoshi Warriors infiltrating Ba Sing Se",
-  "match": "close"
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/c/c7/S02E20_-_The_Crossroads_of_Destiny_-_Zuko_and_Azula.png",
+  "shows": "Azula takes the throne room of Ba Sing Se, The Crossroads of Destiny",
+  "match": "exact"
  },
  {
   "file": "azula-2.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/4/44/Aang_struck.png",
-  "shows": "Aang in the Avatar State struck by Azula's lightning",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/1/14/S03E01_-_The_Awakening-_Aang_gets_lightning_shot_by_Azula.jpeg",
+  "shows": "Aang struck by Azula's lightning",
   "match": "exact"
  },
  {
@@ -22,16 +22,16 @@
  },
  {
   "file": "azula-4.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/f/f8/Fire_Lord_Azula.png",
-  "shows": "Fire Lord Azula surrounded by blue fire (coronation-era Azula)",
-  "match": "character"
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/b/b0/6633036.jpg",
+  "shows": "Azula breaking down, Sozin's Comet",
+  "match": "close"
  },
  {
   "file": "azula-5.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/9/94/Azula_fires_lightning.png",
-  "shows": "Azula firing lightning at the final Agni Kai arena",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/e/e3/S03E20_Sozin%27s_Comet_Part_3_Into_the_Inferno-162511.png",
+  "shows": "Azula's lightning in the final Agni Kai",
   "match": "exact"
  },
  {

@@ -15,8 +15,8 @@ const features = {
     images: ['/characters/hero/anakin-face.webp', '/characters/hero/anakin-mask.webp'],
   },
   hermione: {
-    left: 'Her parents', right: 'Malfoy Manor', question: 'Can love excuse taking away a choice?',
-    images: ['/moments/hermione-5.webp', '/moments/hermione-6.webp'],
+    left: 'Staying with Harry', right: 'Wiping her parents', question: 'Can love excuse taking away a choice?',
+    images: ['/scenes/hermione-7.webp', '/scenes/hermione-5.webp'],
   },
 };
 type Feature = keyof typeof features;
@@ -38,8 +38,8 @@ function Portrait({ id, change, explore }: { id: Feature; change: (id: Feature) 
       <button onClick={() => change(next)}>{BY_ID[next].face}　→</button>
     </div>
     <div className="poster-names">
-      <div><small>{id === 'anakin' ? 'The face' : 'Control'}</small>{left}</div>
-      <div><small>{id === 'anakin' ? 'The mask' : 'Loyalty'}</small>{right}</div>
+      <div><small>{id === 'anakin' ? 'The face' : 'Loyalty'}</small>{left}</div>
+      <div><small>{id === 'anakin' ? 'The mask' : 'Control'}</small>{right}</div>
     </div>
     <div className="poster-copy">
       <p>Drag the seam to reveal both sides</p>

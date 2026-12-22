@@ -36,6 +36,7 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 
 ## Images
 - Stills: originals in `art-src/moments/<id>-<n>.webp` plus a JSON manifest, then `python tools/stills.py`.
+- Signature scenes: `src/data/signature.json` names each character's three large scenes and optional two-scene opening, with focal points in percent. `tools/stills.py` reads it and writes whole frames to `public/scenes/`.
 - New character portraits: `art-src/portraits/<id>` image, mask image and `<id>.json` face measurements, then `python tools/newchars.py`. Check split-portrait alignment by looking at it.
 - Version portraits: `public/characters/versions/<id>-<i>.webp` (480px square).
 - After image changes run `python tools/credits.py` to regenerate `public/characters/CREDITS.md`.

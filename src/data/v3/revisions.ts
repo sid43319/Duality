@@ -3,13 +3,13 @@ import type { Moment } from '../../types';
 type Scene = Pick<Moment, 'title' | 'when' | 'side' | 'impact' | 'setup' | 'choice' | 'q' | 'source'>
   & { still?: number };
 
-// Only the v3 selection changes. New cards have no still until art is sourced.
+// Only the v3 selection changes. New cards use stills numbered after the original moments, or none.
 // Existing cards retain their original image indices, even after a swap.
 const additions: Record<string, { remove?: string; before: string; scene: Scene }> = {
   frank: {
     remove: 'The park', before: 'The trap',
     scene: {
-      title: 'Saving Donny', when: 'Season 1, Ep. 1', source: 'The Punisher', side: 'face', impact: 4,
+      title: 'Saving Donny', when: 'Season 1, Ep. 1', source: 'The Punisher', side: 'face', impact: 4, still: 7,
       setup: 'Frank’s coworkers try to bury Donny alive in wet concrete at the construction site.',
       choice: 'Frank kills the attackers with a sledgehammer and throws Donny a rope.',
       q: 'Did saving Donny require killing everyone who attacked him?',
@@ -39,7 +39,7 @@ const additions: Record<string, { remove?: string; before: string; scene: Scene 
     remove: 'Lost in the forest', before: 'Malfoy Manor',
     scene: {
       title: 'Staying with Harry', when: 'Deathly Hallows, chapter 15', source: 'Deathly Hallows (book)',
-      side: 'face', impact: 3,
+      side: 'face', impact: 3, still: 7,
       setup: 'The search for Horcruxes has stalled. Ron wants to leave and asks Hermione to come with him.',
       choice: 'She stays with Harry and continues the search, even as Ron leaves.',
       q: 'How do you choose between two friends who need you?',

@@ -23,8 +23,8 @@
  {
   "file": "harry-4.webp",
   "wiki": "harrypotter.fandom.com",
-  "source": "File:AlectoSnapeAmycus.jpg",
-  "shows": "Snape with Alecto and Amycus Carrow at Hogwarts (film)",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/b/b0/Harry_and_Luna_at_Ravenclaw_Tower.jpg",
+  "shows": "Harry and Luna at Ravenclaw Tower, Deathly Hallows Part 2",
   "match": "close"
  },
  {
@@ -142,8 +142,8 @@
  {
   "file": "portraits/hermione.webp",
   "wiki": "harrypotter.fandom.com",
-  "source": "File:Hermione Granger OOTP profile.jpg",
-  "shows": "Hermione portrait",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/7/72/DH1_Hermione_Granger_headshot_01.jpg",
+  "shows": "Hermione Granger, Deathly Hallows Part 1 promotional portrait",
   "match": "character"
  },
  {
