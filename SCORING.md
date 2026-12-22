@@ -61,9 +61,22 @@ For a drop of at least 30 from >= 65 to <= 30, count consecutive closing reading
 
 Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
 
-## Full-history calibration
+## Migration batch 1
 
-Run `npm run test:v3`. Coverage checks match every title for the Joker (9), Palpatine (5), Lelouch (10 plus one calibration scene) and Anakin (10). The other five characters remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.
+The typed [v3 profiles](src/data/v3/index.ts) cover the four current Code Geass and eight Star Wars characters. The app still presents v2 scores until the other universes are ready. Each row uses the title as a key, retains the original impact and still index, and documents the editorial reading. Call `profileV3(character)` for the complete timeline and summary. Unmigrated universes return null. Keep compelled events in the timeline and omit them from personal aggregates. Suzaku's F.L.E.I.J.A. entry scores the compelled firing alone.
+
+Run `npm run test:v3` to regenerate the comparison. This batch covers 80 illustrated decisions and one extra scene. Of 1,119 single-step rating changes, 5 changed identity and 26 changed trajectory. Tests include changing agency from zero to one. They measure sensitivity to the rubric, not confidence in the underlying interpretations.
+
+Review before publishing:
+
+* Lelouch and Suzaku share labels. Their positions differ substantially. Explain the conflict using their scenes.
+* Shirley's opening plea for comfort drives her rising label. Consider whether a moment of grief is adequate evidence for a starting moral baseline.
+* Maul's unresolved fall depends on the rescue and betrayal. Omitting either changes the label. One high scene can trigger a fall even in an otherwise dark history.
+* Dooku's mixed trajectory describes variation in the severity of recorded actions. It does not imply balanced motives. Yoda's identity is sensitive to including defensive force during Order 66.
+
+## Initial full-history calibration
+
+The original comparison covered the Joker (9), Palpatine (5), Lelouch (10 plus one calibration scene) and Anakin (10). Five other pilot profiles remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.
 
 The test varies each rating one step at a time with impact fixed. It separately omits one scene at a time from complete histories and reverses all samples to check identity invariance. [Emperor Lelouch, R2 episode 22](https://www.anica.jp/anime/59/code-geass-hangyaku-no-lelouch-r2) supplies The hostage vote between Tomorrow and Zero Requiem. The rights violation is explicit. The peace motive is inferred. This replaces the synthetic interruption. Keep this extra decision in calibration until the ten-scene spotlight layout and indexed stills are addressed.
 

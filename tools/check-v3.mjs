@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
-import { cases, hostages } from './calibration.mjs';
+import { cases } from './calibration.mjs';
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -56,31 +56,35 @@ try {
   assert.equal(summarize([protectiveForce, protectiveForce, bad]).identity.label, 'protective aims, harmful means');
 
   const report = [];
-  const full = ['joker', 'palpatine', 'anakin', 'lelouch'];
-  for (const [id, rows] of Object.entries(cases)) {
-    const moments = [...CHARACTERS.find(c => c.id === id).moments];
-    if (id === 'lelouch') {
-      assert.equal(moments.at(-1).title, 'Zero Requiem');
-      moments.splice(-1, 0, hostages);
-    }
-    if (full.includes(id)) {
-      assert.deepEqual(rows.map(r => r[0]).sort(), moments.map(m => m.title).sort());
-    }
-    // Kenobi precedes Rebels. Keep the production still indices untouched.
-    const order = moments.map(m => m.title);
-    if (id === 'anakin') {
-      order.splice(order.indexOf('Not your failure'), 1);
-      order.splice(order.indexOf('Malachor'), 0, 'Not your failure');
-    }
+  const { migrated, profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
+  const complete = {};
+  const batch = { ...migrated.cg, ...migrated.sw };
+  for (const c of CHARACTERS) {
+    const profile = profileV3(c);
+    if (profile) complete[c.id] = profile;
+  }
+  assert.deepEqual(Object.keys(complete).sort(), Object.keys(batch).sort());
+  const full = ['joker', ...Object.keys(batch)];
+  for (const [id, rows] of Object.entries({ ...batch, ...cases })) {
+    const { moments } = CHARACTERS.find(c => c.id === id);
+    const profile = complete[id];
     let last = -1;
-    const events = rows.map(([title, ratings, note]) => {
-      const i = order.indexOf(title);
+    const events = profile ? profile.timeline.map(t => t.reading) : rows.map(([title, ratings, note]) => {
+      const i = moments.findIndex(m => m.title === title);
       assert.ok(i > last && note, id + ' missing or out of sequence: ' + title);
       last = i;
-      return decision(ratings, moments.find(m => m.title === title).impact);
+      return decision(ratings, moments[i].impact);
     });
     const continuity = id === 'joker' ? 'pooled' : 'single';
-    const result = summarize(events, continuity);
+    const result = profile ? profile.summary : summarize(events, continuity);
+    if (id === 'suzaku') {
+      assert.equal(events[4].weight, 0);
+      assert.deepEqual(result, summarize(events.filter((_, i) => i !== 4)));
+    }
+    if (profile) profile.timeline.forEach(({ scene }) => {
+      if (scene.still) assert.equal(moments[scene.still - 1].title, scene.title);
+      else assert.equal(scene.title, 'The hostage vote');
+    });
     const identity = result.identity.label;
     assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
     const pattern = result.journey?.pattern ?? 'pooled';
@@ -90,7 +94,7 @@ try {
       if (id === 'joker') assert.equal(pilot.journey.pattern, 'persistently dark');
     }
     if (id === 'lelouch') {
-      const before = summarize(events.filter((_, i) => rows[i][0] !== hostages.title));
+      const before = summarize(events.filter((_, i) => rows[i][0] !== 'The hostage vote'));
       assert.equal(before.journey.pattern, 'sustained recovery');
       assert.equal(pattern, 'final reversal');
       assert.equal(before.identity.label, identity);
@@ -109,7 +113,7 @@ try {
     rows.forEach(([, ratings], i) => ratings.forEach((value, j) => {
       for (const next of [value - 1, value + 1]) {
         if (next < 0 || next > 4) continue;
-        const alternative = decision(ratings.with(j, next), events[i].weight);
+        const alternative = decision(ratings.with(j, next), profile?.timeline[i].scene.impact ?? events[i].weight);
         trials++;
         const changed = summarize(events.with(i, alternative), continuity);
         if (changed.identity?.label !== identity) identityFlips++;
