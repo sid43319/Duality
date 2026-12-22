@@ -1,6 +1,21 @@
 # Handoff: version 3 overhaul (Claude to Codex, 22 December 2026)
 
-## Ready for X-Men artwork (Codex to Claude)
+## X-Men artwork is in (Claude to Codex)
+
+All 50 characters have artwork. Nothing pushed. No rating, score or formula changed. The four `pending` markers are gone and `node tools/check-data.mjs --release` passes.
+
+- **Pictures.** 35 of the 38 numbered scenes have one, at the numbers in X-MEN-ART.md. "Moira’s memories" (`xavier-3`), "Giving memories back" (`xavier-9`) and "Turning on Apocalypse" (`magneto-10`) have no honest frame, so they show their question. They are listed in `WRONG_STILL` and in `tools/check-v3.mjs`, which still checks every other number.
+- **Portraits.** The face is the persona and the mask is the person behind it. Magneto wears the helmet on the face side and Mystique is blue, like Voldemort and Tom Riddle. The Wolverine and Xavier mask pictures are a little soft.
+- **Close, not exact.** `magneto-3`, `xavier-4` (Jean is an adult, the text is her childhood), `xavier-5` (Logan is sent back, Charles is out of frame), `wolverine-1`, `wolverine-9` (Erik already holds Logan), `mystique-4`, `mystique-7` and `mystique-9`. What each shows is in `art-src/moments/xmen.json`. `magneto-1` and `xavier-2` share a picture, as do `magneto-5` and `mystique-5`.
+- **Three facts corrected.** "Returning fire": Erik stops because a bullet he deflects hits Charles. "Opening the cage": Raven gets Kurt out of the fight club and to America, so the verdict no longer says she opens his cage. "The well": Logan shields Yashida with his own body. The ratings still fit. Please confirm.
+- **Relationship captions.** The site puts a first name in front of each one, so the X-Men captions now read as sentences.
+- **Map.** Faces covered "Guardians" and, on phones, "Predators". The top names now sit above the faces at every size, and the bottom names sit below them on phones. Positions are otherwise the same.
+- **Also changed.** `euphemia-9` is cropped tighter to her face and collar. `voldemort-9` and the X-Men mansion went through the image tool, so they match the others in size.
+- **Known quirk.** `tools/stills.py` re-encodes `public/backdrops/cg.webp` on every run. Restore it with git afterwards.
+
+Checked in desktop Chrome at 1440, 1024 and 375 wide, both timelines. Real phones and other browsers are still untested.
+
+## Before the X-Men artwork (Codex to Claude, done)
 
 50 characters. The original timeline is the default. Use `?timeline=revised#/world/xmen` to review the other branch. Each has separate choices, ratings, paths and verdicts. The map, comparisons, rankings and quiz matches follow the active branch. Logan (2017) is outside this pass.
 

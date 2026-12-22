@@ -19,9 +19,10 @@
     "shows": "Euphemia on Kamine Island, wearing Zero's cape",
     "match": "exact",
     "size": [
-      1280,
-      720
-    ]
+      746,
+      420
+    ],
+    "crop": "0.195,0,0.778,0.583"
   },
   {
     "file": "backdrops/xmen.webp",

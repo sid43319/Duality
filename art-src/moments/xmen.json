@@ -1,0 +1,515 @@
+[
+  {
+    "file": "moments/magneto-1.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/9f/Magneto-uses-Shaws-coin-against-him-.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Magneto-uses-Shaws-coin-against-him-.png",
+    "shows": "Erik drives the coin toward Shaw, who is held still",
+    "match": "exact, small",
+    "size": [
+      740,
+      432
+    ]
+  },
+  {
+    "file": "moments/magneto-2.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/90/Xmen-firstclass-magneto-beach.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Xmen-firstclass-magneto-beach.jpg",
+    "shows": "Erik takes hold of the missiles on the beach",
+    "match": "exact",
+    "size": [
+      1663,
+      816
+    ]
+  },
+  {
+    "file": "moments/magneto-3.webp",
+    "wiki": "cinemorgue.fandom.com",
+    "source": "https://static.wikia.nocookie.net/cinemorgue/images/7/77/AnnaPaquin-XMen-TemporaryDeath.jpeg",
+    "page": "https://cinemorgue.fandom.com/wiki/File:AnnaPaquin-XMen-TemporaryDeath.jpeg",
+    "shows": "Rogue beside the broken machine, drained by it. Just after the choice. Magneto is not visible",
+    "match": "close",
+    "size": [
+      1690,
+      816
+    ],
+    "crop": "0.12,0,1,1"
+  },
+  {
+    "file": "moments/magneto-4.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/2/2a/MagnetoCerebro.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:MagnetoCerebro.jpg",
+    "shows": "Magneto walks into Stryker's Cerebro",
+    "match": "exact",
+    "size": [
+      2048,
+      1361
+    ]
+  },
+  {
+    "file": "moments/magneto-5.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/5/5b/Mystique_depower.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Mystique_depower.jpg",
+    "shows": "Raven on the floor of the convoy, losing her powers. Magneto is not visible",
+    "match": "exact, small",
+    "size": [
+      918,
+      401
+    ],
+    "crop": "0,0,1,0.94"
+  },
+  {
+    "file": "moments/magneto-6.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/4/4a/Dofp5.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Dofp5.jpg",
+    "shows": "Erik aims the gun in the Paris hotel",
+    "match": "exact",
+    "size": [
+      1200,
+      680
+    ]
+  },
+  {
+    "file": "moments/magneto-7.webp",
+    "wiki": "marvel.fandom.com",
+    "source": "https://static.wikia.nocookie.net/marveldatabase/images/0/08/Erik_Lehnsherr_%28Earth-10005%29_from_X-Men_Days_of_Future_Past_%28film%29_0004.jpg",
+    "page": "https://marvel.fandom.com/wiki/File:Erik_Lehnsherr_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_0004.jpg",
+    "shows": "Magneto at the White House",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/magneto-8.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/b/bf/Erik_auswitch3.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Erik_auswitch3.jpg",
+    "shows": "Erik tears Auschwitz apart",
+    "match": "exact",
+    "size": [
+      1280,
+      530
+    ]
+  },
+  {
+    "file": "moments/magneto-9.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/d/db/X-MEN_APOCALYPSE_95.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:X-MEN_APOCALYPSE_95.png",
+    "shows": "Erik floats over the ruins as he pulls at the Earth's metal",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/mystique-1.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/8/8c/Brotherhood-x-men-first-class-34928274-1280-536.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Brotherhood-x-men-first-class-34928274-1280-536.jpg",
+    "shows": "Raven leaves the beach with Erik",
+    "match": "exact",
+    "size": [
+      1280,
+      536
+    ]
+  },
+  {
+    "file": "moments/mystique-2.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/4/43/XM_DoFP_Trask%27s_death.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:XM_DoFP_Trask's_death.jpg",
+    "shows": "Trask dead in the original 1973. Raven is not visible",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/mystique-3.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/6/6d/Mystique03-XM.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Mystique03-XM.png",
+    "shows": "Mystique reveals herself to Senator Kelly",
+    "match": "exact",
+    "size": [
+      1920,
+      816
+    ]
+  },
+  {
+    "file": "moments/mystique-4.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/4/42/X2-movie-screencaps.com-9641.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:X2-movie-screencaps.com-9641.jpg",
+    "shows": "Mystique inside Stryker's control room",
+    "match": "close",
+    "size": [
+      1498,
+      800
+    ],
+    "crop": "0,0,0.78,1"
+  },
+  {
+    "file": "moments/mystique-5.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/5/5b/Mystique_depower.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Mystique_depower.jpg",
+    "shows": "Mystique after taking the cure dart",
+    "match": "exact, small",
+    "size": [
+      918,
+      401
+    ],
+    "crop": "0,0,1,0.94"
+  },
+  {
+    "file": "moments/mystique-6.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/f/f6/Dofpnew.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Dofpnew.jpg",
+    "shows": "Mystique frees the mutant soldiers",
+    "match": "exact",
+    "size": [
+      2400,
+      1601
+    ]
+  },
+  {
+    "file": "moments/mystique-7.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/e/e7/Xmen-days-future-movie-screencaps.com-7675.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Xmen-days-future-movie-screencaps.com-7675.jpg",
+    "shows": "Raven leaps from the hotel window just after the attempt on Trask",
+    "match": "close",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/mystique-8.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/b/bc/Mystique_points_the_gun_at_Magneto.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Mystique_points_the_gun_at_Magneto.jpg",
+    "shows": "Mystique aims the gun in Washington, before she lowers it",
+    "match": "exact",
+    "size": [
+      2400,
+      1584
+    ]
+  },
+  {
+    "file": "moments/mystique-9.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/d/d4/X-Men_Apocalypse_-_Nightcrawler_and_Raven.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:X-Men_Apocalypse_-_Nightcrawler_and_Raven.png",
+    "shows": "Raven with Kurt just after the escape",
+    "match": "close",
+    "size": [
+      1366,
+      562
+    ]
+  },
+  {
+    "file": "moments/mystique-10.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/9a/MystiquePhoenix.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:MystiquePhoenix.jpg",
+    "shows": "Raven tries to reach Jean",
+    "match": "exact",
+    "size": [
+      1860,
+      803
+    ]
+  },
+  {
+    "file": "moments/wolverine-1.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/e/e4/LoganYashida1-TW.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:LoganYashida1-TW.png",
+    "shows": "Logan and Yashida in the pit at Nagasaki, around the rescue",
+    "match": "close",
+    "size": [
+      1920,
+      798
+    ]
+  },
+  {
+    "file": "moments/wolverine-2.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/7/7f/LoganCreedNigeria-XMOW.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:LoganCreedNigeria-XMOW.png",
+    "shows": "Logan faces Victor in the village as he breaks with the team",
+    "match": "exact",
+    "size": [
+      1920,
+      816
+    ]
+  },
+  {
+    "file": "moments/wolverine-3.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/5/58/Wolverine_saves_rogue.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Wolverine_saves_rogue.jpg",
+    "shows": "Logan holds Rogue against his skin so she can heal",
+    "match": "exact",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "file": "moments/wolverine-4.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/97/X2-movie-screencaps.com-13346.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:X2-movie-screencaps.com-13346.jpg",
+    "shows": "Logan, carrying a boy from the school, looks at the chained Stryker",
+    "match": "exact",
+    "size": [
+      1613,
+      800
+    ],
+    "crop": "0.16,0,1,1"
+  },
+  {
+    "file": "moments/wolverine-5.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/2/25/Logan%27s_Claws_-_Killing_Jean_Grey.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Logan's_Claws_-_Killing_Jean_Grey.png",
+    "shows": "The claws as Logan kills Jean",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/wolverine-6.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/0/0d/Kitty-Pryde-Logan.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Kitty-Pryde-Logan.jpg",
+    "shows": "Kitty holds the older Logan's head to send his mind back",
+    "match": "exact",
+    "size": [
+      1800,
+      1200
+    ]
+  },
+  {
+    "file": "moments/wolverine-7.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/6/6b/Xmen-days-future-movie-screencaps.com-3402.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Xmen-days-future-movie-screencaps.com-3402.jpg",
+    "shows": "Logan at the mansion door in 1973",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/wolverine-8.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/0/06/Xmen-days-future-movie-screencaps.com-10042.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Xmen-days-future-movie-screencaps.com-10042.jpg",
+    "shows": "Charles reaches into Logan's mind",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/wolverine-9.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/5/5f/Xmen-days-future-movie-screencaps.com-14715.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Xmen-days-future-movie-screencaps.com-14715.jpg",
+    "shows": "Erik stops Logan in mid air at the White House. Shows the clash, not the charge",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/xavier-1.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/f/ff/Sharon-252.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Sharon-252.jpg",
+    "shows": "Raven, disguised as Charles's mother, faces the boy in the kitchen. Her own form is not visible",
+    "match": "exact",
+    "size": [
+      1920,
+      816
+    ]
+  },
+  {
+    "file": "moments/xavier-2.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/9f/Magneto-uses-Shaws-coin-against-him-.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Magneto-uses-Shaws-coin-against-him-.png",
+    "shows": "Shaw held still by Charles, who is off screen",
+    "match": "exact, small",
+    "size": [
+      740,
+      432
+    ]
+  },
+  {
+    "file": "moments/xavier-4.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/c/cc/Jean_Grey_and_Charles_Xavier.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Jean_Grey_and_Charles_Xavier.jpg",
+    "shows": "Xavier works on Jean's mind as an adult, when Logan learns of the barriers. Not her childhood",
+    "match": "close",
+    "size": [
+      1400,
+      934
+    ]
+  },
+  {
+    "file": "moments/xavier-5.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/8/84/XM_DoFP_Wolverine_time_travel.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:XM_DoFP_Wolverine_time_travel.jpg",
+    "shows": "Logan's mind is sent back from 2023. Charles is not visible",
+    "match": "close",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/xavier-6.webp",
+    "wiki": "marvel.fandom.com",
+    "source": "https://static.wikia.nocookie.net/marveldatabase/images/2/2b/Charles_Xavier_%28Earth-10005%29_from_X-Men_Days_of_Future_Past_%28film%29_002.jpg",
+    "page": "https://marvel.fandom.com/wiki/File:Charles_Xavier_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_002.jpg",
+    "shows": "Charles puts Cerebro back on in 1973",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/xavier-7.webp",
+    "wiki": "marvel.fandom.com",
+    "source": "https://static.wikia.nocookie.net/marveldatabase/images/1/12/Charles_Xavier_%28Earth-10005%29_from_X-Men_Days_of_Future_Past_%28film%29_004.jpg",
+    "page": "https://marvel.fandom.com/wiki/File:Charles_Xavier_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_004.jpg",
+    "shows": "Charles reaches for Raven's mind in Washington",
+    "match": "exact",
+    "size": [
+      1920,
+      800
+    ]
+  },
+  {
+    "file": "moments/xavier-8.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/1/1d/Charles_Xavier_%281975%29.png",
+    "page": "https://xmenmovies.fandom.com/wiki/File:Charles_Xavier_(1975).png",
+    "shows": "Charles in 1975, when he takes Jean in and hides the truth. Jean is not visible",
+    "match": "exact",
+    "size": [
+      1920,
+      808
+    ]
+  },
+  {
+    "file": "portraits/magneto-mask.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/d/d3/F_76388.jpg",
+    "shows": "Erik Lehnsherr (Michael Fassbender), First Class",
+    "match": "official still",
+    "size": [
+      2979,
+      2916
+    ]
+  },
+  {
+    "file": "portraits/magneto.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/c/cf/Michael-Fassbender-X-Men-Days-of-Future-Past-1-.jpg",
+    "shows": "Magneto in the helmet, Days of Future Past",
+    "match": "official still",
+    "size": [
+      2938,
+      2938
+    ]
+  },
+  {
+    "file": "portraits/mystique-mask.webp",
+    "wiki": "marvel.fandom.com",
+    "source": "https://static.wikia.nocookie.net/marveldatabase/images/b/b9/Raven_Darkh%C3%B6lme_%28Earth-10005%29_from_X-Men_Apocalypse_Promo_001.jpg",
+    "shows": "Raven in human form (Jennifer Lawrence), Apocalypse",
+    "match": "official promo",
+    "size": [
+      1776,
+      1738
+    ]
+  },
+  {
+    "file": "portraits/mystique.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/9/9a/MystiquePhoenix.jpg",
+    "shows": "Raven in her own blue form and X-Men uniform, Dark Phoenix",
+    "match": "film frame",
+    "size": [
+      1860,
+      803
+    ]
+  },
+  {
+    "file": "portraits/wolverine-mask.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/b/bf/X-Men-Origins-Wolverine-hugh-jackman-as-wolverine-19555786-2000-866.jpg",
+    "shows": "Logan in his lumberjack years, X-Men Origins: Wolverine",
+    "match": "film frame",
+    "size": [
+      2000,
+      843
+    ]
+  },
+  {
+    "file": "portraits/wolverine.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/3/35/Wolverine-DOFP.jpg",
+    "shows": "Logan in uniform (Hugh Jackman), Days of Future Past",
+    "match": "official still",
+    "size": [
+      1200,
+      912
+    ]
+  },
+  {
+    "file": "portraits/xavier-mask.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/2/2a/Protocerebro4.jpg",
+    "shows": "Charles inside the first Cerebro, First Class",
+    "match": "film frame",
+    "size": [
+      1920,
+      816
+    ]
+  },
+  {
+    "file": "portraits/xavier.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/8/81/Xavier_promo.jpg",
+    "shows": "Charles Xavier (James McAvoy), First Class",
+    "match": "official promo",
+    "size": [
+      1800,
+      2601
+    ]
+  }
+]

@@ -111,12 +111,16 @@ try {
     wolverine: [[1,2,3,4,5,6], [1,7,8,9]],
     mystique: [[1,2,3,4,5], [1,6,7,8,9,10]],
   };
+  const unpictured = ['xavier-3', 'xavier-9', 'magneto-10'];
   for (const c of CHARACTERS.filter(c => c.universe === 'xmen')) {
     const revised = profileV3(c, 'revised');
     for (const [i, p] of [complete[c.id], revised].entries()) {
       assert.deepEqual(Object.keys(p.byContinuity), [i ? 'revised' : 'original']);
-      assert.deepEqual(p.timeline.map(t => t.scene.still), branches[c.id][i]);
-      assert.ok(p.timeline.every(t => t.scene.source && c.moments[t.scene.still - 1].title === t.scene.title));
+      const number = t => c.moments.findIndex(m => m.title === t.scene.title) + 1;
+      assert.deepEqual(p.timeline.map(number), branches[c.id][i]);
+      assert.ok(p.timeline.every(t => t.scene.source));
+      // A scene keeps its number even when no honest picture exists. These three show their question instead.
+      for (const t of p.timeline) assert.equal(t.scene.still, unpictured.includes(`${c.id}-${number(t)}`) ? undefined : number(t));
       assert.ok(p.summary.identity && p.summary.journey);
       assert.deepEqual(p.summary, summarize(p.timeline.map(t => t.reading)));
       if (c.id === 'mystique') {
@@ -171,7 +175,7 @@ try {
     profile.timeline.forEach(({ scene }) => {
       if (scene.still <= moments.length) assert.equal(moments[scene.still - 1].title, scene.title);
       else {
-        assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry', 'Saving Donny', 'The graveside', 'Betraying Daki', 'The hotel', 'The prison rig', 'Facing Yon Rha', 'Keeping Zero’s secret'].includes(scene.title));
+        assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry', 'Saving Donny', 'The graveside', 'Betraying Daki', 'The hotel', 'The prison rig', 'Facing Yon Rha', 'Keeping Zero’s secret', 'Moira’s memories', 'Giving memories back', 'Turning on Apocalypse'].includes(scene.title));
         for (const [field, limit] of Object.entries({ title: 4, setup: 30, choice: 25, q: 14 })) {
           assert.ok(scene[field].split(/\s+/).length <= limit, scene.title + ' ' + field);
         }

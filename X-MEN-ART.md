@@ -1,5 +1,7 @@
 # X-Men artwork handoff
 
+**Done.** Numbers 3 and 9 for Xavier and 10 for Magneto are genuine gaps and show their question. See HANDOFF.md. The brief below is kept for its numbering.
+
 Use the site numbers below for both art-src/moments and public/moments. Keep each number even if the image is missing. Both versions use the same numbered files. The three starred numbers per character also need public/scenes crops, focus coordinates in signature.json and dimensions in sceneSizes.json. Remove pending only after checking portraits, masks, map faces, crops, credits and gaps. Use the mansion already installed. No push or deploy.
 
 Euphemia 9 (Kamine Island) and Voldemort 9 (final duel) are installed. Preserve 1 through 8.

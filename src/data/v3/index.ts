@@ -22,7 +22,8 @@ export const migrated: Record<Character['universe'], Scores> = {
 };
 
 /** Scenes whose numbered picture shows something else, or that have none. No picture is better than a wrong one. */
-const WRONG_STILL = new Set(['The graveside', 'The hotel', 'The prison rig', 'Facing Yon Rha']);
+const WRONG_STILL = new Set(['The graveside', 'The hotel', 'The prison rig', 'Facing Yon Rha',
+  'Moira’s memories', 'Giving memories back', 'Turning on Apocalypse']);
 
 export type XTimeline = 'original' | 'revised';
 export function profileV3(character: Character, branch: XTimeline = 'original') {

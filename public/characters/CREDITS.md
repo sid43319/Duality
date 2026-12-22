@@ -465,6 +465,20 @@ These images are screenshots and stills from the community wikis named below (im
 | mace-4.webp | Councilrots (Mace Windu) | starwars.fandom.com | Councilrots.jpg |
 | mace-5.webp | DuelonCoruscant (Mace Windu) | starwars.fandom.com | DuelonCoruscant.jpg |
 
+#### magneto
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| magneto-1.webp | Erik drives the coin toward Shaw, who is held still | xmenmovies.fandom.com | Magneto-uses-Shaws-coin-against-him-.png |
+| magneto-2.webp | Erik takes hold of the missiles on the beach | xmenmovies.fandom.com | Xmen-firstclass-magneto-beach.jpg |
+| magneto-3.webp | Rogue beside the broken machine, drained by it. Just after the choice. Magneto is not visible | cinemorgue.fandom.com | AnnaPaquin-XMen-TemporaryDeath.jpeg |
+| magneto-4.webp | Magneto walks into Stryker's Cerebro | xmenmovies.fandom.com | MagnetoCerebro.jpg |
+| magneto-5.webp | Raven on the floor of the convoy, losing her powers. Magneto is not visible | xmenmovies.fandom.com | Mystique_depower.jpg |
+| magneto-6.webp | Erik aims the gun in the Paris hotel | xmenmovies.fandom.com | Dofp5.jpg |
+| magneto-7.webp | Magneto at the White House | marvel.fandom.com | Erik_Lehnsherr_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_0004.jpg |
+| magneto-8.webp | Erik tears Auschwitz apart | xmenmovies.fandom.com | Erik_auswitch3.jpg |
+| magneto-9.webp | Erik floats over the ruins as he pulls at the Earth's metal | xmenmovies.fandom.com | X-MEN_APOCALYPSE_95.png |
+
 #### matt
 
 | File | What it shows | Source wiki | Original |
@@ -495,6 +509,21 @@ These images are screenshots and stills from the community wikis named below (im
 | maul-9.webp | The old master | starwars.fandom.com | Maul_and_Ezra.jpg |
 | maul-10.webp | Twin Suns | starwars.fandom.com | Maul_dies_but_for_real_this_time.png |
 | maul-11.webp | Jedi Master Eeko-Dio Daki, official trailer frame | starwars.fandom.com | Eeko-Dio_Daki_Trailer_Portrait.png |
+
+#### mystique
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| mystique-1.webp | Raven leaves the beach with Erik | xmenmovies.fandom.com | Brotherhood-x-men-first-class-34928274-1280-536.jpg |
+| mystique-2.webp | Trask dead in the original 1973. Raven is not visible | xmenmovies.fandom.com | XM_DoFP_Trask's_death.jpg |
+| mystique-3.webp | Mystique reveals herself to Senator Kelly | xmenmovies.fandom.com | Mystique03-XM.png |
+| mystique-4.webp | Mystique inside Stryker's control room | xmenmovies.fandom.com | X2-movie-screencaps.com-9641.jpg |
+| mystique-5.webp | Mystique after taking the cure dart | xmenmovies.fandom.com | Mystique_depower.jpg |
+| mystique-6.webp | Mystique frees the mutant soldiers | xmenmovies.fandom.com | Dofpnew.jpg |
+| mystique-7.webp | Raven leaps from the hotel window just after the attempt on Trask | xmenmovies.fandom.com | Xmen-days-future-movie-screencaps.com-7675.jpg |
+| mystique-8.webp | Mystique aims the gun in Washington, before she lowers it | xmenmovies.fandom.com | Mystique_points_the_gun_at_Magneto.jpg |
+| mystique-9.webp | Raven with Kurt just after the escape | xmenmovies.fandom.com | X-Men_Apocalypse_-_Nightcrawler_and_Raven.png |
+| mystique-10.webp | Raven tries to reach Jean | xmenmovies.fandom.com | MystiquePhoenix.jpg |
 
 #### norman
 
@@ -603,6 +632,32 @@ These images are screenshots and stills from the community wikis named below (im
 | voldemort-8.webp | Nagini attacks Snape, official Wizarding World art | harrypotter.fandom.com | B7C32M1_Nagini's_attack_on_Snape.png |
 | voldemort-9.webp | Voldemort in the final duel | harrypotter.fandom.com | Voldemort_final_duel.jpg |
 
+#### wolverine
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| wolverine-1.webp | Logan and Yashida in the pit at Nagasaki, around the rescue | xmenmovies.fandom.com | LoganYashida1-TW.png |
+| wolverine-2.webp | Logan faces Victor in the village as he breaks with the team | xmenmovies.fandom.com | LoganCreedNigeria-XMOW.png |
+| wolverine-3.webp | Logan holds Rogue against his skin so she can heal | xmenmovies.fandom.com | Wolverine_saves_rogue.jpg |
+| wolverine-4.webp | Logan, carrying a boy from the school, looks at the chained Stryker | xmenmovies.fandom.com | X2-movie-screencaps.com-13346.jpg |
+| wolverine-5.webp | The claws as Logan kills Jean | xmenmovies.fandom.com | Logan's_Claws_-_Killing_Jean_Grey.png |
+| wolverine-6.webp | Kitty holds the older Logan's head to send his mind back | xmenmovies.fandom.com | Kitty-Pryde-Logan.jpg |
+| wolverine-7.webp | Logan at the mansion door in 1973 | xmenmovies.fandom.com | Xmen-days-future-movie-screencaps.com-3402.jpg |
+| wolverine-8.webp | Charles reaches into Logan's mind | xmenmovies.fandom.com | Xmen-days-future-movie-screencaps.com-10042.jpg |
+| wolverine-9.webp | Erik stops Logan in mid air at the White House. Shows the clash, not the charge | xmenmovies.fandom.com | Xmen-days-future-movie-screencaps.com-14715.jpg |
+
+#### xavier
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| xavier-1.webp | Raven, disguised as Charles's mother, faces the boy in the kitchen. Her own form is not visible | xmenmovies.fandom.com | Sharon-252.jpg |
+| xavier-2.webp | Shaw held still by Charles, who is off screen | xmenmovies.fandom.com | Magneto-uses-Shaws-coin-against-him-.png |
+| xavier-4.webp | Xavier works on Jean's mind as an adult, when Logan learns of the barriers. Not her childhood | xmenmovies.fandom.com | Jean_Grey_and_Charles_Xavier.jpg |
+| xavier-5.webp | Logan's mind is sent back from 2023. Charles is not visible | xmenmovies.fandom.com | XM_DoFP_Wolverine_time_travel.jpg |
+| xavier-6.webp | Charles puts Cerebro back on in 1973 | marvel.fandom.com | Charles_Xavier_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_002.jpg |
+| xavier-7.webp | Charles reaches for Raven's mind in Washington | marvel.fandom.com | Charles_Xavier_(Earth-10005)_from_X-Men_Days_of_Future_Past_(film)_004.jpg |
+| xavier-8.webp | Charles in 1975, when he takes Jean in and hides the truth. Jean is not visible | xmenmovies.fandom.com | Charles_Xavier_(1975).png |
+
 #### yoda
 
 | File | What it shows | Source wiki | Original |
@@ -666,6 +721,10 @@ These images are screenshots and stills from the community wikis named below (im
 | lana.webp | Lana Lang (face) | smallville.fandom.com | Smallville_pilotlana.JPG |
 | lex-mask.webp | Lex Luthor (mask) | smallville.fandom.com | Tempest764.jpg |
 | lex.webp | Lex Luthor (face) | smallville.fandom.com | Smallville308_601.jpg |
+| magneto-mask.webp | Erik Lehnsherr (Michael Fassbender), First Class | xmenmovies.fandom.com | F_76388.jpg |
+| magneto.webp | Magneto in the helmet, Days of Future Past | xmenmovies.fandom.com | Michael-Fassbender-X-Men-Days-of-Future-Past-1-.jpg |
+| mystique-mask.webp | Raven in human form (Jennifer Lawrence), Apocalypse | marvel.fandom.com | Raven_Darkhölme_(Earth-10005)_from_X-Men_Apocalypse_Promo_001.jpg |
+| mystique.webp | Raven in her own blue form and X-Men uniform, Dark Phoenix | xmenmovies.fandom.com | MystiquePhoenix.jpg |
 | obiwan-mask.webp | Ben Kenobi (Alec Guinness), A New Hope headshot | starwars.fandom.com | ObiWanHS-SWE.jpg |
 | obiwan.webp | Obi-Wan Kenobi at the Jedi beacon, Revenge of the Sith | starwars.fandom.com | JediBeacon-ROTS.png |
 | ron-mask.webp | Ron promo, background darkened | harrypotter.fandom.com | Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg |
@@ -674,6 +733,10 @@ These images are screenshots and stills from the community wikis named below (im
 | shirley.webp | Shirley Fenette in her Ashford Academy uniform (portrait) | codegeass.fandom.com | Shirleyfenette.png |
 | voldemort-mask.webp | Tom Riddle at school, Half-Blood Prince | harrypotter.fandom.com | Frank_Dillane_as_Teenage_Tom_Marvolo_Riddle.jpg |
 | voldemort.webp | Lord Voldemort, Deathly Hallows | harrypotter.fandom.com | Lord_Voldemort_MP.png |
+| wolverine-mask.webp | Logan in his lumberjack years, X-Men Origins: Wolverine | xmenmovies.fandom.com | X-Men-Origins-Wolverine-hugh-jackman-as-wolverine-19555786-2000-866.jpg |
+| wolverine.webp | Logan in uniform (Hugh Jackman), Days of Future Past | xmenmovies.fandom.com | Wolverine-DOFP.jpg |
+| xavier-mask.webp | Charles inside the first Cerebro, First Class | xmenmovies.fandom.com | Protocerebro4.jpg |
+| xavier.webp | Charles Xavier (James McAvoy), First Class | xmenmovies.fandom.com | Xavier_promo.jpg |
 
 ## Adaptation portraits
 
