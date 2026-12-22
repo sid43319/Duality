@@ -78,10 +78,10 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
       <line x1={midX} x2={g.R} y1={midY} y2={midY} stroke="#ece6dc" strokeOpacity=".25" />
       <line x1={midX} x2={midX} y1="0" y2={g.H} stroke="#e11d2e" strokeWidth="4" />
       {QUARTERS.map(q => {
-        // Predators sits by the seam, because the darkest faces crowd its outer corner.
-        const inner = q.right && !q.top;
-        const x = inner ? midX + 26 : q.right ? g.R : g.L;
-        return <g key={q.name} className="quarter" fill={q.right ? '#ece6dc' : '#08080b'} textAnchor={q.right && !inner ? 'end' : 'start'}>
+        // Guardians and Predators sit by the seam, because the best and worst crowd their outer corners.
+        const inner = q.right !== q.top;
+        const x = inner ? midX + (q.right ? 26 : -26) : q.right ? g.R : g.L;
+        return <g key={q.name} className="quarter" fill={q.right ? '#ece6dc' : '#08080b'} textAnchor={q.right !== inner ? 'end' : 'start'}>
           <text x={x} y={q.top ? g.T + (compact ? 0 : 20) : g.B - 24}>{q.name}</text>
           <text className="line" x={x} y={q.top ? g.T + (compact ? 34 : 46) : g.B + (compact ? 10 : 2)}>{q.line}</text>
         </g>;
