@@ -30,21 +30,21 @@ Fear, grief, manipulation, loyalty, beneficiaries and confidence belong in notes
 Divide the ten ratings by 4. Keep impact as the weight w.
 
 * Conduct X = 100 max(harm, rights). Use the worse infringement once. This axis describes severity even in self-defense.
-* For purpose only, adjust the part of self-interest that exceeds benevolence. Conflict = 1 for any malice, otherwise min(1, 2 max(harm (1 - necessity), rights)). Personal = min(self-interest, benevolence) + conflict max(0, self-interest - benevolence). Ordinary personal needs can temper credit for helping without dragging purpose below neutral. Fully necessary defense without malice or rights violations gets the same protection. At two steps of avoidable harm or infringement the full motive counts. Keep raw motives for identity.
+* For purpose only, adjust the part of self-interest that exceeds benevolence. Conflict = min(1, max(malice, 2 × agency × awareness × max(harm × (1 - necessity), rights))). Personal = min(self-interest, benevolence) + conflict max(0, self-interest - benevolence). Ordinary personal needs can temper credit for helping without dragging purpose below neutral. Fully necessary defense without malice or rights violations gets the same protection. With full agency and awareness at two steps of avoidable harm or infringement the full motive counts. Keep raw motives for identity.
 * Purpose Y = 50 (1 + benevolence - adverse). Adverse = 0.75 max(personal, malice) + 0.25 min(personal, malice). The stronger motive dominates while the second can still move the score.
 * Report the impact share with X >= 75 and benevolence >= 75. This measures the coexistence of severe conduct and protective intent. It awards no credit for successful outcomes.
 * Culpability C = X × agency × awareness × (1 - 0.75 necessity). Necessity mitigates without erasing the event. The 75% cap is an editorial choice.
 * Responsibility-adjusted reading L = (100 - C + Y) / 2. Use this for change over time only. The visible path uses X and Y. A high L alone cannot establish virtue.
-* Position = separate weighted means of X and Y. Report benefit, sacrifice and the other inputs separately. Benefit cannot cancel harm, and sacrifice buys no credit. Retain the three independent editorial ethical lenses. Never feed those judgments back into the coordinates.
+* Position = weighted means of X and Y. The axes share conduct inputs. Benefit is display-only. Report benefit, sacrifice and the other inputs separately. Benefit cannot cancel harm, and sacrifice buys no credit. Retain the three independent editorial ethical lenses. Never feed those judgments back into the coordinates.
 * Range = max L minus min L. Variability = sqrt(sum(w (L - mean L)^2) / sum(w)). Compass span = greatest pairwise XY distance / sqrt(2). Dark exposure = share of eligible weight with L <= 30. It measures the sample, not time spent in darkness.
 
 ## Moral identity
 
-Identity describes recurring choices in the sample, independent of order. It never uses the ending or feeds back into placement. Require three eligible decisions. Average each motive with impact weights both overall and within severe conduct (X >= 75). This keeps kindness elsewhere from recasting a harmful act as protective.
+Identity describes recurring choices in the sample, independent of order. It never uses the ending or feeds back into placement. Require three eligible decisions. Average each motive with impact weights both overall and within severe conduct (X >= 75 and culpability > 25 for identity only). This keeps kindness elsewhere from recasting a harmful act as protective.
 
 If at least two severe decisions account for at least half the weight, use only their motives. Apply the first matching rule on a 0 to 100 scale.
 
-1. Malice >= 60 gives deliberate cruelty.
+1. Malice >= 60 and established cruelty give deliberate cruelty. Established cruelty requires malice >= 75, X >= 50 and culpability > 25 in two choices or one with impact >= 4.
 2. Benevolence >= 50 gives protective aims, harmful means.
 3. Self-interest >= 75 and at least 50 points above malice gives instrumental harm.
 4. Self-interest >= 60 gives harm driven by self-interest.
@@ -52,7 +52,7 @@ If at least two severe decisions account for at least half the weight, use only 
 
 For remaining profiles count separate eligible scenes, independent of impact. Protection means benevolence >= 75. Costly protection also requires sacrifice >= 75. Serious self-interest requires severe conduct, culpability >= 50, self-interest >= 75 and benevolence below 50. Return the first match and keep all evidence counts available.
 
-1. Two costly protective choices and one instance of malice >= 75 with conduct >= 50 give self-sacrifice and cruelty.
+1. Two costly protective choices and established cruelty give self-sacrifice and cruelty.
 2. Two protective choices with severe conduct and culpability >= 50 give protective aims, harmful means.
 3. Two protective and two seriously self-interested choices indicate tension between self-interest and care.
 4. Two costly protective choices give self-sacrificing protector.
@@ -63,6 +63,8 @@ For remaining profiles count separate eligible scenes, independent of impact. Pr
 
 These cutoffs and rule order are editorial hypotheses. Pooled identities summarize the sampled versions only.
 
+Mark identities provisional with fewer than four eligible choices or when more than one third of eligible single omissions change the primary label. Secondary traits require two instances of rights infringement (rights >= 50 and culpability > 25), costly protection or low-harm protection respectively. They do not affect placement.
+
 ## Journey
 
 Require at least three voluntary decisions. Find the largest drop from an earlier high to a later low. Keep the earliest tied pair. Recovery is final L minus that low. Divide by the drop only for drops of at least 30. Values above 100% are possible.
@@ -71,11 +73,19 @@ Supportive decisions require L >= 65 and benevolence >= 50. A dark decision has 
 
 Look for a supportive decision followed by a dark one. Corroborate the fall with two supportive decisions before a dark choice, two dark choices after a supportive one, or two consecutive supportive decisions at the end following the fall. These labels are independent of the largest numerical drop. Two or more consecutive supportive closing decisions indicate sustained recovery. One indicates a final reversal. Two consecutive dark closing decisions indicate a sustained fall. Otherwise report an unresolved fall.
 
-Without a corroborated fall, check for an early turnaround. Require a dark opening, at least three later choices all scoring >= 65, a supportive majority among those later choices and two supportive closing decisions. This describes the recorded sequence only. It cannot date an internal change of heart.
+Without a corroborated fall, check for an opening run of dark decisions followed by at least three choices all scoring >= 65, a supportive majority among those later choices and two supportive closing decisions. One dark opening choice gives a recorded shift. Two or more give an early turnaround. This describes the recorded sequence only. It cannot date an internal change of heart.
 
 Otherwise report low variation for range < 20. Compare the first two readings with the last two. Rising requires both closing decisions to be supportive and each at least 25 above both opening readings. Declining requires each closing reading at least 25 below both opening readings. Otherwise report mixed, meaning no clear direction. These describe evidence, not forgiveness.
 
-## Scene coverage review after batch 2
+## Current review
+
+See [the 21-character report](MODEL-REVIEW.md) for the current results. Score shared choices once overall. Each timeline entry declares its continuities through the resolver in src/data/v3/continuities.ts. Pooling multiple timelines suppresses the combined journey. Use byContinuity for each distinct story. New universes require an explicit decision about membership.
+
+The audit flags shares above 75% for mild or severe conduct, protective intent or personal gain. It checks explicitly registered background dependencies, not arbitrary natural language. Review warnings in context. They are not quotas.
+
+## Historical notes before the corrections
+
+### Scene coverage review after batch 2
 
 Run `node tools/audit-moments.mjs` for all migrated profiles. Counts exclude compelled events. Mild means X <= 25 and severe means X >= 75. Max shift is the largest straight-line movement in compass points after omitting one eligible scene. A large shift can identify a defining moment. It does not prove bias.
 

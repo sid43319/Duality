@@ -7,7 +7,7 @@ export const hostages = {
   setup: 'The United Federation of Nations wants to limit Britannia’s voting power so it cannot command a majority alone.',
   choice: 'Lelouch has Suzaku take the leaders hostage instead of accepting a limit or negotiating further.',
   q: 'Can a vote under threat ever give someone authority?',
-};
+} as const;
 
 export const codeGeass: Scores = {
   lelouch: [

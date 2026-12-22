@@ -102,6 +102,15 @@ try {
     if (profile) complete[c.id] = profile;
   }
   assert.deepEqual(Object.keys(complete).sort(), Object.keys(batch).sort());
+  for (const [id, before, after] of [
+    ['snape', 'The prophecy', 'Lily'], ['zuko', 'Hiring the assassin', 'The apology'],
+    ['hermione', 'Staying with Harry', 'Malfoy Manor'],
+  ]) {
+    const titles = complete[id].timeline.map(t => t.scene.title);
+    assert.ok(titles.includes(before) && titles.indexOf(before) < titles.indexOf(after));
+  }
+  assert.equal(complete.zuko.timeline.length, 10);
+  assert.ok(complete.dumbledore.summary.identity.traits.includes('repeatedly overrides others’ rights'));
   const full = ['joker', ...Object.keys(batch)];
   for (const [id, rows] of Object.entries({ ...batch, ...cases })) {
     const { moments } = CHARACTERS.find(c => c.id === id);
@@ -121,7 +130,12 @@ try {
     }
     if (profile) profile.timeline.forEach(({ scene }) => {
       if (scene.still) assert.equal(moments[scene.still - 1].title, scene.title);
-      else assert.equal(scene.title, 'The hostage vote');
+      else {
+        assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry'].includes(scene.title));
+        for (const [field, limit] of Object.entries({ title: 4, setup: 30, choice: 25, q: 14 })) {
+          assert.ok(scene[field].split(/\s+/).length <= limit, scene.title + ' ' + field);
+        }
+      }
     });
     const identity = result.identity.label;
     assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
@@ -200,7 +214,7 @@ function checkSensitivity(profile, decision, summarize, stats) {
         const changedInput = keys => keys.some(k => reading[k] !== alt[k]);
         if (changedInput(['weight','x','y'])) {
           const {x,y} = profile.summary.position;
-          tally(prefix + 'position', x !== changed.position.x || y !== changed.position.y);
+          tally(prefix + 'shift >= 2 points', Math.hypot(x - changed.position.x, y - changed.position.y) >= 2);
         }
         if (changedInput(['weight','x','culpability','malice','selfInterest','benevolence','rights','sacrifice'])) {
           tally(prefix + 'identity', changed.identity?.label !== profile.summary.identity?.label);

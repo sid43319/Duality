@@ -3,18 +3,18 @@ import type { Scores } from './scores';
 export const avatar: Scores = {
   zuko: [
     ['The war meeting', [0,1,0,4,0, 4,3,3,2,0], 'Speaks for the soldiers. Punishment is imposed.'],
-    ["Zhao's Agni Kai", [1,3,2,3,0, 4,1,4,1,0], 'Refuses the finishing blow after winning the duel.'],
     ['Kyoshi Island', [3,0,4,0,1, 4,0,4,0,3], 'Endangers homes for his own restoration.'],
     ['The helmsman', [0,4,1,4,0, 4,3,4,3,0], 'Gives up pursuit to save his crew.'],
     ['The Blue Spirit', [2,4,4,1,0, 4,1,4,3,1], 'Rescues Aang to keep his own chance of capturing him.'],
     ['Freeing Appa', [0,3,1,4,0, 4,0,4,2,0], 'Gives up leverage and lets Appa go.'],
     ['The crypt',       [3,0,4,0,0, 4,0,4,0,3], 'Chooses restoration over loyalty to Iroh.'],
+    ['Hiring the assassin', [2,0,4,0,0, 4,0,4,0,4], 'Commissions murder to protect his position. No death assumed.'],
     ['The eclipse',     [0,2,1,4,0, 4,3,4,3,0], 'Rejects his position to help the Avatar.'],
     ['The apology',     [1,3,1,4,0, 4,4,4,3,0], 'Protects people who rejected him.'],
     ['The lightning',   [0,4,0,4,0, 4,4,4,4,0], 'Interposes himself for Katara.'],
   ],
   iroh: [
-    ['The siege', [4,0,3,1,0, 4,0,4,2,3], 'Sustained military aggression for conquest. No evidence of delight in suffering.'],
+    ['The siege', [4,0,3,1,0, 4,0,4,2,3], 'His letter in Zuko Alone jokes about burning the city and sends gifts. Context for the siege, not a second attack.'],
     ['Lu Ten', [0,3,4,1,0, 4,0,4,2,0], 'Grief prompts withdrawal. Ending the siege helps others regardless of intent.'],
     ['Dragon of the West', [1,2,3,3,0, 4,4,4,1,0], 'Escapes an ambush and tries to get Zuko out.'],
     ['Zuko', [0,3,1,4,0, 4,0,4,0,0], 'Welcomes his nephew without demanding penance.'],

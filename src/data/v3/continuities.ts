@@ -12,7 +12,7 @@ const groups: Record<string, Record<string, string[]>> = {
   },
   hermione: {
     'Hats for the elves': book, 'Rita in a jar': book, 'The jinxed list': book,
-    'Lost in the forest': both, 'Wiping her parents': both, 'Malfoy Manor': both,
+    'Staying with Harry': both, 'Wiping her parents': both, 'Malfoy Manor': both,
   },
   ron: {
     'The chess game': both, 'One-legged stand': book, 'The cold shoulder': both,

@@ -11,6 +11,7 @@ export const bookSources: Record<string, string> = {
 export const harryPotter: Scores = {
   snape: [
     ['The Death Eater', [2,0,4,0,0, 4,0,3,1,2], 'Voluntarily joins a violent movement. No specific killing inferred.'],
+    ['The prophecy', [3,0,3,0,0, 4,0,3,0,3], 'Endangers a child by informing Voldemort. Foreseeable danger without knowing the target.'],
     ['Lily',          [0,2,3,4,0, 4,3,4,4,0], 'Selective loyalty and personal attachment.'],
     ['The classroom', [2,0,2,0,3, 4,0,4,0,2], 'Repeated humiliation of students.'],
     ['The tower',     [4,3,1,4,0, 4,3,4,3,1], 'Prior agreement matters for rights.'],
@@ -26,7 +27,7 @@ export const harryPotter: Scores = {
   ],
   harry: [
     ['Sparing Pettigrew', [0,4,1,4,0, 4,0,3,1,0], 'Prevents a killing without knowing the later fallout.'],
-    ['Sectumsempra', [3,0,4,0,1, 4,1,2,0,2], 'Uses an unknown curse in a duel despite foreseeable danger.'],
+    ['Sectumsempra', [3,0,3,0,0, 4,2,2,0,2], 'Responds to a threat with an unknown spell. Draco starts a torture curse in the book. No clear desire for suffering.'],
     ['Imperius in Gringotts', [1,3,1,4,0, 4,2,4,1,4], 'Overrides another mind in pursuit of a Horcrux.'],
     ['Crucio on Amycus', [3,0,3,1,4, 4,0,4,0,4], 'Intends pain as retaliation.'],
     ['Into the forest', [0,4,0,4,0, 4,4,4,4,0], 'Accepts death to protect others.'],
@@ -36,8 +37,8 @@ export const harryPotter: Scores = {
     ['Hats for the elves', [1,0,1,4,0, 4,0,3,1,2], 'Pursues freedom over the stated wishes of the elves.'],
     ['Rita in a jar', [2,2,2,3,1, 4,0,4,1,3], 'Uses captivity and blackmail to stop invasive reporting.'],
     ['The jinxed list', [3,1,2,3,2, 4,0,4,0,3], 'Imposes an undisclosed physical punishment for betrayal.'],
-    ['Lost in the forest', [2,3,3,3,0, 4,3,3,2,1], 'Escapes coercion by drawing Umbridge into danger.'],
     ['Wiping her parents', [2,3,1,4,0, 4,2,4,3,4], 'Protects family by overriding their memories and autonomy.'],
+    ['Staying with Harry', [0,2,1,4,0, 4,0,4,2,0], 'Stands by a friend at personal cost.'],
     ['Malfoy Manor', [0,4,0,4,0, 3,4,4,4,0], 'Maintains a protective lie under torture.'],
   ],
   ron: [

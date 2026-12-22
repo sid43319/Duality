@@ -10,10 +10,28 @@ try {
   const { profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
   const { summarize } = await server.ssrLoadModule('/src/modelV3.ts');
   const rows = [];
+  // Explicit dependencies avoid guessing from words in the card copy.
+  const references = [
+    ['snape', 'Lily', 'The prophecy'],
+    ['zuko', 'The apology', 'Hiring the assassin'],
+  ];
   for (const c of CHARACTERS) {
     const p = profileV3(c);
     if (!p) continue;
     const eligible = p.timeline.filter(t => t.reading.weight);
+    for (const [id, card, prerequisite] of references) {
+      const titles = eligible.map(t => t.scene.title);
+      if (id === c.id && titles.includes(card) && !titles.slice(0, titles.indexOf(card)).includes(prerequisite)) {
+        console.warn(id, card, 'missing earlier decision:', prerequisite);
+      }
+    }
+    for (const [name, test] of Object.entries({
+      severe: e => e.x >= 75, mild: e => e.x <= 25,
+      protective: e => e.benevolence >= 75, personal: e => e.selfInterest >= 75,
+    })) {
+      const count = eligible.filter(t => test(t.reading)).length;
+      if (count > eligible.length * 0.75) console.warn(c.id, name, count + '/' + eligible.length);
+    }
     const baseline = p.summary;
     const omissions = eligible.map(({ scene }, i) => {
       const subset = eligible.filter((_, j) => i !== j).map(t => t.reading);

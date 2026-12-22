@@ -1,5 +1,6 @@
 import type { Character } from '../../types';
 import { decision } from '../../modelV3';
+import { selectScenes } from './revisions';
 import { codeGeass, hostages } from './codeGeass';
 import { starWars } from './starWars';
 import { avatar } from './avatar';
@@ -21,7 +22,7 @@ export function profileV3(character: Character) {
   const scenes = character.moments.map((m, i) => ({
     ...m, still: i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
   }));
-  const history: (typeof scenes[number] | typeof hostages)[] = [...scenes];
+  const history = selectScenes(id, scenes);
   if (id === 'lelouch') history.splice(-1, 0, hostages);
   // Kenobi precedes Rebels. Preserve each scene's original still index.
   if (id === 'anakin') {
