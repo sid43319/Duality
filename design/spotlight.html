@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duality | Spotlight design study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bone:#ece6dc;--red:#e11d2e;--pad:6vw;--line:#ffffff29;--display:Anton,Impact,sans-serif}
+body{margin:0;background:#09090c;color:var(--bone);font:15px Inter,Arial,sans-serif;padding-bottom:64px}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{background:transparent;border:0;padding:0}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+header,nav,.row,.actions,.modes,.film{display:flex;align-items:center}
+header{height:76px;justify-content:space-between;padding:0 var(--pad);border-bottom:1px solid var(--line);background:#0b0b0d}
+.logo,h1,h2,.name{font-family:var(--display);font-weight:400;text-transform:uppercase;margin:0}
+.logo{font-size:32px;letter-spacing:.015em}
+em{font-style:normal;color:#ff3848}
+nav,.actions{gap:32px}
+nav a,.quiz,.actions a{font-weight:600;font-size:14px}
+nav a{color:#bebac0}
+nav a:hover,.actions a:hover{color:white;text-decoration:underline;text-underline-offset:7px}
+.quiz{border:1px solid #ffffff55;border-radius:4px;padding:12px 17px}
+.quiz:hover,.primary:hover{background:#b61424}
+main{min-height:calc(100svh - 140px)}
+.hero{position:relative;isolation:isolate;min-height:max(500px,calc(100svh - 340px));display:flex;align-items:center;overflow:hidden}
+.copy{width:56%;padding:54px 0 60px var(--pad);z-index:2;pointer-events:none}
+.copy a,.copy button{pointer-events:auto}
+.eyebrow,.count,.tag,.byline{font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.eyebrow{display:flex;gap:13px;align-items:center}
+.eyebrow:before{content:"";width:32px;height:2px;background:var(--red)}
+h1{font-size:clamp(60px,6.5vw,120px);line-height:1.05;letter-spacing:-.012em;margin:24px 0 20px;text-wrap:balance}
+h1 span{display:block}
+p{font-size:clamp(15px,1.14vw,21px);line-height:1.6;color:#d4cfd0;max-width:40ch;margin:0 0 28px;text-wrap:pretty}
+.primary{background:var(--red);padding:16px 21px;border-radius:4px;color:white}
+.art{position:absolute;inset:0 0 0 auto;width:61%;overflow:hidden;background:#151318}
+.art img,.poster img,.still,.film img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.art{mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.art img:first-child,.poster img:first-child{filter:grayscale(1) contrast(1.08)}
+.art img:nth-child(2),.poster img:nth-child(2){clip-path:inset(0 0 0 var(--split,50%))}
+.art:after,.poster:after,.scene:after{content:"";position:absolute;inset:0;pointer-events:none}
+.art:after{background:linear-gradient(90deg,#09090c,transparent 46%,transparent 80%,#09090c55),linear-gradient(0deg,#09090c,transparent 30%),linear-gradient(90deg,transparent 49.9%,#ef0f212b 50%,#ed1a2922)}
+.seam{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:#ff3848;box-shadow:0 0 14px #e11d2e;z-index:1}
+.seam b{position:absolute;top:76%;left:1px;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0b0b0edd;border:1px solid #ffffffa1;font-size:20px}
+.art input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2;margin:0;cursor:ew-resize;touch-action:pan-y}
+.art:focus-within .seam b{outline:3px solid white}
+.byline{position:absolute;bottom:24px;right:var(--pad);text-shadow:0 1px 5px black;z-index:1}
+.shelf{padding:20px var(--pad) 36px;border-top:1px solid var(--line)}
+.row{justify-content:space-between;margin-bottom:15px}
+.count{color:#b6aeb1}
+.film{gap:14px}
+.film button{position:relative;isolation:isolate;flex:1;min-width:0;height:clamp(94px,8vw,145px);overflow:hidden;border-radius:4px;text-align:left;padding:0 15px 12px;display:flex;align-items:end;background:#151519}
+.film img{z-index:-2;opacity:.76;transition:transform .3s}
+.film button:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040406ed,transparent 92%);z-index:-1}
+.film button:hover img{transform:scale(1.06)}
+.film button[aria-pressed=true]{box-shadow:inset 0 -3px var(--red)}
+.film button[aria-pressed=true] img{opacity:1}
+.name{font-size:clamp(19px,1.75vw,34px);line-height:1.1}
+.modes{position:fixed;bottom:0;left:0;right:0;justify-content:center;gap:6px;padding:10px;background:#161619;border-top:1px solid #ffffff27;z-index:4}
+.modes button{font-size:13px;padding:12px 20px;border-radius:4px;color:#c9c5c5;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--bone);color:#151518}
+.modes small{margin-right:20px}
+.scene .still{z-index:-2;object-position:center 38%}
+.scene:after{z-index:-1;background:linear-gradient(90deg,#07080aff,#07080ace 30%,transparent 66%),linear-gradient(0deg,#09090c,transparent 53%)}
+.scene h1{font-size:clamp(56px,6vw,110px)}
+.scene .tag{color:#ff6570;margin-top:16px}
+.scene .byline{font-family:var(--display);font-size:clamp(35px,6vw,90px);letter-spacing:0;color:#ffffff70}
+.gallery{padding:42px var(--pad)}
+.gallery .row{align-items:end;gap:16px}
+.gallery h1{font-size:clamp(52px,6vw,115px);margin:15px 0}
+.gallery p{max-width:33ch;font-size:15px;margin-bottom:16px}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
+.poster{display:flex;align-items:end;isolation:isolate;position:relative;overflow:hidden;min-height:clamp(365px,50vh,640px);padding:22px;border-radius:4px}
+.poster:after{background:linear-gradient(0deg,#08080aff 0%,#08080aae 27%,transparent 68%),linear-gradient(90deg,transparent 49.8%,#e11d2e 50%,#b00b2426 50.3%);z-index:-1}
+.poster img{z-index:-2;transition:clip-path .4s;object-position:center}
+.poster:hover,.poster:focus-visible{--split:18%}
+.poster h2{font-size:clamp(26px,2.4vw,49px);line-height:1.08;margin:8px 0}
+.poster>div{text-shadow:0 1px 5px #000,0 0 18px black}.poster .tag{font-size:10px;color:#ded8d0}
+.poster strong{display:block;min-height:3em;font-size:14px;line-height:1.45;font-weight:500}
+@media(max-width:1080px){
+:root{--pad:4vw}.copy{width:60%}.art{width:60%}.actions,nav{gap:20px}.poster{padding:13px}
+.gallery .row{display:block}.gallery p{max-width:none}.film{gap:9px}
+}
+@media(max-width:760px){
+:root{--pad:5vw}header{height:60px}.logo{font-size:25px}.quiz{font-size:12px;padding:9px}
+nav a:nth-child(n+3),.modes small{display:none}nav{gap:14px}nav a{font-size:12px}
+.hero{display:block;min-height:0}.art{position:relative;width:100%;height:77vw;mask-image:none}
+.art:after{background:linear-gradient(0deg,#09090c,transparent 40%),linear-gradient(90deg,transparent 50%,#db132528 50%)}
+.copy{padding:0 var(--pad) 26px;width:100%;position:relative;margin-top:-23px}
+h1,.scene h1{font-size:clamp(40px,11.8vw,72px);margin:13px 0}
+p{font-size:14px;margin-bottom:18px}.byline{display:none}
+.actions{gap:18px}.actions a{font-size:13px}.primary{padding:13px}
+.eyebrow,.count{font-size:10px}.film{display:grid;grid-template-columns:1fr 1fr}
+.film button{height:86px;padding:10px}.name{font-size:17px}
+.modes{padding:9px 2px}.modes button{font-size:12px;padding:12px 10px}
+.scene .copy{margin:0;padding-top:56vw}.scene .still{height:76vw}
+.scene:after{background:linear-gradient(0deg,#09090c 0%,transparent 52%);height:76vw}
+.gallery{padding-top:24px}.gallery h1{font-size:12vw}.posters{grid-template-columns:1fr 1fr;gap:8px}
+.poster{min-height:80vw;padding:10px}.poster h2{font-size:23px}.poster .tag{font-size:9px}
+.poster strong{font-size:12px;min-height:4.4em}.gallery .actions{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#portrait">Dual<em>ity</em></a>
+<nav><a href="#gallery">Cast</a><a href="#map" data-route>Map</a><a href="#worlds" data-route>Worlds</a><a href="#rankings" data-route>Tier list</a></nav>
+<a class="quiz" href="#/quiz" data-route>Take the test ↗</a>
+</header>
+<main></main>
+<div class="modes" role="group" aria-label="Compare design concepts">
+<small class="count">Design preview</small>
+<button data-mode="portrait">A · Portrait</button><button data-mode="scene">B · Scene</button><button data-mode="gallery">C · Gallery</button>
+</div>
+<script>
+const cast = [
+  ['anakin','Anakin Skywalker','Star Wars','Darth Vader','Can one act','redeem a life?', 'He spent years serving the Empire. Then the Emperor turned on his son.',8,'The apprentice','Star Wars Rebels · Malachor','Ahsoka sees her former teacher behind the broken mask. She refuses to leave him. Will he stop fighting?'],
+  ['lelouch','Lelouch Lamperouge','Code Geass','Zero','Can a tyrant','bring peace?', 'He wants a world where his sister can live in peace. How many lives can he spend to build it?',4,'Narita','Code Geass · Episode 11','A landslide could break the siege. The town beneath the mountain would be in its path.'],
+  ['zuko','Zuko','Avatar','The Blue Spirit','Who deserves','your loyalty?', 'His father offers him a way home. His uncle asks him to choose his own path.',7,'The crypt','Avatar · Book two','Azula offers Zuko a place at her side. Accepting means turning against the uncle who stood by him.'],
+  ['matt','Matt Murdock','Daredevil','Daredevil','Where does','justice end?', 'He defends people in court by day. At night, he decides how much force justice demands.',9,'The deal','Daredevil · Season three','Fisk lies beaten. Matt can walk away, or use Vanessa’s freedom to bargain for his friends’ safety.']
+]
+const main=document.querySelector('main')
+// Destination links open the published site. All concept switches stay local.
+const site='https://siddhant-duality.vercel.app/'
+document.querySelectorAll('[data-route]').forEach(a=>a.href=site+a.hash)
+const modes=[...document.querySelectorAll('[data-mode]')]
+let current=0
+function art(id){return ['face','mask'].map(side=>'<img alt="" src="../public/characters/hero/'+id+'-'+side+'.webp">').join('')}
+function render(){
+  const mode=modes.find(b=>b.dataset.mode===location.hash.slice(1))?.dataset.mode||'portrait'
+  modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+  const [id,name,world,mask,line,end,intro,n,title,source,setup]=cast[current]
+  const scene=mode==='scene'
+  if(mode==='gallery'){
+    main.innerHTML='<section class="gallery"><div class="eyebrow">The moral map of fiction</div><div class="row"><h1>Choose a <em>side.</em></h1><p>Explore 41 characters across nine worlds through the choices that divide them.</p></div><div class="posters">'+cast.map(([key,who,where,,first,last])=>'<a class="poster" href="'+site+'#/'+key+'">'+art(key)+'<div><div class="tag">'+where+'</div><h2>'+who+'</h2><strong>'+first+' '+last+'</strong></div></a>').join('')+'</div><div class="actions"><a class="primary" href="'+site+'#map">Explore all 41 on the map ↗</a><a href="#scene">Browse scenes →</a></div></section>'
+    return
+  }
+  main.innerHTML='<section class="hero '+mode+'">'+(scene?'<img class="still" src="../public/moments/'+id+'-'+n+'.webp" alt="">':'<div class="art">'+art(id)+'<div class="seam" aria-hidden="true"><b>↔</b></div><input aria-label="Reveal '+name+' or '+mask+'" type="range" min="0" max="100" value="50"></div>')+
+  '<div class="copy"><div class="eyebrow">'+(scene?source:world+' / '+name)+'</div><h1>'+(scene?title:line+'<span><em>'+end+'</em></span>')+'</h1><p>'+(scene?setup:intro)+'</p><div class="actions"><a class="primary" href="'+site+'#/'+id+'">'+(scene?'Explore the story':'Explore the character')+' ↗</a><a href="'+site+'#map">Moral map ↗</a></div></div><div class="byline">'+(scene?'0'+(current+1)+' / 04':name+' &nbsp; / &nbsp; '+mask)+'</div></section>'+
+  '<section class="shelf"><div class="row"><div class="eyebrow">'+(scene?'Defining moments':'In the spotlight')+'</div><span class="count">0'+(current+1)+' / 04</span></div><div class="film">'+cast.map(([key,who,,,,,,num,what],i)=>'<button aria-pressed="'+(i===current)+'" data-index="'+i+'"><img src="../public/moments/'+key+'-'+num+'.webp" alt=""><span class="name">'+(scene?what:who)+'</span></button>').join('')+'</div></section>'
+  const slider=main.querySelector('input')
+  if(slider)slider.oninput=()=>slider.parentElement.style.setProperty('--split',slider.value+'%')
+}
+modes.forEach(b=>b.onclick=()=>location.hash=b.dataset.mode)
+main.onclick=e=>{
+  const item=e.target.closest('[data-index]')
+  if(!item)return
+  current=Number(item.dataset.index)
+  render()
+  main.querySelector('[data-index="'+current+'"]').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
+render()
+</script>
+</body>
+</html>
