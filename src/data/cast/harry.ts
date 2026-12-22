@@ -24,7 +24,7 @@ export const harry: Character = {
       'Harry casts the Cruciatus Curse on Amycus and means it.',
       'How much anger is allowed before righteous becomes cruel?', 'Deathly Hallows (book)'),
     m('Into the forest', 'Deathly Hallows', 'face', [0, 100, 85, 100, 5], [2, 1, 2],
-      'Harry learns a piece of Voldemort lives in him, and that Voldemort must kill him before Nagini can be destroyed.',
+      'Harry learns a piece of Voldemort\'s soul lives in him. Voldemort cannot die until he has killed Harry himself.',
       'He walks unarmed into the Forbidden Forest and lets Voldemort strike him down.',
       'Does willing sacrifice make a death a choice or a duty?', 'Deathly Hallows Part 2 (film)'),
     m('Snapping the wand', 'Final scene', 'face', [0, 85, 10, 30, 3], [1, 1, 2],

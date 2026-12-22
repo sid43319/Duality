@@ -28,7 +28,7 @@ export const chloe: Character = {
       'She refuses to tell him why and keeps investigating.',
       'Is it brave to dig alone, or reckless?', 'Smallville'),
     m('Choosing Lex', 'Season 3, Ep. 21', 'mask', [10, 80, 70, 60, 4], [1, 0, 1],
-      'Lionel and Morgan Edge killed Lex\'s parents, and the taped confession is erased. Chloe says she cannot get away from Lionel by herself.',
+      'Lionel and Morgan Edge killed Lionel\'s own parents, and the taped confession is erased. Chloe says she cannot get away from Lionel by herself.',
       'She tells Lex everything and agrees to help him take Lionel down, trusting him to protect her.',
       'Is trusting a Luthor wise when you have no one else?', 'Smallville'),
   ],

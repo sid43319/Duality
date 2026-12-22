@@ -44,7 +44,7 @@ export const zuko: Character = {
       'He asks to teach Aang firebending. Nobody trusts him, and he admits he hired the assassin who is hunting them.',
       'When the assassin attacks, he fights him off to protect the people who just turned him away.',
       'Can you earn the trust of people you have hurt?', 'Avatar: The Last Airbender'),
-    m('The lightning', 'Book 3, Ep. 21', 'face', [0, 100, 80, 80, 4], [2, 2, 2],
+    m('The lightning', 'Book 3, Ep. 20', 'face', [0, 100, 80, 80, 4], [2, 2, 2],
       'In their final Agni Kai, Azula aims her lightning at Katara.',
       'Zuko throws himself in front of it.',
       'Is redemption one act, or years of choices leading to it?', 'Avatar: The Last Airbender'),

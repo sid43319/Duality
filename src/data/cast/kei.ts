@@ -24,7 +24,7 @@ export const kei: Character = {
       'Kei says it is not the first time someone has forced her, and agrees to anything to keep her secret.',
       'Is surviving by surrender weakness, or the toughest thing she does?'),
     m('Hiding the VIP', 'Season 2', 'mask', [30, 25, 50, 30, 3], [0, 0, -1],
-      'Kei is her group\'s hidden VIP. If the others work out it is her, the whole group loses.',
+      'Kei is her group\'s hidden VIP. A rival who identifies her can betray the group and win points for their own class.',
       'She secretly swaps phones with Ayanokoji so the mail she shows clears her.',
       'Is lying to your own group fair when you are the target?'),
     m('The rooftop', 'Season 2, Ep. 12', 'mask', [10, 95, 95, 90, 5], [1, 1, 2],

@@ -34,8 +34,8 @@ export const harryPotter: Scores = {
     ['Snapping the wand', [0,3,1,4,0, 4,1,4,2,0], 'Destroys a source of power instead of wielding it.'],
   ],
   hermione: [
-    ['Hats for the elves', [1,0,1,4,0, 4,0,3,1,2], 'Pursues freedom over the stated wishes of the elves.'],
     ['Rita in a jar', [2,2,2,3,1, 4,0,4,1,3], 'Uses captivity and blackmail to stop invasive reporting.'],
+    ['Hats for the elves', [1,0,1,4,0, 4,0,3,1,2], 'Pursues freedom over the stated wishes of the elves.'],
     ['The jinxed list', [3,1,2,3,2, 4,0,4,0,3], 'Imposes an undisclosed physical punishment for betrayal.'],
     ['Wiping her parents', [2,3,1,4,0, 4,2,4,3,4], 'Protects family by overriding their memories and autonomy.'],
     ['Staying with Harry', [0,2,1,4,0, 4,0,4,2,0], 'Stands by a friend at personal cost.'],

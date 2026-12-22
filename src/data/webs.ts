@@ -215,7 +215,7 @@ export const WEBS: Record<UniverseId, Web> = {
       { a: 'ayanokoji', b: 'horikita', kind: 'mentor', label: 'made her his front',
         text: "Ayanokoji lets Horikita take the credit for Class D's wins while he works behind her. Slowly she grows from a loner into the class's real leader." },
       { a: 'ayanokoji', b: 'kushida', kind: 'enemies', label: 'saw her real face',
-        text: 'In the first weeks Ayanokoji sees Kushida drop her sweet act, and she presses his hand to her chest to buy his silence. She wants him expelled ever since.' },
+        text: 'In the first weeks Ayanokoji sees Kushida drop her sweet act. She presses his hand to her chest and threatens to report an assault if he talks. She has wanted him expelled ever since.' },
       { a: 'kushida', b: 'horikita', kind: 'enemies', label: 'wants her expelled',
         text: "Horikita went to Kushida's middle school and knows how it ended, so Kushida wants her gone. When Kushida's mask breaks in front of the class, Horikita still fights to keep her." },
       { a: 'ayanokoji', b: 'kei', kind: 'manipulation', label: 'made her his pawn',

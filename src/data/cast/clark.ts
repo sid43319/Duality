@@ -8,7 +8,7 @@ export const clark: Character = {
   wound: 'He is an alien raised as a farm boy, strong enough to hurt anyone and bound to hide it from everyone he loves.',
   moments: [
     m('The bridge', 'Season 1, Ep. 1', 'mask', [0, 95, 60, 30, 4], [2, 1, 2],
-      'Lex\'s car hits Clark on a country road, then crashes off a bridge into the river. Clark has never shown his powers to anyone outside his family.',
+      'Lex\'s car hits Clark on a bridge and both plunge into the river. Clark has never shown his powers to anyone outside his family.',
       'He dives in, drags Lex out and revives him, risking his secret for a stranger.',
       'Is saving a stranger worth risking your secret?', 'Smallville'),
     m('Freezing Sean', 'Season 1, Ep. 5', 'mask', [55, 70, 60, 45, 3], [1, 0, 0],

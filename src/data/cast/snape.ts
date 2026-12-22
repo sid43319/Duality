@@ -24,7 +24,7 @@ export const snape: Character = {
       'He does it in front of Draco and the Death Eaters, and is hated for it.',
       'Is a mercy killing murder if the victim planned it?'),
     m('The memories', 'Book 7', 'mask', [0, 95, 100, 100, 5], [2, 2, 2],
-      'Bitten by Nagini and dying, he finds Harry.',
+      'Nagini has bitten him and he is dying. Harry comes to his side.',
       'He gives Harry his memories, and with them the truth.',
       'Can one truth rewrite a whole life?'),
   ],

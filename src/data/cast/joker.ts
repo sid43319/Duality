@@ -36,7 +36,7 @@ export const joker: Character = {
       'Is terror without violence still cruelty?',
       'Batman: The Animated Series'),
     m('Valestra', 'Middle act', 'face', [95, 0, 20, 0, 4], [-2, -2, -2],
-      'Sal Valestra, an aging mob boss he once worked for, comes to him begging for protection from a new vigilante.',
+      'Sal Valestra, an aging mob boss he once worked for, begs him for protection. Valestra believes Batman is killing his old gang.',
       'The Joker kills him with his own laughing poison.',
       'Is loyalty possible for someone who loves nothing?',
       'Batman: Mask of the Phantasm (1993)'),

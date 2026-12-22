@@ -130,7 +130,7 @@ try {
     profile.timeline.forEach(({ scene }) => {
       if (scene.still <= moments.length) assert.equal(moments[scene.still - 1].title, scene.title);
       else {
-        assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry', 'Saving Donny'].includes(scene.title));
+        assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry', 'Saving Donny', 'The graveside'].includes(scene.title));
         for (const [field, limit] of Object.entries({ title: 4, setup: 30, choice: 25, q: 14 })) {
           assert.ok(scene[field].split(/\s+/).length <= limit, scene.title + ' ' + field);
         }

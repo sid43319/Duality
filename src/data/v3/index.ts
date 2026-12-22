@@ -19,13 +19,16 @@ export const migrated: Record<Character['universe'], Scores> = {
   bat: batman, spider: spiderMan, sv: smallville, cote: classroom,
 };
 
+/** Scenes whose numbered picture shows something else. No picture is better than a wrong one. */
+const WRONG_STILL = new Set(['The graveside']);
+
 export function profileV3(character: Character) {
   const { universe, id } = character;
   const scores = migrated[universe];
   const rows = scores[id];
   if (!rows) throw new Error('Missing v3 scores for ' + id);
   const scenes = character.moments.map((m, i) => ({
-    ...m, still: i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
+    ...m, still: WRONG_STILL.has(m.title) ? undefined : i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
   }));
   const history = selectScenes(id, scenes);
   // Place flashbacks at the time of the decision, retaining their display stills.
@@ -34,6 +37,8 @@ export function profileV3(character: Character) {
     history.unshift(...history.splice(3, 1));
     history.push(...history.splice(4, 1));
   }
+  // The hats belong to book five, after Rita Skeeter in book four.
+  if (id === 'hermione') history.unshift(...history.splice(1, 1));
   if (id === 'lelouch') history.splice(-1, 0, hostages);
   // Kenobi precedes Rebels. Preserve each scene's original still index.
   if (id === 'anakin') {

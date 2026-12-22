@@ -58,7 +58,7 @@ export const bruce: Character = {
       'Are you responsible for the crimes your fortune was built on?',
       'Batman: The Telltale Series'),
     m('John Doe', 'Episodes 2 to 5', 'face', [45, 70, 60, 60, 4], [1, -1, -1],
-      'A lonely Arkham patient, John Doe, sees Bruce as his only friend.',
+      'John Doe, a lonely former Arkham patient, sees Bruce as his only friend.',
       'Bruce uses that friendship to go undercover inside a gang of supervillains called the Pact.',
       'Is it friendship if you are also using him?',
       'Batman: The Enemy Within'),

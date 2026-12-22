@@ -12,7 +12,7 @@ export const aang: Character = {
       'He runs away, and the world falls to war without him.',
       'Is running from a duty you never asked for a crime?'),
     m('The ocean spirit', 'Book 1, Ep. 20', 'mask', [85, 70, 90, 60, 5], [1, -1, -1],
-      'Admiral Zhao kills the Moon Spirit, and Princess Yue gives her life to bring it back.',
+      'Admiral Zhao kills the Moon Spirit during the attack on the North, and the waterbenders lose their power.',
       'Aang merges with the Ocean Spirit and wrecks the Fire Nation fleet.',
       'Can the Avatar wage war once and stay the Avatar?'),
     m('Letting go', 'Book 2, Ep. 19', 'face', [0, 60, 50, 40, 3], [-1, -1, 1],

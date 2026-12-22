@@ -28,7 +28,7 @@ export const lex: Character = {
       'Lex says Lionel forced his hand by blaming him for the murders, and he had to protect himself.',
       'Is betraying your father justified when he betrayed you first?', 'Smallville'),
     m('Accepting the lie', 'Season 3, Ep. 22', 'face', [0, 60, 40, 55, 5], [0, 0, 1],
-      'Clark offers to testify against Lionel. Lex guesses Clark knew his father killed his parents and kept quiet.',
+      'Clark offers to testify against Lionel. Lex guesses Clark knew Lionel had murdered his own parents and kept quiet.',
       'Clark says he was worried about Lex, and Lex accepts the explanation.',
       'Does trusting someone who lies to you make you a fool?', 'Smallville'),
   ],

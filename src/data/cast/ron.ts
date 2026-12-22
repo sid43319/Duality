@@ -8,7 +8,7 @@ export const ron: Character = {
   wound: 'He has always been somebody\'s younger brother or somebody\'s best friend, and never the first choice.',
   moments: [
     m('The chess game', 'Sorcerer\'s Stone', 'face', [0, 95, 50, 75, 4], [1, 1, 2],
-      'A life-size chess board blocks the way to the Philosopher\'s Stone, and the only way across is to play. Ron takes charge.',
+      'A life-size chess board blocks the way to the Sorcerer\'s Stone, and the only way across is to play. Ron takes charge.',
       'He steers Harry and Hermione across and gives up his own square so they can win.',
       'Is courage in the second row any smaller?', 'Sorcerer\'s Stone (film)'),
     m('One-legged stand', 'Prisoner of Azkaban', 'face', [0, 100, 90, 50, 3], [1, 1, 2],
@@ -20,7 +20,7 @@ export const ron: Character = {
       'He stops speaking to Harry for weeks, even as Harry faces a deadly tournament.',
       'Is envy easier to forgive when you apologize?', 'Goblet of Fire (book)'),
     m('Flaunting Lavender', 'Half-Blood Prince', 'mask', [10, 0, 10, 10, 3], [-1, -1, -2],
-      'Hermione is plainly hurt that he has not asked her to Slughorn\'s party. Ron has just started seeing Lavender Brown.',
+      'Hermione planned to take Ron to Slughorn\'s party. Angry to learn about her past with Viktor Krum, he starts seeing Lavender Brown instead.',
       'He kisses Lavender in full view of Hermione for weeks, and blames her for being upset.',
       'How cruel is it to be casually unkind?', 'Half-Blood Prince (film)'),
     m('Leaving the tent', 'Deathly Hallows', 'mask', [5, 0, 70, 60, 4], [-1, -1, -2],
