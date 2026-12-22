@@ -41,8 +41,9 @@ const QUARTERS = [
   { name: 'Predators', line: 'Real harm, for themselves', right: true, top: false },
 ];
 
-const WIDE = { W: 1600, H: 900, L: 96, R: 1540, T: 56, B: 824, r: 32, gap: 10 };
-const TALL = { W: 1000, H: 1360, L: 86, R: 968, T: 90, B: 1230, r: 39, gap: 8 };
+// Faces stay below T, so the names of the top quarters are never covered. On phones they stay above the bottom names too.
+const WIDE = { W: 1600, H: 900, L: 96, R: 1540, T: 94, B: 824, r: 32, gap: 10 };
+const TALL = { W: 1000, H: 1360, L: 86, R: 968, T: 112, B: 1186, r: 39, gap: 8 };
 
 type Props = {
   ids: string[]; selected: string | null; compact?: boolean; onPick: (id: string) => void;
@@ -82,8 +83,8 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
         const inner = q.right !== q.top;
         const x = inner ? midX + (q.right ? 26 : -26) : q.right ? g.R : g.L;
         return <g key={q.name} className="quarter" fill={q.right ? '#ece6dc' : '#08080b'} textAnchor={q.right !== inner ? 'end' : 'start'}>
-          <text x={x} y={q.top ? g.T + (compact ? 0 : 20) : g.B - 24}>{q.name}</text>
-          <text className="line" x={x} y={q.top ? g.T + (compact ? 34 : 46) : g.B + (compact ? 10 : 2)}>{q.line}</text>
+          <text x={x} y={q.top ? (compact ? 58 : 48) : g.B + (compact ? 56 : -24)}>{q.name}</text>
+          <text className="line" x={x} y={q.top ? (compact ? 92 : 74) : g.B + (compact ? 90 : 2)}>{q.line}</text>
         </g>;
       })}
       <g className="scale" fill="#08080b">
