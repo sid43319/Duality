@@ -1,6 +1,6 @@
 import type { Scores } from './scores';
 
-// Blind batch. Use existing scene impact and order, including the opening flashbacks.
+// Original blind batch at 7d59ba9. The park shooting is background for The war.
 // Harm, benefit, self-interest, benevolence, malice | agency, necessity, awareness, sacrifice, rights.
 export const daredevil: Scores = {
   matt: [
@@ -16,11 +16,11 @@ export const daredevil: Scores = {
     ['Bullseye', [3,0,4,0,3, 4,0,4,0,4], 'The throw follows the beating. Grief explains retaliation without establishing loss of control.'],
   ],
   frank: [
-    ['The park', [0,0,0,0,0, 0,0,0,0,0], 'Surviving the shooting is context. Frank did not choose the attack or its consequences.'],
     ['The war', [4,1,4,2,2, 4,0,4,2,4], 'Deliberately kills entire crews for revenge. Public protection is a plausible secondary aim.'],
     ['The rooftop', [2,0,3,1,1, 4,0,4,0,3], 'Restrains Matt to force a confrontation over his code.'],
     ['Pete Castiglione', [0,0,4,0,0, 4,0,4,0,0], 'A quiet life under an alias imposes no clear harm on others.'],
-    ['The trap', [4,1,4,1,3, 4,1,4,3,3], 'Accepts capture and kills Rawlins. Danger during escape complicates the revenge motive.'],
+    ['Saving Donny', [4,4,0,4,0, 4,2,4,2,2], 'Rescues a coworker outside his vendetta. Immediate danger warrants intervention, not necessarily killing every attacker.'],
+    ['The trap', [4,1,4,1,3, 4,1,4,3,3], 'Scores the killing of Rawlins. The preceding hostage deal also serves the Liebermans.'],
     ['The carousel', [4,0,4,0,4, 4,0,4,0,4], 'Deliberately inflicts lasting disfigurement. Sparing Billy does not undo it.'],
   ],
   fisk: [

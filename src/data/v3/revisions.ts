@@ -6,6 +6,15 @@ type Scene = Pick<Moment, 'title' | 'when' | 'side' | 'impact' | 'setup' | 'choi
 // Only the v3 selection changes. New cards have no still until art is sourced.
 // Existing cards retain their original image indices, even after a swap.
 const additions: Record<string, { remove?: string; before: string; scene: Scene }> = {
+  frank: {
+    remove: 'The park', before: 'The trap',
+    scene: {
+      title: 'Saving Donny', when: 'Season 1, Ep. 1', source: 'The Punisher', side: 'face', impact: 4,
+      setup: 'Frank’s coworkers try to bury Donny alive in wet concrete at the construction site.',
+      choice: 'Frank kills the attackers with a sledgehammer and throws Donny a rope.',
+      q: 'Did saving Donny require killing everyone who attacked him?',
+    },
+  },
   snape: {
     before: 'Lily',
     scene: {
@@ -42,6 +51,10 @@ export function selectScenes(id: string, moments: Scene[]): Scene[] {
   const edit = additions[id];
   if (!edit) return moments;
   const selected = moments.filter(m => m.title !== edit.remove);
+  if (id === 'frank') {
+    const war = selected.find(m => m.title === 'The war')!;
+    war.setup = 'Frank survived the Central Park shooting that killed his family. The gangs he blames still walk free.';
+  }
   const i = selected.findIndex(m => m.title === edit.before);
   if (i < 0 || (edit.remove && selected.length === moments.length)) throw new Error('Stale edit for ' + id);
   selected.splice(i, 0, edit.scene);
