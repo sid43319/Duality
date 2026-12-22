@@ -10,6 +10,7 @@ export const UNIVERSES: Record<UniverseId, Universe> = {
   hp: { name: 'Harry Potter', sub: 'Books & films', color: '#1fb3a8', medium: 'Books & films', kind: 'Books' },
   sv: { name: 'Smallville', sub: 'Seasons 1–3 above all', color: '#3fae5a', medium: 'Live-action TV series', kind: 'TV' },
   cote: { name: 'Classroom of the Elite', sub: 'Anime & light novels', color: '#8b6cf0', medium: 'Anime & light novels', kind: 'Anime' },
+  xmen: { name: 'X-Men', sub: 'Original and revised timelines', color: '#9fb4c7', medium: 'Films', kind: 'Film' },
 };
 
 /** How the site refers to a character in a sentence, without a title: 'Prince Zuko' -> 'Zuko'. */

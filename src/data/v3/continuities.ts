@@ -5,7 +5,56 @@ import { summarize, type decision } from '../../modelV3';
 const both = ['book', 'film'];
 const book = ['book'];
 const film = ['film'];
+const original = ['original'];
+const revised = ['revised'];
+const shared = [...original, ...revised];
 const groups: Record<string, Record<string, string[]>> = {
+  magneto: {
+    'The coin': shared,
+    'Returning fire': shared,
+    'Rogue’s place': original,
+    'Turning Cerebro': original,
+    'Leaving Raven': original,
+    'A shot at Raven': revised,
+    'The stadium': revised,
+    'The camp': revised,
+    'The magnetic field': revised,
+    'Turning on Apocalypse': revised,
+  },
+  xavier: {
+    'A second place': shared,
+    'Holding Shaw': shared,
+    'Moira’s memories': shared,
+    'The barriers': original,
+    'A volunteer': original,
+    'Back to Cerebro': revised,
+    'Raven’s choice': revised,
+    'Behind the door': revised,
+    'Giving memories back': revised,
+  },
+  wolverine: {
+    'The well': shared,
+    'Walking away': original,
+    'A borrowed heartbeat': original,
+    'Leaving Stryker': original,
+    'Jean’s request': original,
+    'Send me': original,
+    'The shuttered school': revised,
+    'An open mind': revised,
+    'Against the metal': revised,
+  },
+  mystique: {
+    'Leaving Charles': shared,
+    'The assassination': original,
+    'Senator Kelly': original,
+    'A father’s voice': original,
+    'The cure dart': original,
+    'Getting them home': revised,
+    'The gun in Paris': revised,
+    'Lowering the gun': revised,
+    'Opening the cage': revised,
+    'Reaching Jean': revised,
+  },
   bruce: {
     "The gun": ["Nolan"],
     "The execution": ["Nolan"],

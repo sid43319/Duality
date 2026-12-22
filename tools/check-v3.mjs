@@ -101,7 +101,32 @@ try {
     complete[c.id] = profile;
   }
   assert.deepEqual(Object.keys(complete).sort(), Object.keys(batch).sort());
-  const { journeyCopy } = await server.ssrLoadModule('/src/data/v3/copy.ts');
+  const { journeyCopy, identityCopy } = await server.ssrLoadModule('/src/data/v3/copy.ts');
+  const displayName = p => identityCopy(p.summary, p.timeline).name;
+  assert.equal(displayName(complete.draco), 'Harm and hesitation');
+  assert.notEqual(displayName(complete.draco), displayName(complete.voldemort));
+  const branches = {
+    magneto: [[1,2,3,4,5], [1,2,6,7,8,9,10]],
+    xavier: [[1,2,3,4,5], [1,2,3,6,7,8,9]],
+    wolverine: [[1,2,3,4,5,6], [1,7,8,9]],
+    mystique: [[1,2,3,4,5], [1,6,7,8,9,10]],
+  };
+  for (const c of CHARACTERS.filter(c => c.universe === 'xmen')) {
+    const revised = profileV3(c, 'revised');
+    for (const [i, p] of [complete[c.id], revised].entries()) {
+      assert.deepEqual(Object.keys(p.byContinuity), [i ? 'revised' : 'original']);
+      assert.deepEqual(p.timeline.map(t => t.scene.still), branches[c.id][i]);
+      assert.ok(p.timeline.every(t => t.scene.source && c.moments[t.scene.still - 1].title === t.scene.title));
+      assert.ok(p.summary.identity && p.summary.journey);
+      assert.deepEqual(p.summary, summarize(p.timeline.map(t => t.reading)));
+      if (c.id === 'mystique') {
+        assert.equal(p.timeline.some(t => t.scene.title === 'The assassination'), i === 0);
+        assert.equal(p.timeline.some(t => t.scene.title === 'Lowering the gun'), i === 1);
+      }
+    }
+    checkSensitivity(revised, decision, summarize, stats);
+    console.log(c.id, 'revised', displayName(revised), revised.summary.journey.pattern);
+  }
   const pathName = p => journeyCopy(p.summary.journey.pattern, p.timeline.filter(t => t.reading.weight)).name;
   const euphy = complete.euphemia;
   const order = euphy.timeline.find(t => t.scene.title === 'The forced order');
@@ -132,9 +157,10 @@ try {
   assert.equal(complete.joker.byContinuity['Telltale villain'].journey, null);
   assert.equal(complete.joker.byContinuity['Telltale vigilante'].journey, null);
   assert.equal(Object.keys(complete.peter.byContinuity).length, 4);
-  for (const [id, rows] of Object.entries(batch)) {
+  for (const id of Object.keys(batch)) {
     const { moments } = CHARACTERS.find(c => c.id === id);
     const profile = complete[id];
+    const rows = profile.timeline.map(t => [t.scene.title]);
     const events = profile.timeline.map(t => t.reading);
     const { continuity, summary: result } = profile;
     if (Object.keys(profile.byContinuity).length > 1) assert.equal(result.journey, null);

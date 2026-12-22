@@ -41,6 +41,20 @@ export interface Web {
 }
 
 export const WEBS: Record<UniverseId, Web> = {
+  xmen: {
+    blurb: 'Charles offers mutants a home. Erik offers them an army. Raven and Logan make up their own minds.',
+    at: { xavier: [270, 310], magneto: [730, 310], mystique: [500, 110], wolverine: [500, 520] },
+    ties: [
+      { a: 'xavier', b: 'magneto', kind: 'rivals', label: 'a friend across the divide',
+        text: 'Charles helps Erik find a memory of his mother that brings him peace. On a Cuban beach they part over what to do with the men who fired on them.' },
+      { a: 'xavier', b: 'mystique', kind: 'family', label: 'grew up together',
+        text: 'Charles finds Raven stealing food in his kitchen and welcomes her into his home. Growing up together does not mean they agree about hiding her skin.' },
+      { a: 'mystique', b: 'magneto', kind: 'friends', label: 'blue and proud',
+        text: 'Erik encourages Raven to live openly in her blue skin. She joins him on the beach in Cuba.' },
+      { a: 'xavier', b: 'wolverine', kind: 'friends', label: 'a message across time',
+        text: 'Charles needs someone who can reach his younger self. Logan knows what his teacher once did for him and volunteers to return the favor.' },
+    ],
+  },
   cg: {
     blurb: 'A prince fighting his own empire, a friend trying to reform it and a princess who believes she can bring them together.',
     at: { lelouch: [290, 330], suzaku: [710, 330], kallen: [390, 110], shirley: [400, 530], euphemia: [680, 105] },

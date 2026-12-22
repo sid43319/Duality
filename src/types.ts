@@ -1,7 +1,7 @@
 /** A verdict from one school of moral philosophy: -2 condemned .. +2 vindicated. */
 export type Lens = -2 | -1 | 0 | 1 | 2;
 
-export type UniverseId = 'spider' | 'bat' | 'dd' | 'sw' | 'atla' | 'hp' | 'cg' | 'cote' | 'sv';
+export type UniverseId = 'spider' | 'bat' | 'dd' | 'sw' | 'atla' | 'hp' | 'cg' | 'cote' | 'sv' | 'xmen';
 
 export interface Universe {
   name: string;

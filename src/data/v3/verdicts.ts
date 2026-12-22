@@ -2,7 +2,18 @@
  * The closing verdict on each profile: 60 words at most, and every claim points to a decision
  * shown on the same page. tools/check-data.mjs checks that everyone has one.
  */
+export const REVISED: Record<string, string> = {
+  magneto: 'Erik spends years trying to make the world safe for mutants. In Cairo he nearly tears it apart. Turning his power against Apocalypse saves the people in front of him. The people in the cities he tore apart have no such second chance.',
+  xavier: 'Charles trusts Raven with the future of everyone on Earth. Two years later he still cannot trust Jean with the truth about her own father. Giving Moira her memories back shows he knows what he took.',
+  wolverine: 'At Nagasaki, Logan lets a stranger shelter behind his body. At the school, he lets Charles into the memories he usually keeps buried. For once the part of him that heals fastest is the part his friend needs least.',
+  mystique: 'In Paris someone has to stop Raven. In Washington she stops herself. The freedom Charles gives her there is the same freedom she fights for when she opens Kurt’s cage.',
+};
+
 export const VERDICTS: Record<string, string> = {
+  mystique: 'Raven takes a dart for Erik without a second thought. At Cerebro she can look like a father, speak to his son and turn that trust into a weapon against millions. Her loyalty has a boundary.',
+  wolverine: 'Logan walks away from a unit that hurts civilians. Years later he walks away from the man who could explain his past. This time he takes the children with him.',
+  xavier: 'Charles gives Raven a place where she can be herself. With Moira and Jean he sets the terms himself, down to what each woman gets to remember. His trust in Logan comes much more freely.',
+  magneto: 'Erik knows what it means to be used in an experiment. When his machine needs a life, he puts a frightened girl in his place. Even Raven gets left behind the moment she loses her powers.',
   katara: 'Katara uses bloodbending twice. The first time, her friends are about to die. The second, she wants answers from a man she thinks killed her mother. When she finds the right man, she lets him live and keeps the right to refuse him forgiveness.',
   grievous: 'A Jedi attacks in his own lair. Men in escape pods can do nothing to him. Grievous kills in both situations, but only one puts his life in immediate danger. On the Invisible Hand he takes the escape he denied those men.',
   euphemia: 'Euphemia puts her name between soldiers, her life between a bombardment and Suzaku, and her claim to the throne behind a compromise. Her plan still leaves Britannia in charge. The massacre is real. The command that made her order it was Lelouch’s.',

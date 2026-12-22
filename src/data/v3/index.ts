@@ -3,6 +3,7 @@ import { decision } from '../../modelV3';
 import { selectScenes } from './revisions';
 import { codeGeass, hostages } from './codeGeass';
 import { starWars } from './starWars';
+import { xmen } from './xmen';
 import { avatar } from './avatar';
 import { daredevil } from './daredevil';
 import { batman } from './batman';
@@ -15,6 +16,7 @@ import type { Scores } from './scores';
 import { memberships, summarizeTimelines } from './continuities';
 
 export const migrated: Record<Character['universe'], Scores> = {
+  xmen,
   cg: codeGeass, sw: starWars, atla: avatar, hp: harryPotter, dd: daredevil,
   bat: batman, spider: spiderMan, sv: smallville, cote: classroom,
 };
@@ -22,7 +24,8 @@ export const migrated: Record<Character['universe'], Scores> = {
 /** Scenes whose numbered picture shows something else, or that have none. No picture is better than a wrong one. */
 const WRONG_STILL = new Set(['The graveside', 'The hotel', 'The prison rig', 'Facing Yon Rha']);
 
-export function profileV3(character: Character) {
+export type XTimeline = 'original' | 'revised';
+export function profileV3(character: Character, branch: XTimeline = 'original') {
   const { universe, id } = character;
   const scores = migrated[universe];
   const rows = scores[id];
@@ -54,5 +57,9 @@ export function profileV3(character: Character) {
     if (scene.title !== title || !note.trim()) throw new Error(id + ' mismatched scene: ' + title);
     return { scene, ratings, note, continuities: memberships(id, title, universe), reading: decision(ratings, scene.impact) };
   });
-  return { timeline, ...summarizeTimelines(timeline) };
+  // Filter before scoring. Still numbers always refer to the full editorial list.
+  const selected = universe === 'xmen'
+    ? timeline.filter(t => t.continuities.includes(branch)).map(t => ({ ...t, continuities: [branch] }))
+    : timeline;
+  return { timeline: selected, ...summarizeTimelines(selected) };
 }
