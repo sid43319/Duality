@@ -6,6 +6,15 @@ type Scene = Pick<Moment, 'title' | 'when' | 'side' | 'impact' | 'setup' | 'choi
 // Only the v3 selection changes. New cards use stills numbered after the original moments, or none.
 // Existing cards retain their original image indices, even after a swap.
 const additions: Record<string, { remove?: string; before: string; scene: Scene }> = {
+  euphemia: {
+    before: 'The special zone',
+    scene: {
+      title: 'Keeping Zero’s secret', when: 'Stage 19', source: 'Code Geass', side: 'mask', impact: 3, still: 9,
+      setup: 'On Kamine Island, Euphemia confirms that Zero is her brother Lelouch. She knows Zero killed their half-brother Clovis.',
+      choice: 'She keeps his identity from the authorities, protecting her brother while he continues to lead the rebellion.',
+      q: 'What does a sister owe the people her brother fights?',
+    },
+  },
   maul: {
     before: 'The offered blade',
     scene: {

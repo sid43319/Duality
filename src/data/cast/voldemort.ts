@@ -40,5 +40,9 @@ export const voldemort: Character = {
       'Voldemort believes Snape commands the Elder Wand because Snape killed Dumbledore. He wants the wand’s full allegiance.',
       'He orders Nagini to kill Snape, who has given him no reason to suspect betrayal.',
       'What does loyalty buy when power is the only currency?', 'Deathly Hallows (book)'),
+    m('One last offer', 'Deathly Hallows, ch. 36', 'mask', [100,0,85,0,5], [-2,-2,-2],
+      'In the Great Hall, Harry offers Voldemort a chance to feel remorse and explains why the Elder Wand will not obey him.',
+      'Voldemort rejects the offer and casts the Killing Curse at Harry. It rebounds and kills him.',
+      'What would it cost him to admit he was wrong?', 'Deathly Hallows (book)'),
   ],
 };

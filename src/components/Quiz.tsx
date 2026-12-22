@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
 import { SCENARIOS, type QuizOption } from '../data/quiz';
-import { list } from '../data/v3/copy';
+import { identityCopy, list } from '../data/v3/copy';
 import { HISTORIES, worldOf } from '../data/v3/histories';
 import { opening, signatureScene, stillUrl } from '../lib/art';
 import { costlyProtection, cruelty, decision, summarize } from '../modelV3';
@@ -185,7 +185,7 @@ function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; 
         <p>Your closest match, from {worldOf(closest).name}</p>
         <h2>{twin.face}</h2>
         <p className="quiz-ask">{why}</p>
-        <p>{HISTORIES[closest].summary.identity.label === identity.label ? twin.intro : `Their own identity: ${HISTORIES[closest].summary.identity.label}. ${twin.intro}`}</p>
+        <p>{HISTORIES[closest].summary.identity.label === identity.label ? twin.intro : `Their own identity: ${identityCopy(HISTORIES[closest].summary, HISTORIES[closest].timeline).name}. ${twin.intro}`}</p>
         <div className="quiz-row">
           <a className="quiz-go" href={'#/' + closest}>Read {firstName(twin)}’s story →</a>
           <button className="quiz-link" onClick={restart}>Take it again</button>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
 import { HISTORIES, mainTelling, stepsIn, tellings, worldOf } from '../data/v3/histories';
-import { IDENTITY, journeyCopy, telling } from '../data/v3/copy';
+import { identityCopy, journeyCopy, telling } from '../data/v3/copy';
 import { opening, stillUrl } from '../lib/art';
 import { MoralMap } from './MoralMap';
 
@@ -34,6 +34,7 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
   const cast = useMemo(() => CHARACTERS.filter(c => !only || c.universe === only), [only]);
   const ids = useMemo(() => cast.map(c => c.id), [cast]);
   const { summary, byContinuity } = HISTORIES[id];
+  const wording = identityCopy(summary, HISTORIES[id].timeline);
   const versions = tellings(id);
   // Films, shows, books and games are separate stories, so a walk always follows one of them.
   const told = version || mainTelling(id) || versions[0] || '';
@@ -85,8 +86,8 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
               {cast.map(c => <option key={c.id} value={c.id}>{c.face}</option>)}
             </select>
             <p>{BY_ID[id].intro}</p>
-            <p className="label" aria-live="polite">{summary.identity.label}</p>
-            <p className="ask">{IDENTITY[summary.identity.label]}</p>
+            <p className="label" aria-live="polite">{wording.name}</p>
+            <p className="ask">{wording.line}</p>
             {versions.length > 1 && <label>Follow them in <select value={told} onChange={e => setVersion(e.target.value)}>
               {versions.map(v => <option key={v} value={v}>{telling(v)}</option>)}
             </select></label>}

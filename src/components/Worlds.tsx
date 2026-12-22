@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
 import { TIE_KINDS, WEBS, type Tie } from '../data/webs';
 import { HISTORIES } from '../data/v3/histories';
+import { identityCopy } from '../data/v3/copy';
 import { backdropUrl, faceUrl, opening } from '../lib/art';
 import type { UniverseId } from '../types';
 import { Atlas } from './Atlas';
@@ -109,7 +110,7 @@ export function World({ u }: { u: UniverseId }) {
       {cast.map(c => <a key={c.id} href={'#/' + c.id}>
         <span className="halves">{opening(c.id).map(({ src, focus }) => <img key={src} src={src} alt="" loading="lazy" style={{ objectPosition: focus }} />)}</span>
         <b>{c.face}</b>
-        <span className="label">{HISTORIES[c.id].summary.identity.label}</span>
+        <span className="label">{identityCopy(HISTORIES[c.id].summary, HISTORIES[c.id].timeline).name}</span>
         <span className="ask">{c.question}</span>
       </a>)}
     </section>

@@ -1,5 +1,23 @@
 /** Plain-English wording for the v3 results. Labels come from src/modelV3.ts; nothing here changes a score. */
-import type { Step } from './histories';
+import type { Step, Summary } from './histories';
+
+/** Describe later restraint only when it appears in the same sequence as the harm. */
+export function identityCopy(summary: Summary, steps: Step[]) {
+  const label = summary.identity?.label;
+  if (!label) return { name: 'Too little evidence', line: 'This story has fewer than three choices to judge.' };
+  if (label === 'instrumental harm') {
+    if (summary.journey?.pattern === 'persistently dark') {
+      return { name: 'Ruthless methods', line: 'Again and again they use other people’s lives to get their way.' };
+    }
+    const active = steps.filter(t => t.reading.weight);
+    const firstHarm = active.findIndex(t => t.reading.x >= 75 && t.reading.culpability > 25);
+    if (summary.journey?.pattern === 'mixed' && firstHarm >= 0 &&
+        active.slice(firstHarm + 1).filter(t => t.reading.x <= 25 && t.reading.light >= 65).length >= 2) {
+      return { name: 'Harm and hesitation', line: 'They put others in danger to get what they want. Later, more than once, they stop short of doing harm.' };
+    }
+  }
+  return { name: label, line: IDENTITY[label] };
+}
 
 export const IDENTITY: Record<string, string> = {
   'deliberate cruelty': 'Their worst choices were made to hurt. The suffering was part of the point.',

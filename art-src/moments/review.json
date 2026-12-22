@@ -1,0 +1,39 @@
+[
+  {
+    "file": "moments/voldemort-9.webp",
+    "wiki": "harrypotter.fandom.com",
+    "source": "https://static.wikia.nocookie.net/harrypotter/images/6/6f/Voldemort_final_duel.jpg",
+    "page": "https://harrypotter.fandom.com/wiki/File:Voldemort_final_duel.jpg",
+    "shows": "Voldemort in the final duel",
+    "match": "close",
+    "size": [
+      1362,
+      568
+    ]
+  },
+  {
+    "file": "moments/euphemia-9.webp",
+    "wiki": "codegeass.fandom.com",
+    "source": "https://static.wikia.nocookie.net/codegeass/images/1/16/Code_Geass_Screenshot_0254.jpg",
+    "page": "https://codegeass.fandom.com/wiki/File:Code_Geass_Screenshot_0254.jpg",
+    "shows": "Euphemia on Kamine Island, wearing Zero's cape",
+    "match": "exact",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "file": "backdrops/xmen.webp",
+    "wiki": "xmenmovies.fandom.com",
+    "source": "https://static.wikia.nocookie.net/xmenmovies/images/a/a8/X-Men-First-Class-081.jpg",
+    "page": "https://xmenmovies.fandom.com/wiki/File:X-Men-First-Class-081.jpg",
+    "shows": "Xavier's mansion, First Class",
+    "match": "film frame",
+    "size": [
+      1920,
+      864
+    ],
+    "crop": "0,0.02,1,0.82"
+  }
+]

@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
-import { IDENTITY } from '../data/v3/copy';
+import { identityCopy } from '../data/v3/copy';
 import { HISTORIES, stepsIn, worldOf } from '../data/v3/histories';
 import { faceUrl, signatureScene } from '../lib/art';
 import { decision, type Ratings } from '../modelV3';
@@ -129,8 +129,8 @@ export function Method() {
         <h2 id="kinds-title">Habits make an identity</h2>
         <p>We look at why someone acts at their worst, and what they keep doing. One kind scene cannot excuse a cruel one. How the story ends does not change the answer.</p>
       </div>
-      <ul>{PEOPLE.map(id => { const { label } = HISTORIES[id].summary.identity; return <li key={id} style={face(id)}>
-        <a href={'#/' + id}><img src={faceUrl(id)} alt="" loading="lazy" /><small>{BY_ID[id].face}</small><b>{label}</b><span>{IDENTITY[label]}</span></a>
+      <ul>{PEOPLE.map(id => { const { name, line } = identityCopy(HISTORIES[id].summary, HISTORIES[id].timeline); return <li key={id} style={face(id)}>
+        <a href={'#/' + id}><img src={faceUrl(id)} alt="" loading="lazy" /><small>{BY_ID[id].face}</small><b>{name}</b><span>{line}</span></a>
       </li>; })}</ul>
     </section>
 

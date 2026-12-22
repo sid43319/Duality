@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const draco: Character = {
-  id: 'draco', face: 'Draco Malfoy', mask: 'The reluctant killer', universe: 'hp',
+  id: 'draco', face: 'Draco Malfoy', mask: 'The frightened heir', universe: 'hp',
   intro: 'Draco grows up believing his family name makes him superior. When Voldemort threatens his family, the boy who enjoyed humiliating classmates discovers what obedience can cost.',
   question: 'Where does fear stop being an excuse?',
   wound: 'He wants his father’s approval long before he has to fear for his life.',

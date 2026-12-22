@@ -13,6 +13,8 @@ export const harryPotter: Scores = {
     ['The slur', [1,0,3,0,3, 4,0,4,0,1], 'Uses prejudice to humiliate a peer and defend his status.'],
     ['Potter Stinks', [1,0,3,0,3, 4,0,4,0,1], 'Turns a rival’s isolation into public entertainment.'],
     ['On the train', [2,0,3,0,3, 4,0,4,0,3], 'Retaliates against a defenseless spy after the threat has passed.'],
+    // The assignment is coerced. The three ratings concern Draco's control over
+    // the methods he devises. Fear alone does not establish impaired control.
     ['The necklace', [3,0,3,2,0, 4,1,3,0,4], 'Family and survival matter. Coercion constrains his options but he still chooses the method and exposes bystanders.'],
     ['Poisoned mead', [3,0,3,2,0, 4,1,4,0,4], 'A second indirect attempt after the first has already demonstrated the danger to others.'],
     ['The cabinet', [3,0,3,2,0, 4,1,3,0,3], 'Enables an armed incursion under credible threats without attributing every attacker’s act to him.'],
@@ -29,6 +31,7 @@ export const harryPotter: Scores = {
     ['The spare', [4,0,4,0,0, 4,0,4,0,4], 'Disposes of an unwanted witness through an agent.'],
     ['An audience', [3,0,3,0,4, 4,0,4,0,4], 'Deliberate suffering and humiliation help reassert dominance.'],
     ['The Elder Wand', [4,0,4,0,0, 4,0,4,0,4], 'Kills someone he considers loyal for the supposed allegiance of a wand.'],
+    ['One last offer', [1,0,4,0,1, 4,0,4,0,4], 'A deliberate attempt on Harry’s life. The fatal rebound harms the caster. Refusing remorse alone is not the offense.'],
   ],
   snape: [
     ['The Death Eater', [2,0,4,0,0, 4,0,3,1,2], 'Voluntarily joins a violent movement. No specific killing inferred.'],

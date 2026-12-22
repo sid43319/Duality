@@ -69,6 +69,7 @@ These images are screenshots and stills from the community wikis named below (im
 | spider.webp | Rockefeller Center plaza in New York, The Spectacular Spider-Man | marvelanimated.fandom.com | Rockefeller_Center_SSM.jpg |
 | sv.webp | Kent family barn at sunset | smallville.fandom.com | The_Barn.jpg |
 | sw.webp | Coruscant skyline with smoke rising from the Jedi Temple, Episode III | starwars.fandom.com | Burning_of_the_Temple.png |
+| xmen.webp | Xavier's mansion, First Class | xmenmovies.fandom.com | X-Men-First-Class-081.jpg |
 
 ### Moment stills
 
@@ -217,6 +218,7 @@ These images are screenshots and stills from the community wikis named below (im
 | euphemia-6.webp | The school festival, just before the announcement | codegeass.fandom.com | Declaration_at_the_School_Festival_-_Episode_Shot_2.png |
 | euphemia-7.webp | Euphemia faces the crowd at the ceremony, before her talk with Zero | codegeass.fandom.com | Mass_killing.jpg |
 | euphemia-8.webp | The Geass takes hold of Euphemia | codegeass.fandom.com | Lelouch_Command_-_Episode_22_-_Kill_Japanese.jpg |
+| euphemia-9.webp | Euphemia on Kamine Island, wearing Zero's cape | codegeass.fandom.com | Code_Geass_Screenshot_0254.jpg |
 
 #### fisk
 
@@ -599,6 +601,7 @@ These images are screenshots and stills from the community wikis named below (im
 | voldemort-6.webp | The curse strikes Cedric | harrypotter.fandom.com | Cedric_Diggory's_death.JPG |
 | voldemort-7.webp | Voldemort duels Harry in the graveyard, moments later | harrypotter.fandom.com | Lord_Voldemort_Goblet_of_Fire.jpg |
 | voldemort-8.webp | Nagini attacks Snape, official Wizarding World art | harrypotter.fandom.com | B7C32M1_Nagini's_attack_on_Snape.png |
+| voldemort-9.webp | Voldemort in the final duel | harrypotter.fandom.com | Voldemort_final_duel.jpg |
 
 #### yoda
 

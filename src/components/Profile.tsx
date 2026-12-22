@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
-import { IDENTITY, journeyCopy, list, telling } from '../data/v3/copy';
+import { identityCopy, journeyCopy, list, telling } from '../data/v3/copy';
 import { HISTORIES, kindred, mainTelling, stepsIn, tellings, worldOf, type Step } from '../data/v3/histories';
 import { VERDICTS } from '../data/v3/verdicts';
 import { WEBS } from '../data/webs';
@@ -56,19 +56,20 @@ function Decision({ id, step }: { id: string; step: Step }) {
 
 /** Runs of decisions made by the same self share one background. */
 function bands(steps: Step[]) {
-  const out: { side: 'face' | 'mask'; steps: Step[] }[] = [];
+  const out: { side: 'face' | 'mask'; context: boolean; steps: Step[] }[] = [];
   for (const step of steps) {
     const last = out[out.length - 1];
-    if (last?.side === step.scene.side) last.steps.push(step);
-    else out.push({ side: step.scene.side, steps: [step] });
+    const context = !step.reading.weight;
+    if (last?.side === step.scene.side && last.context === context) last.steps.push(step);
+    else out.push({ side: step.scene.side, context, steps: [step] });
   }
   return out;
 }
 
 function Story({ id, steps }: { id: string; steps: Step[] }) {
-  return <>{bands(steps).map(({ side, steps }) =>
+  return <>{bands(steps).map(({ side, steps, context }) =>
     <section key={steps[0].scene.title} className={'band ' + side}>
-      <h2 className="band-side"><span>{side === 'face' ? 'The self they show' : 'The self they hide'}</span></h2>
+      <h2 className="band-side"><span>{context ? 'Beyond their control' : side === 'face' ? 'The self they show' : 'The self they hide'}</span></h2>
       {steps.map(step => <Decision key={step.scene.title} id={id} step={step} />)}
     </section>)}</>;
 }
@@ -130,6 +131,7 @@ export function Profile({ id }: { id: string }) {
   const steps = useMemo(() => stepsIn(id, version), [id, version]);
   const { summary } = history;
   const { identity } = summary;
+  const wording = identityCopy(summary, history.timeline);
   // A path needs one continuous story, so tellings are never joined into one line.
   const traced = version || mainTelling(id);
   const journey = traced || !versions.length ? (history.byContinuity[traced] ?? summary).journey : null;
@@ -177,8 +179,8 @@ export function Profile({ id }: { id: string }) {
 
     <section className="identity" aria-labelledby="identity-title">
       <p>Moral identity</p>
-      <h2 id="identity-title">{identity.label}</h2>
-      <p className="ask">{IDENTITY[identity.label]}</p>
+      <h2 id="identity-title">{wording.name}</h2>
+      <p className="ask">{wording.line}</p>
       <p className="basis">Read from {history.timeline.filter(t => t.reading.weight).length} decisions{versions.length > 1 && ` across ${versions.length} tellings`}.
         {identity.traits.length > 0 && ` Across them, ${firstName(c)} ${list(identity.traits)}.`}
         {identity.provisional && ' This is a close call. Leave out one or two of these decisions and the label could change.'}
