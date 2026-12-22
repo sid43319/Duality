@@ -41,9 +41,9 @@ const QUARTERS = [
   { name: 'Predators', line: 'Real harm, for themselves', right: true, top: false },
 ];
 
-// Faces stay below T, so the names of the top quarters are never covered. On phones they stay above the bottom names too.
-const WIDE = { W: 1600, H: 900, L: 96, R: 1540, T: 94, B: 824, r: 32, gap: 10 };
-const TALL = { W: 1000, H: 1360, L: 86, R: 968, T: 112, B: 1186, r: 39, gap: 8 };
+// Faces stay between T and B. The names of the quarters sit outside that band, so nobody covers them.
+const WIDE = { W: 1600, H: 900, L: 96, R: 1540, T: 94, B: 774, r: 32, gap: 10 };
+const TALL = { W: 1000, H: 1360, L: 86, R: 968, T: 122, B: 1172, r: 39, gap: 8 };
 
 type Props = {
   ids: string[]; selected: string | null; compact?: boolean; onPick: (id: string) => void;
@@ -66,12 +66,18 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
   }, [ids, compact]);
   const place = ({ x, y }: Point) => ({ left: (x / g.W) * 100 + '%', top: (y / g.H) * 100 + '%' });
   const midX = X(50), midY = Y(50);
-  const walked = trail?.length ? trail.map(p => ({ x: X(p.x), y: Y(p.y) })) : null;
+  // The chosen face is drawn larger, so the most extreme places stop short of the edge by its full size.
+  const big = g.r * 1.3 + 8;
+  const within = (p: Point) => ({
+    x: Math.max(g.L + big, Math.min(g.R - big, X(p.x))),
+    y: Math.max(g.T + big, Math.min(g.B - big, Y(p.y))),
+  });
+  const walked = trail?.length ? trail.map(within) : null;
   const edge = compact ? 26 : 34;
-  const low = g.H - (compact ? 44 : 34);
+  const low = g.H - (compact ? 44 : 20);
 
   return <div className={'moral-map' + (compact ? ' tall' : '') + (walked ? ' walking' : '')}
-    style={{ aspectRatio: `${g.W} / ${g.H}`, '--size': (200 * g.r) / g.W + 'cqw' } as CSSProperties}>
+    style={{ aspectRatio: `${g.W} / ${g.H}`, '--size': (200 * g.r) / g.W + 'cqw', '--rim': (100 * (edge + 14)) / g.W + 'cqw' } as CSSProperties}>
     <svg viewBox={`0 0 ${g.W} ${g.H}`} aria-hidden="true">
       <rect width={midX} height={g.H} fill="#ece6dc" />
       <rect x={midX} width={g.W - midX} height={g.H} fill="#0d0d11" />
@@ -83,8 +89,8 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
         const inner = q.right !== q.top;
         const x = inner ? midX + (q.right ? 26 : -26) : q.right ? g.R : g.L;
         return <g key={q.name} className="quarter" fill={q.right ? '#ece6dc' : '#08080b'} textAnchor={q.right !== inner ? 'end' : 'start'}>
-          <text x={x} y={q.top ? (compact ? 58 : 48) : g.B + (compact ? 56 : -24)}>{q.name}</text>
-          <text className="line" x={x} y={q.top ? (compact ? 92 : 74) : g.B + (compact ? 90 : 2)}>{q.line}</text>
+          <text x={x} y={q.top ? (compact ? 58 : 48) : g.B + (compact ? 70 : 54)}>{q.name}</text>
+          <text className="line" x={x} y={q.top ? (compact ? 92 : 74) : g.B + (compact ? 104 : 78)}>{q.line}</text>
         </g>;
       })}
       <g className="scale" fill="#08080b">
@@ -105,12 +111,12 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
     <ul>{ids.map(id => {
       const c = BY_ID[id], on = id === selected;
       const at = on && walked ? walked[walked.length - 1] : layout[id];
-      return <li key={id} className={(on ? 'on' : '') + (at.y > g.H * .8 ? ' above' : '')}
+      return <li key={id} className={(on ? 'on' : '') + (at.y > g.B - (compact ? 190 : 130) ? ' above' : '')}
         style={{ ...place(at), '--map-x': (100 * at.x / g.W) + 'cqw', '--c': UNIVERSES[c.universe].color } as CSSProperties}>
         <button aria-pressed={on} onClick={() => onPick(id)}><img src={faceUrl(id)} alt="" loading="lazy" draggable={false} /><span>{c.face}</span></button>
       </li>;
     })}
-      {you && <li className="you" style={place({ x: X(you.x), y: Y(you.y) })}><b>You</b></li>}
+      {you && <li className="you" style={place(within(you))}><b>You</b></li>}
     </ul>
   </div>;
 }

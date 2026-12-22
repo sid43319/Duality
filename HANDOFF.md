@@ -9,7 +9,7 @@ All 50 characters have artwork. Nothing pushed. No rating, score or formula chan
 - **Close, not exact.** `magneto-3`, `xavier-4` (Jean is an adult, the text is her childhood), `xavier-5` (Logan is sent back, Charles is out of frame), `wolverine-1`, `wolverine-9` (Erik already holds Logan), `mystique-4`, `mystique-7` and `mystique-9`. What each shows is in `art-src/moments/xmen.json`. `magneto-1` and `xavier-2` share a picture, as do `magneto-5` and `mystique-5`.
 - **Three facts corrected.** "Returning fire": Erik stops because a bullet he deflects hits Charles. "Opening the cage": Raven gets Kurt out of the fight club and to America, so the verdict no longer says she opens his cage. "The well": Logan shields Yashida with his own body. The ratings still fit. Please confirm.
 - **Relationship captions.** The site puts a first name in front of each one, so the X-Men captions now read as sentences.
-- **Map.** Faces covered "Guardians" and, on phones, "Predators". The top names now sit above the faces at every size, and the bottom names sit below them on phones. Positions are otherwise the same.
+- **Map.** Every quarter name now sits outside the band where faces can stand, at every size. This includes the larger face and its name tag during walkthroughs. Extreme choices stop just short of the edge. All 358 walkthrough steps, and the revised X-Men ones, were measured at 1440, 1024 and 375 with no overlap.
 - **Also changed.** `euphemia-9` is cropped tighter to her face and collar. `voldemort-9` and the X-Men mansion went through the image tool, so they match the others in size.
 - **Known quirk.** `tools/stills.py` re-encodes `public/backdrops/cg.webp` on every run. Restore it with git afterwards.
 
