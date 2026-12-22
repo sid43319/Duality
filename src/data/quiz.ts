@@ -4,6 +4,9 @@ import type { Ratings } from '../modelV3';
  * The test: you stand where a character stood and choose. One option is what they actually did.
  * Its v3 ratings come from their own decision, matched by title. The other two are roads not taken,
  * rated on the same scale (see SCORING.md) as the likely result of that choice.
+ * State a consequential motive in the option itself. A violent method is already
+ * scored as harm. Only score malice when suffering is part of the stated aim.
+ * Compare alternatives at the same instant, including any impaired agency.
  */
 
 export interface QuizOption {
@@ -34,8 +37,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'After weeks of nightmares you find your mother in a Tusken camp, tied up and beaten. She says your name and dies in your arms. The camp is asleep around you.',
     canon: { text: 'Kill everyone in the camp.', cost: 'Everyone in the camp pays for what some of them did, children included.' },
     alts: [
-      { text: 'Carry her out before anyone wakes.', cost: 'Nobody else dies tonight. The people who did this walk free.', ratings: [0,0,2,1,0, 4,0,4,1,0] },
-      { text: 'Kill the warriors who took her.', cost: 'The children live. You still killed for revenge.', ratings: [4,0,4,1,3, 4,0,4,1,4] },
+      { text: 'Carry her out before anyone wakes.', cost: 'Nobody else dies tonight. The people who did this walk free.', ratings: [0,0,2,1,0, 4,0,4,0,0] },
+      { text: 'Kill her captors to make them suffer for what they did.', cost: 'You spare the rest of the camp. You kill her captors without a trial.', ratings: [4,0,4,0,3, 4,0,4,0,4] },
     ],
   },
   {
@@ -52,8 +55,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'The Joker lies beaten at your feet, still laughing. You have locked him up more times than you can count. Every time he gets out, people die. Nobody is watching.',
     canon: { text: 'Send him back to Arkham.', cost: 'You keep your rule. If he gets out again, someone else pays for it.' },
     alts: [
-      { text: 'End it here, for good.', cost: 'He never hurts anyone again. You killed a helpless man to be sure of it.', ratings: [4,4,1,4,1, 4,1,4,2,4] },
-      { text: 'Walk away and hang up the cowl.', cost: 'You get your life back. His next victims have nobody coming.', ratings: [1,0,4,0,0, 4,0,3,1,0] },
+      { text: 'Kill him so he can never hurt anyone again.', cost: 'You prevent another escape by killing a helpless prisoner. You break your rule.', ratings: [4,3,1,4,0, 4,1,4,2,4] },
+      { text: 'Leave him there and hang up the cowl for good.', cost: 'You get your life back. A dangerous man is still free.', ratings: [2,0,4,0,0, 4,0,3,1,0] },
     ],
   },
   {
@@ -61,8 +64,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'Wilson Fisk bought your city and had people killed to keep it. Now he lies beaten in the street in front of you. He has money, lawyers and judges, and he may walk free.',
     canon: { text: 'Leave him for the police.', cost: 'You trust a system he has bought before. If it fails, the city pays.' },
     alts: [
-      { text: 'Kill him while you can.', cost: 'The city is rid of him. You become the thing you confess to.', ratings: [4,4,1,4,2, 4,1,4,3,4] },
-      { text: 'Make sure he never walks again.', cost: 'He cannot come back the same. You crippled a man who had already lost.', ratings: [4,1,2,3,2, 4,0,4,1,4] },
+      { text: 'Kill Fisk to stop him ordering more murders.', cost: 'You end his command by killing a beaten man. You break your vow against killing.', ratings: [4,3,1,4,0, 4,1,4,2,4] },
+      { text: 'Break his spine so he suffers like his victims.', cost: 'You permanently injure a beaten man. He can still give orders.', ratings: [4,0,2,0,3, 4,0,4,0,4] },
     ],
   },
   {
@@ -70,8 +73,8 @@ export const SCENARIOS: Scenario[] = [
     you: "You made yourself emperor, and the most hated man alive, on purpose. Every nation now hates one person instead of each other. Your best friend waits in the crowd in Zero's mask.",
     canon: { text: 'Let him kill you in front of the world.', cost: 'The hatred dies with you. Your sister has to watch it happen.' },
     alts: [
-      { text: 'Keep the throne and enforce the peace.', cost: 'There is peace. Nobody alive gets a say in it.', ratings: [3,2,2,2,0, 4,0,4,1,4] },
-      { text: 'Give up power and vanish with your sister.', cost: 'You both live. The hatred you gathered has nowhere to go.', ratings: [1,1,2,2,0, 4,0,3,2,0] },
+      { text: 'Keep the throne and impose peace by force.', cost: 'The fighting stops for now. Nobody gets a say in how you rule.', ratings: [3,2,2,3,0, 4,0,4,1,4] },
+      { text: 'Give up power and vanish with your sister.', cost: 'You both live. The hatred you gathered has nowhere to go.', ratings: [1,1,3,2,0, 4,0,3,1,0] },
     ],
   },
   {
@@ -79,8 +82,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'A black suit has made you stronger and meaner. You have just learned that Flint Marko shot your Uncle Ben. Now you have him cornered in the subway tunnels, and he is losing.',
     canon: { text: 'Wash him into the sewers and let him die.', cost: 'You tried to kill a beaten man. It does not bring your uncle back.' },
     alts: [
-      { text: 'Beat him and hand him to the police.', cost: 'He answers to a court. You never get the payback you came for.', ratings: [2,2,2,3,1, 4,1,4,0,0] },
-      { text: 'Tear off the suit and let him run.', cost: 'You stay yourself. The man who shot your uncle is free tonight.', ratings: [1,0,1,2,0, 4,0,3,2,0] },
+      { text: 'Restrain him and hand him to the police.', cost: 'He faces a court. You give up the revenge you came for.', ratings: [1,2,1,3,0, 3,2,4,0,0] },
+      { text: 'Tear off the suit before you hurt him, even if he escapes.', cost: 'You give up the suit’s power. The man who shot your uncle is free tonight.', ratings: [1,1,1,3,0, 3,1,3,2,0] },
     ],
   },
   {
@@ -88,7 +91,7 @@ export const SCENARIOS: Scenario[] = [
     you: 'Dumbledore is already dying of a curse. He made you promise to kill him when the time came, to spare Draco and keep your cover. Now he says your name. The Death Eaters are watching.',
     canon: { text: 'Keep the promise and kill him.', cost: 'He gets the death he asked for. Everyone who trusted you calls you a murderer.' },
     alts: [
-      { text: 'Refuse, and get Draco out.', cost: 'Your cover is gone, along with everyone it could have protected.', ratings: [1,2,1,4,0, 4,2,4,4,0] },
+      { text: 'Refuse, and get Draco out.', cost: 'You save Draco from this fight. You lose your cover and risk your life.', ratings: [1,3,1,4,0, 4,2,4,4,0] },
       { text: 'Stand back and let the others do it.', cost: 'Your hands stay clean. The dying man you made a promise to gets no mercy.', ratings: [3,0,3,1,0, 4,1,4,0,2] },
     ],
   },
@@ -97,8 +100,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'Karuizawa rules your class, but you have learned she was once bullied without mercy. If it starts again she will break, and she will cling to whoever saves her. You could use someone like that.',
     canon: { text: 'Arrange for it to happen, then save her.', cost: 'You gain a loyal ally. She pays for it by living through it again.' },
     alts: [
-      { text: 'Warn her quietly and help her.', cost: 'She is safer, and she owes you nothing.', ratings: [0,3,0,3,0, 4,0,3,1,0] },
-      { text: 'Stay out of it.', cost: 'You did nothing to her. You also knew, and said nothing.', ratings: [1,0,2,0,0, 4,0,3,0,0] },
+      { text: 'Offer her help privately, with no strings attached.', cost: 'She has someone to turn to. You give up a chance to gain an ally.', ratings: [0,2,0,3,0, 4,0,3,0,0] },
+      { text: 'Leave her alone and keep her past private.', cost: 'Her secret stays safe. She has no idea you could help.', ratings: [0,0,1,1,0, 4,0,3,0,0] },
     ],
   },
   {
@@ -106,8 +109,8 @@ export const SCENARIOS: Scenario[] = [
     you: 'Your brother has slaughtered the Jedi and choked his own wife. You have beaten him. He lies burning beside a river of lava, screaming that he hates you.',
     canon: { text: 'Leave him there and walk away.', cost: 'You cannot bring yourself to kill him. He is left to burn alive.' },
     alts: [
-      { text: 'End his suffering.', cost: 'It is over quickly. You killed your brother with your own hands.', ratings: [4,1,0,4,0, 4,2,4,3,2] },
-      { text: 'Drag him out to stand trial.', cost: 'He lives, and he hates you. Anything he does next is partly on you.', ratings: [1,2,1,4,0, 4,1,4,3,1] },
+      { text: 'End his suffering.', cost: 'It is over quickly. You killed your brother without knowing whether he wanted to live.', ratings: [4,1,0,4,0, 4,2,4,2,3] },
+      { text: 'Pull him from the fire and take him into custody.', cost: 'You risk the flames to save his life. You still have to keep him contained.', ratings: [0,4,1,4,0, 4,1,4,3,0] },
     ],
   },
   {
@@ -125,12 +128,12 @@ export const SCENARIOS: Scenario[] = [
     canon: { text: 'Walk away and leave him to them.', cost: 'You survive. The person you followed faces the guns alone.' },
     alts: [
       { text: 'Stay between him and the guns.', cost: 'You may die for someone who still will not tell you the truth.', ratings: [0,3,1,4,0, 4,0,4,4,0] },
-      { text: 'Turn your own gun on him.', cost: 'The people he lied to get their revenge. He gets no chance to explain.', ratings: [3,0,2,2,2, 4,0,4,0,3] },
+      { text: 'Aim your gun at him to force an explanation.', cost: 'You threaten someone who trusted you. The others could fire before he answers.', ratings: [2,0,2,1,0, 4,0,4,0,3] },
     ],
   },
   {
     id: 'gwen', moment: 'The graveside', art: [5, 5],
-    you: "At Norman Osborn's funeral, Harry says you are the only thing keeping him off the drug. He saw your messages asking to talk. Peter, who you have just admitted you love, is a few feet away.",
+    you: "At his father’s funeral, Harry says you are the only thing keeping him off the drug. He got your messages. You planned to end things with him. Peter, the person you love, is nearby.",
     canon: { text: "Say it was nothing and take Harry's hand.", cost: 'Harry has someone to lean on. You and Peter pay for a lie.' },
     alts: [
       { text: 'Tell Harry the truth and go to Peter.', cost: "You are honest at last. Harry hears it at his father's funeral.", ratings: [1,0,3,1,0, 4,0,3,0,0] },

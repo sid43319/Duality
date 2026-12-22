@@ -23,6 +23,7 @@ try {
   const signature = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/signature.json'), 'utf8'));
   const { VERDICTS } = await server.ssrLoadModule('/src/data/v3/verdicts.ts');
   const { SCENARIOS } = await server.ssrLoadModule('/src/data/quiz.ts');
+  const { decision, summarize } = await server.ssrLoadModule('/src/modelV3.ts');
   const castFiles = fs.readdirSync(path.join(ROOT, 'src/data/cast')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3));
   const ids = new Set();
 
@@ -88,10 +89,30 @@ try {
     }
   }
 
+  const rounds = [];
   for (const s of SCENARIOS) {
     const c = CHARACTERS.find((x) => x.id === s.id);
-    if (!c) errors.push(`quiz: scene for unknown character '${s.id}'`);
-    else if (!c.moments.some((m) => m.title === s.moment)) errors.push(`quiz: ${s.id} has no moment titled '${s.moment}' (the scene is silently skipped)`);
+    const step = c && profileV3(c).timeline.find(t => t.scene.title === s.moment);
+    const key = 'quiz: ' + s.id + ' / ' + s.moment;
+    if (!step) { errors.push(key + ' missing from v3'); continue; }
+    for (const n of s.art ?? [step.scene.still]) {
+      if (!n || !has('moments/' + s.id + '-' + n)) errors.push(key + ' missing image ' + n);
+    }
+    if (new Set([s.canon, ...s.alts].map(o => o.text.trim())).size !== 3) errors.push(key + ' needs three distinct answers');
+    const alternatives = s.alts.map(o => decision(o.ratings, step.scene.impact));
+    if (s.alts.some(o => o.ratings[5] !== step.ratings[5])) errors.push(key + ' changes agency within the same situation');
+    rounds.push([step.reading, ...alternatives]);
+  }
+  // Exercise every alternative in context, including single departures from canon.
+  for (const baseline of [0, 1, 2]) {
+    for (let i = 0; i < rounds.length; i++) {
+      for (const pick of [0, 1, 2]) {
+        const result = summarize(rounds.map((r, j) => r[j === i ? pick : baseline]), 'pooled');
+        if (!result?.identity || result.journey || !Object.values(result.position).every(Number.isFinite)) {
+          errors.push('Invalid pooled quiz result at round ' + (i + 1));
+        }
+      }
+    }
   }
 
   const by = Object.fromEntries(Object.keys(UNIVERSES).map((u) => [u, CHARACTERS.filter((c) => c.universe === u).length]));

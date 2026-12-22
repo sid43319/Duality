@@ -30,6 +30,10 @@ export function decision(ratings: Ratings, impact: number) {
 
 type Reading = ReturnType<typeof decision>;
 
+// The quiz cites the same evidence that establishes these traits.
+export const costlyProtection = (e: Reading) => e.benevolence >= 75 && e.sacrifice >= 75;
+export const cruelty = (e: Reading) => e.malice >= 75 && e.x >= 50 && e.culpability > 25;
+
 // Use the same moments for conduct and motive. Kindness in unrelated scenes
 // must not turn cruelty into protective violence.
 function identity(active: Reading[], total: number) {
@@ -47,11 +51,11 @@ function identity(active: Reading[], total: number) {
   const duringHarm = weight ? motives(severe, weight) : null;
   // Recurring behaviour needs separate decisions, even for a high-impact scene.
   const protecting = active.filter(e => e.benevolence >= 75);
-  const cruel = active.filter(e => e.malice >= 75 && e.x >= 50 && e.culpability > 25);
+  const cruel = active.filter(cruelty);
   const establishedCruelty = cruel.length >= 2 || cruel.some(e => e.weight >= 4);
   const evidence = {
     protection: protecting.length,
-    costlyProtection: protecting.filter(e => e.sacrifice >= 75).length,
+    costlyProtection: active.filter(costlyProtection).length,
     riskyProtection: protecting.filter(e => e.x >= 75 && e.culpability >= 50).length,
     personalGain: severe.filter(e => e.selfInterest >= 75 && e.benevolence < 50 && e.culpability >= 50).length,
     cruelty: cruel.length,

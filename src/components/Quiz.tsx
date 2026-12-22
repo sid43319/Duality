@@ -4,7 +4,7 @@ import { SCENARIOS, type QuizOption } from '../data/quiz';
 import { list } from '../data/v3/copy';
 import { HISTORIES, worldOf } from '../data/v3/histories';
 import { opening, signatureScene, stillUrl } from '../lib/art';
-import { decision, summarize } from '../modelV3';
+import { costlyProtection, cruelty, decision, summarize } from '../modelV3';
 import { useMedia } from './Atlas';
 import { MoralMap } from './MoralMap';
 
@@ -52,11 +52,18 @@ function judge(rounds: Round[], picks: number[]) {
   const summary = read(chosen);
   const identity = summary.identity!;
   // A choice shaped the result if leaving it out would move you, or change the words.
-  const shaped = chosen.map((c, i) => {
+  const ranked = chosen.map((c, i) => {
     const without = read(chosen.filter((_, j) => j !== i));
     const moved = Math.hypot(without.position.x - summary.position.x, without.position.y - summary.position.y);
     return { ...c, moved: moved + (without.identity?.label !== identity.label ? 10 : 0) };
-  }).sort((a, b) => b.moved - a.moved).slice(0, 3);
+  }).sort((a, b) => b.moved - a.moved);
+  // Duplicated evidence can make every example of a trait look dispensable
+  // when removed individually. Show both sides of this specific reading.
+  const examples = identity.label === 'self-sacrifice and cruelty'
+    ? [...ranked.filter(c => costlyProtection(c.reading)).slice(0, 2),
+       ...ranked.filter(c => cruelty(c.reading)).slice(0, 1)]
+    : [];
+  const shaped = [...new Set([...examples, ...ranked])].slice(0, 3);
   const vector = (s: typeof summary) => [s.position.x, s.position.y, s.malice, s.selfInterest, s.sacrifice];
   const mine = vector(summary);
   const closest = CHARACTERS.map(({ id }) => {
@@ -82,7 +89,7 @@ function Intro({ begin }: { begin: () => void }) {
     </div>
     <div>
       <h1>Which split soul are you?</h1>
-      <p>{SCENARIOS.length} real scenes, three ways out of each. Say what you would do, then see what they did. There are no right answers here.</p>
+      <p>{SCENARIOS.length} scenes, three ways out of each. Choose what you’d do, then see what they did. Your result reflects how we read those choices, including the motives described.</p>
       <button className="quiz-go" onClick={begin} autoFocus>Begin</button>
     </div>
   </section>;
@@ -150,14 +157,14 @@ function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; 
   }
   return <>
     <section className="quiz-identity">
-      <p>Your moral identity</p>
+      <p>The pattern in your answers</p>
       <h1 ref={heading} tabIndex={-1}>{identity.label}</h1>
       <p className="quiz-ask">{YOU[identity.label]}</p>
       <p>Read from {rounds.length} choices.{traits.length > 0 && ` Across them, ${list(traits)}.`}
-        {identity.provisional && ' This is a close call. One different answer could change it.'} <a href="#method">How we read a character</a></p>
+        {identity.provisional && ' This is a close call. Leaving out one answer can change the result.'} <a href="#method">How we read a character</a></p>
     </section>
     <section className="quiz-shaped">
-      <h2>The choices that shaped it most</h2>
+      <h2>Three choices behind your result</h2>
       <ol>{shaped.map(({ id, after, option }) => <li key={id}>
         <img src={stillUrl(id, after)!} alt="" loading="lazy" />
         <p>As {BY_ID[id].face}</p>
