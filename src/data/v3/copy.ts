@@ -3,7 +3,7 @@
 export const IDENTITY: Record<string, string> = {
   'deliberate cruelty': 'Their worst choices were made to hurt. The suffering was part of the point.',
   'protective aims, harmful means': 'They act to protect others, and other people pay for the way they do it.',
-  'instrumental harm': 'They harm people because it is useful. It is rarely personal.',
+  'instrumental harm': 'Most of the harm they do is a tool. It gets them something they want.',
   'harm driven by self-interest': 'Most of their harm comes from something they wanted, or could not bear to lose.',
   'mixed motives behind harm': 'They do serious harm, and no single motive explains it.',
   'self-sacrifice and cruelty': 'They give up a great deal for others, and at least once they meant to hurt someone.',
@@ -17,11 +17,11 @@ export const IDENTITY: Record<string, string> = {
 };
 
 export const JOURNEY: Record<string, { name: string; line: string }> = {
-  'persistently dark': { name: 'No way back', line: 'The path starts dark and stays there.' },
+  'persistently dark': { name: 'No way back', line: 'The path starts dark and ends dark.' },
   'sustained recovery': { name: 'The long way back', line: 'They fall, then climb out, and the last few choices hold.' },
-  'final reversal': { name: 'One last turn', line: 'After a fall, a single choice at the very end points the other way.' },
-  'sustained fall': { name: 'The fall', line: 'They start somewhere better, then go down and stay down.' },
-  'unresolved fall': { name: 'Falling', line: 'They drop from somewhere better, and their story here ends before we know if they recover.' },
+  'final reversal': { name: 'One last turn', line: 'After a fall, the ending points the other way.' },
+  'sustained fall': { name: 'The fall', line: 'They reach somewhere better, then go down and stay down.' },
+  'unresolved fall': { name: 'Falling', line: 'They drop from somewhere better, and the last choice we see is a dark one.' },
   'recorded shift': { name: 'A change of heart', line: 'The first choice is dark. Everything after it is not.' },
   'early turnaround': { name: 'An early turn', line: 'They leave a dark start behind early, and do not go back.' },
   'low variation': { name: 'Holding steady', line: 'From first choice to last, they barely move.' },

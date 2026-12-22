@@ -107,10 +107,10 @@ export const WEBS: Record<UniverseId, Web> = {
     ties: [
       { a: 'iroh', b: 'zuko', kind: 'mentor', label: 'raised him like a son',
         text: 'Iroh follows Zuko into exile and teaches him what his father never did. Zuko betrays him at Ba Sing Se, and Iroh forgives him the moment he comes back.' },
-      { a: 'azula', b: 'zuko', kind: 'rivals', label: "fought him for their father's favour",
-        text: "Azula is their father's favourite and makes sure Zuko feels it. They settle it in an Agni Kai on the day of her coronation, and she breaks." },
+      { a: 'azula', b: 'zuko', kind: 'rivals', label: "fought him for their father's favor",
+        text: "Azula is their father's favorite and makes sure Zuko feels it. They settle it in an Agni Kai on the day of her coronation, and she breaks." },
       { a: 'zuko', b: 'aang', kind: 'friends', label: 'hunted him, then taught him',
-        text: 'Zuko spends two seasons hunting the Avatar to win back his honour. After the eclipse he joins Aang, teaches him firebending, and they learn its meaning from the dragons.' },
+        text: 'Zuko spends two seasons hunting the Avatar to win back his honor. After the eclipse he joins Aang, teaches him firebending, and they learn its meaning from the dragons.' },
       { a: 'iroh', b: 'azula', kind: 'enemies', label: 'held her off',
         text: 'Iroh sees through Azula from the start. Under Ba Sing Se he holds her off so Katara can escape with the wounded Aang, and is taken prisoner.' },
       { a: 'azula', b: 'aang', kind: 'enemies', label: 'struck him down',

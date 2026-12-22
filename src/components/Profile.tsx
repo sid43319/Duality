@@ -66,13 +66,14 @@ function bands(steps: Step[]) {
 function Story({ id, steps }: { id: string; steps: Step[] }) {
   return <>{bands(steps).map(({ side, steps }) =>
     <section key={steps[0].scene.title} className={'band ' + side}>
-      <p className="band-side">{side === 'face' ? 'The self they show' : 'The self they hide'}</p>
+      <h2 className="band-side"><span>{side === 'face' ? 'The self they show' : 'The self they hide'}</span></h2>
       {steps.map(step => <Decision key={step.scene.title} id={id} step={step} />)}
     </section>)}</>;
 }
 
 function Contradiction({ id, steps }: { id: string; steps: Step[] }) {
   const ranked = steps.filter(t => t.reading.weight > 0).sort((a, b) => b.reading.light - a.reading.light);
+  if (ranked.length < 2) return null;
   const best = ranked[0], worst = ranked[ranked.length - 1];
   const apart = best.reading.light - worst.reading.light;
   return <section className="contra" aria-labelledby="contra-title">
@@ -81,8 +82,9 @@ function Contradiction({ id, steps }: { id: string; steps: Step[] }) {
       {[best, worst].map((t, i) => {
         const still = stillUrl(id, t.scene.still);
         return <button key={i} className={i ? 'dark' : 'light'} onClick={() => goTo(t)}>
-          {still && <img loading="lazy" src={still} alt="" />}
-          <span>{i ? 'At their darkest' : 'At their lightest'}</span>
+          {still ? <img loading="lazy" src={still} alt="" /> : <em>{t.scene.choice}</em>}
+          <span>{i ? (t.reading.light > 50 ? 'As dark as they get' : 'At their darkest')
+            : t.reading.light < 50 ? 'As light as they get' : 'At their lightest'}</span>
           <b>{t.scene.title}</b>
         </button>;
       })}
@@ -144,6 +146,8 @@ export function Profile({ id }: { id: string }) {
         {['', ...versions].map(v => <button key={v} aria-pressed={version === v} onClick={() => setVersion(v)}>
           {v ? telling(v) : 'Every telling'}</button>)}
       </div>}
+      {versions.length > 1 && <p className="versions-count" role="status">
+        {version ? `${telling(version)}: ` : 'All tellings: '}{steps.length} {steps.length === 1 ? 'decision' : 'decisions'}</p>}
     </section>
 
     {chapters.map(({ v, steps }) => <div className="story" key={v}>
