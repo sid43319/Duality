@@ -103,7 +103,7 @@ Review with the full chronology before publication. Check sensitivity to adjacen
 
 ## Migration batch 1
 
-The typed [v3 profiles](src/data/v3/index.ts) cover the four current Code Geass and eight Star Wars characters. The app still presents v2 scores until the other universes are ready. Each row uses the title as a key, retains the original impact and still index, and documents the editorial reading. Call `profileV3(character)` for the complete timeline and summary. Unmigrated universes return null. Keep compelled events in the timeline and omit them from personal aggregates. Suzaku's F.L.E.I.J.A. entry scores the compelled firing alone.
+The typed [v3 profiles](src/data/v3/index.ts) cover the four current Code Geass and eight Star Wars characters. The site shows v3 scores for every universe. Each row uses the title as a key, retains the original impact and still index, and documents the editorial reading. Call `profileV3(character)` for the complete timeline and summary. Keep compelled events in the timeline and omit them from personal aggregates. Suzaku's F.L.E.I.J.A. entry scores the compelled firing alone.
 
 Run `npm run test:v3` to regenerate the comparison. This batch covers 80 illustrated decisions and one extra scene. Of 1,119 single-step rating changes, 5 changed identity and 15 changed trajectory (previously 26). Tests include changing agency from zero to one. They measure sensitivity to the rubric, not confidence in the underlying interpretations.
 

@@ -1,53 +1,22 @@
 # Duality
 
-A moral compass for fiction's split souls. Duality scores the defining moments of heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville and Classroom of the Elite, then computes who each character is from those moments. Every character has a public face and a hidden mask, and the site shows how far apart the two are.
+A moral map of fiction's split souls. Duality follows the defining choices of 41 heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville and Classroom of the Elite, then works out who each of them is from those choices. Every character has a self they show and a self they hide.
 
 ## The experience
 
-The homepage features 13 spotlight profiles. On a profile, scroll through the choices to follow the running verdict. Exclude an individual moment or isolate one adaptation to recompute the profile. These edits only affect that visit. Mixed adaptations are comparisons across tellings, not a single canon timeline.
-
-Open Worlds (`#/worlds`) to explore the nine relationship webs. Pick a portrait or a connection to see its explanation. Web data lives in `src/data/webs.ts`.
-
-
-- **Home** (`#/`): a moral map of the whole cast. Hands clean to dirty runs one way, selfless to selfish the other. Universes can be toggled (click) or isolated (double-click). Switch between the weighted average and the first or last selected choice. Open the panel below the map to inspect the inputs, followed by six rankings and the scoring guide.
-- **Character page** (`#/<id>`):
-  - A split portrait, face self on the left and mask self on the right.
-  - A moral fingerprint radar on six axes, with a one-sentence plain-English verdict.
-  - A story trajectory with a card for each defining moment: the setup, the choice, a still, and the scores. Each card also shows three editorial readings of outcomes, duties and character.
-  - An inset map showing where the character sits.
-  - Closest souls: the characters whose fingerprints are most similar.
-- **The test** (`#/quiz`): 12 scenes from 12 characters across eight of the nine universes. You stand where they stood and pick one of three roads; one is what they really did, revealed after you choose with the three judges' verdicts. At the end you get your archetype, a verdict, your bars, how often you matched canon, your dot on the map and your three closest characters. Scenes live in `src/data/quiz.ts` and point at moments by title.
+- **Spotlight** (`#/`): five characters on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
+- **Map** (`#map`): the whole cast. Left to right is how much harm their choices do. Bottom to top is whether they act for themselves or for others.
+- **Character** (`#/<id>`): their story in order, down one red seam. Bone for choices made as the self they show, black for the self they hide. The model's reading comes only after the story. Characters with several tellings can be read one telling at a time.
+- **Worlds** (`#worlds`, `#/world/<universe>`): nine worlds, each with its cast, how they are tied together or torn apart, and its own map.
+- **Rankings** (`#rankings`): six questions asked about everyone, each answered with the decision that put the top three there.
+- **Model** (`#method`): how we judge, explained with one choice.
+- **The test** (`#/quiz`): 12 scenes, three ways out of each. Your answers are read by the same model.
 
 ## How the model works
 
-The compass describes methods and intended beneficiaries. It does not settle whether a choice was right. The separate readings draw on [consequentialism](https://plato.stanford.edu/entries/consequentialism/), [deontological ethics](https://plato.stanford.edu/entries/ethics-deontological/) and [virtue ethics](https://plato.stanford.edu/entries/ethics-virtue/). These traditions motivate the questions. The numbers and equal treatment of the three lenses are design judgments, not a validated scale or a survey of fans. Moment selection matters, especially for characters with short histories.
+Every decision is rated on harm, benefit, self-interest, benevolence, malice, agency, necessity, awareness, sacrifice, rights and impact. `src/modelV3.ts` turns those into a position, an identity and a journey. Nothing about a character's overall morality is set by hand. The rubric, the formulas and their limits are in [SCORING.md](SCORING.md). The ratings are editorial judgments, not facts or a survey.
 
-Nothing about a character's overall morality is set by hand. Each character has a handful of defining **moments**, and each moment is scored on:
-
-| Field | Meaning |
-|---|---|
-| `means` | How dirty the act was (0 clean hands … 100 blood on them) |
-| `ends` | Who it served (0 only themselves … 100 entirely others) |
-| `pressure` | How cornered they were (0 free choice … 100 no real choice) |
-| `cost` | What it cost them personally |
-| `impact` | How much the moment defines them (1–5, used as the weight) |
-| `side` | Which self acted: the public `face` or the hidden `mask` |
-| `util` / `duty` / `virtue` | Editorial ratings for outcomes, duties and character (−2 … +2) |
-
-`src/model.ts` turns those into each character's profile:
-
-- **Position** on the compass: impact-weighted centre of their moments.
-- **Duality**: distance between the centre of their `face` moments and their `mask` moments.
-- **Justification**: for their dark acts only (`means ≥ 50`), how much was for others and how forced it was.
-- **Justified sinner index**: √(overall darkness × justification).
-- **Tragedy**: 55% personal cost and 45% pressure, weighted by importance.
-- **Moral tension** measures variation across the three editorial ratings of each selected choice. It is 50 times the population standard deviation of all ratings, giving each lens equal weight and each scene its impact weight. The maximum standard deviation on −2 to +2 is 2. The two parts shown on the profile are the root mean square of the within-scene standard deviations and the standard deviation of the scene means, both scaled by 50. Their squares sum to the squared total. Iroh illustrates why both matter. All three readings agree within each scene, yet the siege and his forgiveness of Zuko receive very different judgments.
-- **Drifters** have both means and ends below 50. Individual moments can qualify even if no whole-story average does. Portrait spacing preserves each side of the axes. The separate narrative archetype can also reflect change over time.
-- **Drift and archetype**: how far they move from the start of their story to the end (Redeemed, Fallen, Dirty hands, Guardian, Predator, Tragic villain, Drifter).
-
-The **moral fingerprint** has six axes, each 0 to 100: Ruthlessness, Selflessness, Defensibility, Split, Tragedy and Moral tension. The **verdict** is a sentence generated from position, motive, drift and justification. **Closest souls** (`nearest`) ranks everyone else by the distance between fingerprints.
-
-Change any number in the data and the whole site recalculates.
+Ratings live in `src/data/v3/`. The older `means`/`ends` numbers in `src/data/cast/` and `src/model.ts` belong to version 2. The site no longer shows them.
 
 ## The cast
 
@@ -68,14 +37,16 @@ Characters live in `src/data/characters.ts`, and any file in `src/data/cast/` is
 1. **Data.** Create `src/data/cast/<id>.ts` exporting a `Character`. Build each moment with `m()` from `src/data/build.ts`: `m(title, when, side, [means, ends, pressure, cost, impact], [util, duty, virtue], setup, choice, question, source?)`. Use an existing file such as `src/data/cast/gwen.ts` as a template. The `universe` must be a key of `UNIVERSES`.
 2. **Portrait.** Put the main image at `art-src/portraits/<id>.webp`. Optionally add `<id>-mask.webp` for the hidden self. Add `<id>.json` with measurements: `{"token": [cx, cy, side], "face": [cx, cy, fw], "mask": [cx, cy, fw]}`.
 3. **Stills.** Save one 16:9-ish original per moment as `art-src/moments/<id>-<n>.webp`. Add an entry for each to a manifest json in the same folder (`file`, `wiki`, `source`, `shows`, `match`), as in `bat-dd.json`.
-4. **Build the images.** From the repo root:
+4. **Large scenes.** Name three signature scenes, with focal points, in `src/data/signature.json`.
+5. **Version 3.** Add ratings for every decision in `src/data/v3/<universe>.ts` using [SCORING.md](SCORING.md), and a closing verdict in `src/data/v3/verdicts.ts`.
+6. **Build the images.** From the repo root:
    ```powershell
    python tools/newchars.py   # portrait, round token and split-portrait crops into public/characters/
-   python tools/stills.py     # moment stills and universe backdrops into public/moments/ and public/backdrops/
+   python tools/stills.py     # moment stills, large scenes and universe backdrops into public/moments/ and public/backdrops/
    python tools/credits.py    # regenerates the sections of public/characters/CREDITS.md
    ```
 
-Run `npm test` to check model invariants, version selection, moment exclusions, relationships, image coverage and quiz links. Use `node tools/_pos.mjs` for a quick view of cast positions.
+Run `npm test` to check the scoring, relationships, verdicts, image coverage and quiz links.
 
 ## Image pipeline and credits
 
@@ -107,4 +78,4 @@ npm run dev
 
 ## Stack
 
-Vite + React + TypeScript. No UI or chart libraries; the map and radar are hand-built SVG. The first single-file prototype is in `v1-prototype/`.
+Vite + React + TypeScript. No UI or chart libraries; every drawing is hand-built SVG. The first single-file prototype is in `v1-prototype/`.

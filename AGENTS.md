@@ -15,15 +15,17 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 ## Commands
 - `npm install` once, `npm run dev` for http://localhost:5173
 - `npm run build` (typecheck + production build) must pass
-- `npm test` runs `tools/check-model.mjs` (model invariants) and `tools/check-data.mjs` (data rules, images, quiz links). No errors allowed; read the warnings.
+- `npm test` runs `tools/check-model.mjs`, `tools/check-data.mjs` (data rules, images, verdicts, quiz links) and `tools/check-v3.mjs`. No errors allowed; read the warnings.
 
 ## Layout
 - `src/data/cast/<id>.ts`: one file per character, auto-loaded. Add a character by adding a file.
 - `src/data/characters.ts`: universes (`UNIVERSES`), sort order, `firstName`. `src/types.ts`: the data types.
 - `src/data/build.ts`: `m(title, when, side, [means, ends, pressure, cost, impact], [util, duty, virtue], setup, choice, q, source?)`.
-- `src/model.ts`: everything computed from moments (position, archetype, fingerprint traits, `level()` words, `tierOf()` tiers, verdict, nearest). Nothing about a character's morality is set by hand.
+- `src/modelV3.ts` and `src/data/v3/`: the scoring the site shows. `histories.ts` is the entry point (`HISTORIES[id]`), `copy.ts` the plain words for each result, `verdicts.ts` the closing paragraph per character. Rubric and formulas: `SCORING.md`. Nothing about a character's overall morality is set by hand.
+- `src/model.ts`: the retired v2 model. Only `tools/check-model.mjs` and `tools/_pos.mjs` use it.
 - `src/data/quiz.ts`: quiz scenes point at moments by exact title.
-- `src/components/`, `src/styles/`: UI. Hash routes in `src/App.tsx`.
+- `src/App.tsx`: hash routes. One component and one stylesheet per page: Home (`Poster`, `Atlas`, `Dilemma`, `edition.css`), `Profile` with `Path`, `Worlds`, `Rankings`, `Method`, `Quiz`. `MoralMap` is shared. `base.css` holds colours, type, header and footer.
+- `src/lib/art.ts`: every image address.
 - `tools/`: Python (Pillow) image pipeline and Node checks. `art-src/`: original images (kept in git, not deployed). `public/`: served images.
 
 ## Data rules
@@ -43,4 +45,4 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 - Never fan art, merchandise, cosplay, or images with big text.
 
 ## Design
-Dark and cinematic. Fonts Anton (display) and Inter (body). Bone `#ece6dc` = the face/light side, red `#e11d2e` = the mask/dark side; each universe has its own accent colour. Hand-built SVG, no UI libraries, no new dependencies without a good reason. Must work at 1440, 1024 and 375 wide and respect reduced motion.
+Dark and cinematic. Fonts Anton (names and titles), Newsreader (questions) and Inter (body). One red seam runs through every page. Squared corners, no pills or card grids. Never enlarge a still past 1.5 times its size. Bone `#ece6dc` = the face/light side, red `#e11d2e` = the mask/dark side; each universe has its own accent colour. Hand-built SVG, no UI libraries, no new dependencies without a good reason. Must work at 1440, 1024 and 375 wide and respect reduced motion.
