@@ -14,13 +14,15 @@ export function decision(ratings: Ratings, impact: number) {
   const x = 100 * Math.max(harm, rights);
   // Personal gain can temper credit for helping, but is only adverse in
   // proportion to avoidable harm, rights violations or malicious intent.
-  const conflict = malice > 0 ? 1 : Math.min(1, 2 * Math.max(harm * (1 - necessity), rights));
+  const conflict = Math.min(1, Math.max(malice,
+    2 * agency * awareness * Math.max(harm * (1 - necessity), rights)));
   const personal = Math.min(selfInterest, benevolence) + conflict * Math.max(0, selfInterest - benevolence);
   const adverse = 0.75 * Math.max(personal, malice) + 0.25 * Math.min(personal, malice);
   const y = 50 * (1 + benevolence - adverse);
   const culpability = x * agency * awareness * (1 - 0.75 * necessity);
   return {
-    x, y, culpability, light: (100 - culpability + y) / 2,
+    x, y, culpability, rights: rights * 100, necessity: necessity * 100,
+    light: (100 - culpability + y) / 2,
     malice: 100 * malice, selfInterest: 100 * selfInterest, benevolence: 100 * benevolence,
     benefit: benefit * 100, sacrifice: sacrifice * 100, weight: agency === 0 ? 0 : impact,
   };
@@ -32,7 +34,8 @@ type Reading = ReturnType<typeof decision>;
 // must not turn cruelty into protective violence.
 function identity(active: Reading[], total: number) {
   if (active.length < 3) return null;
-  const severe = active.filter(e => e.x >= 75);
+  // A fully necessary response has at most 25 culpability points.
+  const severe = active.filter(e => e.x >= 75 && e.culpability > 25);
   const weight = severe.reduce((sum, e) => sum + e.weight, 0);
   const share = 100 * weight / total;
   const motives = (rows: Reading[], denominator: number) => ({
@@ -44,17 +47,20 @@ function identity(active: Reading[], total: number) {
   const duringHarm = weight ? motives(severe, weight) : null;
   // Recurring behaviour needs separate decisions, even for a high-impact scene.
   const protecting = active.filter(e => e.benevolence >= 75);
+  const cruel = active.filter(e => e.malice >= 75 && e.x >= 50 && e.culpability > 25);
+  const establishedCruelty = cruel.length >= 2 || cruel.some(e => e.weight >= 4);
   const evidence = {
     protection: protecting.length,
     costlyProtection: protecting.filter(e => e.sacrifice >= 75).length,
     riskyProtection: protecting.filter(e => e.x >= 75 && e.culpability >= 50).length,
     personalGain: severe.filter(e => e.selfInterest >= 75 && e.benevolence < 50 && e.culpability >= 50).length,
-    cruelty: active.filter(e => e.malice >= 75 && e.x >= 50).length,
+    cruelty: cruel.length,
+    infringements: active.filter(e => e.rights >= 50 && e.culpability > 25).length,
     restraint: protecting.filter(e => e.x <= 25).length,
   };
   function label() {
     if (duringHarm && severe.length >= 2 && share >= 50) {
-      if (duringHarm.malice >= 60) return 'deliberate cruelty';
+      if (establishedCruelty && duringHarm.malice >= 60) return 'deliberate cruelty';
       if (duringHarm.benevolence >= 50) return 'protective aims, harmful means';
       // Harm as a tool requires a substantial gap between personal gain and cruelty.
       if (duringHarm.selfInterest >= 75 && duringHarm.selfInterest - duringHarm.malice >= 50) {
@@ -63,7 +69,7 @@ function identity(active: Reading[], total: number) {
       if (duringHarm.selfInterest >= 60) return 'harm driven by self-interest';
       return 'mixed motives behind harm';
     }
-    if (evidence.costlyProtection >= 2 && evidence.cruelty) return 'self-sacrifice and cruelty';
+    if (evidence.costlyProtection >= 2 && establishedCruelty) return 'self-sacrifice and cruelty';
     if (evidence.riskyProtection >= 2) return 'protective aims, harmful means';
     if (evidence.protection >= 2 && evidence.personalGain >= 2) return 'torn between self-interest and care';
     if (evidence.costlyProtection >= 2) return 'self-sacrificing protector';
@@ -73,7 +79,11 @@ function identity(active: Reading[], total: number) {
     if (overall.selfInterest >= 75 && overall.benevolence < 25) return 'self-interested';
     return 'mixed motives';
   }
-  return { label: label(), evidence, severeShare: share, duringHarm, overall };
+  const traits: string[] = [];
+  if (evidence.infringements >= 2) traits.push('repeatedly overrides others’ rights');
+  if (evidence.costlyProtection >= 2) traits.push('accepts personal sacrifice');
+  if (evidence.restraint >= 2) traits.push('often protects without force');
+  return { label: label(), traits, evidence, severeShare: share, duringHarm, overall };
 }
 
 function journey(events: Reading[], darkExposure: number) {
@@ -121,9 +131,11 @@ function journey(events: Reading[], darkExposure: number) {
       return last <= 30 && previous <= 30 ? 'sustained fall' : 'unresolved fall';
     }
     // A story may open in darkness and turn early, without a recorded fall.
-    if (values[0] <= 30 && values.length >= 4 && closingRun >= 2 &&
-        values.slice(1).every(v => v >= 65) && highs.slice(1).filter(Boolean).length * 2 > values.length - 1) {
-      return 'early turnaround';
+    const openingDark = values.findIndex(v => v > 30);
+    const later = values.slice(openingDark);
+    if (openingDark > 0 && later.length >= 3 && closingRun >= 2 &&
+        later.every(v => v >= 65) && highs.slice(openingDark).filter(Boolean).length * 2 > later.length) {
+      return openingDark === 1 ? 'recorded shift' : 'early turnaround';
     }
     if (Math.max(...values) - Math.min(...values) < 20) return 'low variation';
     // Both ends need corroboration. A single unusual endpoint cannot set the trend.
@@ -144,6 +156,11 @@ export function summarize(events: Reading[], continuity: 'single' | 'pooled' = '
   const mean = (f: (e: Reading) => number) =>
     active.reduce((sum, e) => sum + e.weight * f(e), 0) / total;
   const centre = mean(e => e.light);
+  const base = identity(active, total);
+  // Only count omissions with enough remaining evidence to classify.
+  const omissions = active.length > 3 ? active.length : 0;
+  const changes = omissions ? active.filter((e, i) =>
+    identity(active.filter((_, j) => i !== j), total - e.weight)?.label !== base?.label).length : 0;
   const darkExposure = mean(e => e.light <= 30 ? 100 : 0);
   const values = active.map(e => e.light);
   let span = 0;
@@ -152,7 +169,7 @@ export function summarize(events: Reading[], continuity: 'single' | 'pooled' = '
   }
   return {
     position: { x: mean(e => e.x), y: mean(e => e.y) },
-    identity: identity(active, total),
+    identity: base && { ...base, changes, omissions, provisional: !omissions || changes * 3 > omissions },
     malice: mean(e => e.malice), selfInterest: mean(e => e.selfInterest),
     // Share of harmful conduct paired with an explicit aim to help.
     harmfulProtection: mean(e => e.x >= 75 && e.benevolence >= 75 ? 100 : 0),

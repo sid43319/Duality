@@ -1,10 +1,12 @@
 import type { Character } from '../../types';
-import { decision, summarize } from '../../modelV3';
+import { decision } from '../../modelV3';
 import { codeGeass, hostages } from './codeGeass';
 import { starWars } from './starWars';
 import { avatar } from './avatar';
 import { bookSources, harryPotter } from './harryPotter';
 import type { Scores } from './scores';
+
+import { memberships, summarizeTimelines } from './continuities';
 
 export const migrated: Partial<Record<Character['universe'], Scores>> = {
   cg: codeGeass, sw: starWars, atla: avatar, hp: harryPotter,
@@ -33,18 +35,7 @@ export function profileV3(character: Character) {
   const timeline = rows.map(([title, ratings, note], i) => {
     const scene = history[i];
     if (scene.title !== title || !note.trim()) throw new Error(id + ' mismatched scene: ' + title);
-    return { scene, ratings, note, reading: decision(ratings, scene.impact) };
+    return { scene, ratings, note, continuities: memberships(id, title, universe), reading: decision(ratings, scene.impact) };
   });
-  const readings = timeline.map(t => t.reading);
-  const adaptations = new Map<string, typeof readings>();
-  if (universe === 'hp') {
-    for (const { scene, reading } of timeline) {
-      const medium = scene.source?.match(/\((book|film)\)$/)?.[1] ?? 'unspecified';
-      if (!adaptations.has(medium)) adaptations.set(medium, []);
-      adaptations.get(medium)!.push(reading);
-    }
-  }
-  const continuity = adaptations.size > 1 ? 'pooled' : 'single';
-  const byMedium = Object.fromEntries([...adaptations].map(([key, group]) => [key, summarize(group)]));
-  return { timeline, continuity, byMedium, summary: summarize(readings, continuity) };
+  return { timeline, ...summarizeTimelines(timeline) };
 }
