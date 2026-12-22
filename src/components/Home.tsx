@@ -27,7 +27,7 @@ function useMedia(q: string) {
 export const sections = { spotlight: 'Spotlight', map: 'Map', worlds: 'Worlds', rankings: 'Tier list', method: 'Model' };
 export type Section = keyof typeof sections;
 
-export function SectionNav({ active }: { active: Section }) {
+export function SectionNav({ active }: { active: Section | null }) {
   return (
     <header className="topbar">
       <a className="brand" href="#/"><span>DUAL</span><span>ITY</span></a>

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from './data/characters';
-import { AXES, RANKS, fingerprint, profile, type AxisKey, type Profile, type RankKey } from './model';
+import { RANKS, profile, type Profile, type RankKey } from './model';
 import { Home, SectionNav, sections, type Section } from './components/Home';
-import { CharacterPage } from './components/CharacterPage';
+import { Profile as ProfilePage } from './components/Profile';
 import { Quiz } from './components/Quiz';
 import { Webs } from './components/Webs';
 import type { UniverseId } from './types';
@@ -12,14 +12,6 @@ const IDS = CHARACTERS.map((c) => c.id);
 const ORDER = Object.fromEntries(
   RANKS.map((r) => [r.key, [...IDS].sort((a, b) => (PROFILES[b][r.key] ?? 0) - (PROFILES[a][r.key] ?? 0))]),
 ) as Record<RankKey, string[]>;
-const PRINTS = Object.fromEntries(IDS.map((id) => [id, fingerprint(PROFILES[id])]));
-const AXIS_RANK = Object.fromEntries(
-  AXES.map((a) => [a.key, [...IDS].sort((x, y) => PRINTS[y][a.key] - PRINTS[x][a.key])]),
-) as Record<AxisKey, string[]>;
-const AVG = Object.fromEntries(
-  AXES.map((a) => [a.key, IDS.reduce((s, id) => s + PRINTS[id][a.key], 0) / IDS.length]),
-) as Record<AxisKey, number>;
-
 /** Routes: #/ is Spotlight, #/<id> a character, #/quiz the test, #/worlds and #/world/<universe> the webs. Old #<id> links still work. */
 const route = () => {
   const h = location.hash.replace(/^#\/?/, '');
@@ -52,14 +44,14 @@ export default function App() {
 
   return (
     <>
-      {section && <SectionNav active={section} />}
+      {(section || (id && BY_ID[id])) && <SectionNav active={section} />}
       {world
         ? <Webs key={world} u={world} profiles={PROFILES} />
         : id === 'quiz'
         ? <Quiz profiles={PROFILES} open={open} />
         : section
         ? <Home section={section} profiles={PROFILES} order={ORDER} open={open} />
-        : id ? <CharacterPage key={id} id={id} profiles={PROFILES} avg={AVG} ranks={AXIS_RANK} open={open} /> : null}
+        : id ? <ProfilePage key={id} id={id} /> : null}
       <footer className="foot">
         <div className="foot-in">
           <div className="foot-brand">

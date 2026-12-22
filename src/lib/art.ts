@@ -1,0 +1,29 @@
+import signature from '../data/signature.json';
+import sizes from '../data/sceneSizes.json';
+
+type Scene = number[];
+/** An opening half is a numbered scene or a portrait path, with the horizontal point to keep in view. */
+type Half = (number | string)[];
+const SIGNATURE = signature as Record<string, { open?: Half[]; scenes: Scene[] }>;
+const SIZES = sizes as Record<string, number[]>;
+
+const url = (path: string) => `${import.meta.env.BASE_URL}${path}.webp`;
+export const stillUrl = (id: string, still?: number) => still ? url(`moments/${id}-${still}`) : null;
+export const faceUrl = (id: string) => url(`characters/face/${id}`);
+
+/** The large picture for a signature scene, or null when the scene is told small. */
+export function signatureScene(id: string, still?: number) {
+  const scene = SIGNATURE[id].scenes.find(([n]) => n === still);
+  if (!scene) return null;
+  const [w, h] = SIZES[`${id}-${still}`];
+  return { src: url(`scenes/${id}-${still}`), focus: `${scene[1]}% ${scene[2]}%`, w, h };
+}
+
+/** The two halves that meet at the seam: an aligned face and mask, or two real scenes. */
+export function opening(id: string): { src: string; focus?: string }[] {
+  const { open } = SIGNATURE[id];
+  if (!open) return ['face', 'mask'].map(side => ({ src: url(`characters/hero/${id}-${side}`) }));
+  return open.map(([source, x]) => ({
+    src: url(typeof source === 'number' ? `scenes/${id}-${source}` : source as string), focus: `${x}% 35%`,
+  }));
+}

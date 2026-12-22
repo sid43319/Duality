@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 import glob, json, math, os, time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+SIZES = {}  # '<id>-<n>' -> pixel size of the large still, so pages never stretch one too far
 FOCUS = {}  # '<id>-<n>' -> (x, y) as fractions of the original
 for cid, entry in json.load(open(os.path.join(ROOT, 'src', 'data', 'signature.json'), encoding='utf-8')).items():
     for scene in entry.get('open', []):
@@ -50,9 +51,12 @@ def build(job):
     if kind == 'moments' and key in FOCUS:
         im.thumbnail((1600, 1600), Image.LANCZOS)
         save(im, os.path.join(ROOT, 'public', 'scenes', key + '.webp'), 82)
+        SIZES[key] = im.size
 
 if __name__ == '__main__':
     for d in ('moments', 'scenes', 'backdrops'): os.makedirs(os.path.join(ROOT, 'public', d), exist_ok=True)
     jobs = [(k, f) for k in ('moments', 'backdrops') for f in glob.glob(os.path.join(ROOT, 'art-src', k, '*.webp'))]
     with ThreadPoolExecutor(min(6, os.cpu_count() or 2)) as pool: list(pool.map(build, jobs))
+    with open(os.path.join(ROOT, 'src', 'data', 'sceneSizes.json'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('{\n' + ',\n'.join(f'  "{k}": [{w}, {h}]' for k, (w, h) in sorted(SIZES.items())) + '\n}\n')
     print(len(jobs), 'originals')

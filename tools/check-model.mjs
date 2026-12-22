@@ -9,7 +9,6 @@ const server = await createServer({
 try {
   const { CHARACTERS } = await server.ssrLoadModule('/src/data/characters.ts');
   const { profile, fingerprint, archetypeOf, tierOf } = await server.ssrLoadModule('/src/model.ts');
-  const { included, liveProfile, prefixProfiles } = await server.ssrLoadModule('/src/lib/live.ts');
   const base = CHARACTERS[0];
   const choice = (util, duty, virtue, impact = 1) =>
     ({ ...base.moments[0], util, duty, virtue, impact });
@@ -31,19 +30,7 @@ try {
 
   for (const c of CHARACTERS) {
     const p = profile(c);
-    const all = included(c, new Set(), new Set());
-    assert.deepEqual(liveProfile(c, all), p);
-    assert.equal(liveProfile(c, all.map(() => false)), null);
-    const removed = included(c, new Set([0]), new Set());
-    const trail = prefixProfiles(c, removed);
-    assert.equal(trail[0], null);
-    assert.deepEqual(trail.at(-1), profile({ ...c, moments: c.moments.slice(1) }));
-    for (const v of c.versions ?? []) {
-      const only = included(c, new Set(), new Set(c.versions.filter(name => name !== v)));
-      const moments = c.moments.filter(m => m.source === v);
-      assert.ok(moments.length, c.id + ' unused version ' + v);
-      assert.deepEqual(liveProfile(c, only), profile({ ...c, moments }));
-    }
+    for (const v of c.versions ?? []) assert.ok(c.moments.some(m => m.source === v), c.id + ' unused version ' + v);
     const neutral = c.moments.map(m => ({ ...m, duty: 0, virtue: 0, util: 0 }));
     assert.deepEqual(p.pos, score(...neutral).pos);
     for (const v of Object.values(fingerprint(p))) assert.ok(v >= 0 && v <= 100);

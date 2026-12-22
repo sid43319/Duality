@@ -1,14 +1,9 @@
 import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
-import { profileV3 } from '../data/v3';
+import { HISTORIES as histories } from '../data/v3/histories';
 import type { UniverseId } from '../types';
 import { MoralMap } from './MoralMap';
 
-const histories = Object.fromEntries(CHARACTERS.map(c => {
-  const h = profileV3(c);
-  if (!h.summary) throw new Error('Missing placement for ' + c.id);
-  return [c.id, { ...h, summary: h.summary }] as const;
-}));
 const features = {
   anakin: {
     left: 'Anakin Skywalker', right: 'Darth Vader', question: 'Can one act redeem a life?',
@@ -154,7 +149,7 @@ export function Edition({ landing, compact, only, filter }: Props) {
           </label>}
           {current ? <div className="atlas-choice" aria-live="polite"><p>{current.scene.choice}</p>
             <button onClick={() => setStep(null)}>Back to overview</button></div> : <p>{BY_ID[id].intro}</p>}
-          <a href={'#/' + id}>Full profile (v2)　↗</a>
+          <a href={'#/' + id}>Read the full story　↗</a>
         </aside>
       </div>
     </section>

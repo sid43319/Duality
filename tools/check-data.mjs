@@ -21,6 +21,7 @@ try {
   const { CHARACTERS, UNIVERSES } = await server.ssrLoadModule('/src/data/characters.ts');
   const { profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
   const signature = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/signature.json'), 'utf8'));
+  const { VERDICTS } = await server.ssrLoadModule('/src/data/v3/verdicts.ts');
   const { SCENARIOS } = await server.ssrLoadModule('/src/data/quiz.ts');
   const castFiles = fs.readdirSync(path.join(ROOT, 'src/data/cast')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3));
   const ids = new Set();
@@ -36,12 +37,15 @@ try {
     if (!UNIVERSES[c.universe]) err(`unknown universe '${c.universe}'`);
     for (const k of ['face', 'mask', 'intro', 'question', 'wound']) if (!c[k]?.trim()) err(`missing ${k}`);
 
+    if (!VERDICTS[c.id]) err('no closing verdict in src/data/v3/verdicts.ts');
+    else if (words(VERDICTS[c.id]) > 60) warn(`verdict ${words(VERDICTS[c.id])} words (max 60)`);
+
     const n = c.moments.length;
     if (n === 0) err('no moments');
     else if ((c.spotlight || c.extended) && (n < 8 || n > 10)) warn(`extended profile has ${n} moments (aim for 8 to 10)`);
     else if (!c.spotlight && !c.extended && (n < 5 || n > 7)) warn(`${n} moments (aim for 5 to 6)`);
 
-    const texts = [c.face, c.mask, c.intro, c.question, c.wound];
+    const texts = [c.face, c.mask, c.intro, c.question, c.wound, VERDICTS[c.id] ?? ''];
     c.moments.forEach((m, i) => {
       const at = `moment ${i + 1} '${m.title}'`;
       for (const [k, lo, hi] of [['means', 0, 100], ['ends', 0, 100], ['pressure', 0, 100], ['cost', 0, 100], ['impact', 1, 5], ['util', -2, 2], ['duty', -2, 2], ['virtue', -2, 2]]) {

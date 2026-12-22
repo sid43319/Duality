@@ -12,11 +12,10 @@ export const UNIVERSES: Record<UniverseId, Universe> = {
   cote: { name: 'Classroom of the Elite', sub: 'Anime & light novels', color: '#8b6cf0', medium: 'Anime & light novels', kind: 'Anime' },
 };
 
-/** First name without a title: 'Prince Zuko' -> 'Zuko'. */
-/** How the site refers to a character in a sentence. */
+/** How the site refers to a character in a sentence, without a title: 'Prince Zuko' -> 'Zuko'. */
 const SHORT: Record<string, string> = {
   palpatine: 'Palpatine', joker: 'The Joker', fisk: 'Fisk', snape: 'Snape', dumbledore: 'Dumbledore',
-  ayanokoji: 'Ayanokoji', kushida: 'Kushida', frank: 'Frank',
+  ayanokoji: 'Ayanokoji', kushida: 'Kushida', frank: 'Frank', maul: 'Maul', dooku: 'Dooku',
 };
 export const firstName = (c: Character) => SHORT[c.id] ?? c.face.replace(/^(Prince|Princess|Count|Fire Lord)\s+/, '').split(' ')[0];
 

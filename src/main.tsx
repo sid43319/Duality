@@ -18,3 +18,4 @@ createRoot(document.getElementById('root')!).render(
 import './styles/villains.css';
 import './styles/bruce.css';
 import './styles/edition.css';
+import './styles/profile.css';
