@@ -166,7 +166,7 @@ function Token({ id, x, y, r, state, spot, beacon = false, onPick }: {
 
 /** The translucent card that answers "who is this?" while a face is hovered, focused or tapped. */
 function HoverCard({ id, p, at, W, H, compact, touch, onOpen }: {
-  id: string; p: Profile; at: Point; W: number; H: number; compact: boolean; touch: boolean; onOpen: () => void;
+  id: string; p: Plot; at: Point; W: number; H: number; compact: boolean; touch: boolean; onOpen: () => void;
 }) {
   const c = BY_ID[id];
   const u = UNIVERSES[c.universe];
@@ -183,7 +183,7 @@ function HoverCard({ id, p, at, W, H, compact, touch, onOpen }: {
       <span className="mc-mask"><i>Mask</i> {c.mask}</span>
       <p>{c.intro}</p>
       <span className="mc-tags">
-        <em className="mc-arch">{p.archetype.name}</em>
+        <em className="mc-arch">{p.archetype?.name}</em>
         {isSpot(id) && <em className="mc-spot">Spotlight</em>}
       </span>
       <span className="mc-key">
@@ -194,8 +194,10 @@ function HoverCard({ id, p, at, W, H, compact, touch, onOpen }: {
   );
 }
 
-export function MoralMap({ profiles, visible, focus, step = null, onPick, onHover, solo = false, explore = false, compact = false, beacon = null }: {
-  profiles: Record<string, Profile>;
+type Plot = Pick<Profile, 'id' | 'pos' | 'arc'> & { provisional?: boolean; archetype?: Profile['archetype'] };
+export function MoralMap({ profiles, visible, focus, step = null, onPick, onHover, solo = false, explore = false, compact = false, beacon = null, edition = false }: {
+  profiles: Record<string, Plot>;
+  edition?: boolean;
   visible: Set<string>;
   /** Highlighted character in the profile inset. */
   focus: string | null;
@@ -212,7 +214,7 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
   beacon?: string | null;
 }) {
   const W = solo ? 1000 : compact ? 1000 : 1600, H = solo ? 720 : compact ? 1180 : 900;
-  const L = solo ? 56 : compact ? 46 : 90, R = W - (solo ? 36 : compact ? 22 : 70), T = solo ? 40 : compact ? 30 : 60, B = H - (solo ? 56 : compact ? 70 : 80);
+  const L = solo ? 56 : compact ? (edition ? 72 : 46) : 90, R = W - (solo ? 36 : compact ? (edition ? 54 : 22) : 70), T = solo ? 40 : compact ? (edition ? 54 : 30) : 60, B = H - (solo ? 56 : compact ? 70 : 80);
   const X = (x: number) => L + (x / 100) * (R - L);
   const Y = (y: number) => B - (y / 100) * (B - T);
   const ids = useMemo(() => CHARACTERS.filter((c) => visible.has(c.id)).map((c) => c.id), [visible]);
@@ -254,8 +256,8 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
 
   // The interactive map identifies each portrait in its hover, focus or tap card.
   const labels = useMemo(
-    () => (explore || solo || focus || compact ? null : placeLabels(ids, layout, radius, font)),
-    [ids, layout, radius, font, explore, solo, focus, compact],
+    () => (edition || explore || solo || focus || compact ? null : placeLabels(ids, layout, radius, font)),
+    [ids, layout, radius, font, explore, solo, focus, compact, edition],
   );
 
   const order = live ? [...ids.filter((id) => id !== live && id !== focus), live] : ids.filter((id) => id !== focus);
@@ -263,7 +265,7 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
   return (
     <>
       <svg className={`map${solo ? ' solo' : ''}${compact ? ' compact' : ''}${focus ? ' focused' : ''}${live ? ' hot' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group"
-        aria-label="Moral map. Left to right: clean hands to blood on their hands. Bottom to top: for themselves to for others."
+        aria-label="Moral map. Harm increases to the right. Concern for others increases upwards."
         onPointerDown={(e) => { setTouch(e.pointerType === 'touch'); pressing.current = true; }}
         onPointerUp={() => { pressing.current = false; }}
         onPointerCancel={() => { pressing.current = false; }}
@@ -323,12 +325,12 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
         </g>
         {(() => {
           // Axis names sit beside the seam, with an arrow pointing the way each one grows.
-          const len = solo ? 150 : compact ? 150 : 250, ax = solo ? 22 : compact ? 20 : 34, ay = H - (solo ? 30 : compact ? 42 : 44), gap = 18;
+          const len = solo ? 150 : compact ? 150 : 250, ax = solo ? 22 : compact && !edition ? 20 : 34, ay = H - (solo ? 30 : compact ? 42 : 44), gap = 18;
           return (
             <g className="ax">
-              <text x={midX - gap} y={ay} textAnchor="end" fill="#3d3c44">Clean hands</text>
+              <text x={midX - gap} y={ay} textAnchor="end" fill="#3d3c44">Less harm</text>
               <line x1={midX - gap} x2={midX - gap - len} y1={ay + 16} y2={ay + 16} stroke="#3d3c44" markerEnd="url(#axD)" />
-              <text x={midX + gap} y={ay} fill="#b4b3b9">{compact ? 'Blood on hands' : 'Blood on their hands'}</text>
+              <text x={midX + gap} y={ay} fill="#b4b3b9">More harm</text>
               <line x1={midX + gap} x2={midX + gap + len + (compact ? 0 : 40)} y1={ay + 16} y2={ay + 16} stroke="#b4b3b9" markerEnd="url(#axL)" />
               <text x={ax} y={midY - gap} fill="#3d3c44" transform={`rotate(-90 ${ax} ${midY - gap})`}>For others</text>
               <line x1={ax + 16} x2={ax + 16} y1={midY - gap} y2={midY - gap - len} stroke="#3d3c44" markerEnd="url(#axD)" />
@@ -338,8 +340,21 @@ export function MoralMap({ profiles, visible, focus, step = null, onPick, onHove
           );
         })()}
 
+        {edition && !focus && ids.map(id => profiles[id].provisional && (
+          <circle key={id} cx={layout[id].x} cy={layout[id].y} r={radius[id] + 8}
+            fill="none" stroke={layout[id].x < midX ? '#141418' : '#ece6dc'} strokeWidth="3" strokeDasharray="7 6" />
+        ))}
+        {edition && p && step !== null && <g pointerEvents="none" fill="#e11d2e">
+          {p.arc.slice(0, step).map((v, i) => (
+            <g key={i} opacity={Math.max(.18, .68 ** (step - i - 1))}>
+              <line x1={X(v.x)} y1={Y(v.y)} x2={X(p.arc[i + 1].x)} y2={Y(p.arc[i + 1].y)}
+                stroke="#e11d2e" strokeWidth={i === step - 1 ? 6 : 4} />
+              <circle cx={X(v.x)} cy={Y(v.y)} r="8" />
+            </g>
+          ))}
+        </g>}
         {order.map((id) => (
-          <Token key={id} id={id} x={layout[id].x} y={layout[id].y} r={radius[id]} spot={!solo && isSpot(id)} beacon={!live && beacon === id}
+          <Token key={id} id={id} x={layout[id].x} y={layout[id].y} r={radius[id]} spot={!edition && !solo && isSpot(id)} beacon={!live && beacon === id}
             state={focus ? 'dim' : live === id ? 'hot' : live ? 'dim' : 'norm'} onPick={pick} />
         ))}
 

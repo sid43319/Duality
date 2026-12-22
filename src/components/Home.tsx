@@ -6,7 +6,8 @@ import { MoralMap } from './MoralMap';
 import { StoryDetails } from './Arc';
 import { Rankings } from './Rankings';
 import { Emblem } from './Emblems';
-import { Atmosphere, Method, Spotlight, Worlds } from './HomeParts';
+import { Atmosphere, Method, Worlds } from './HomeParts';
+import { Edition } from './Edition';
 
 const U_IDS = Object.keys(UNIVERSES) as UniverseId[];
 
@@ -63,10 +64,17 @@ export function Home({ profiles, order, open, section }: {
     h.size === U_IDS.length - 1 && !h.has(u) ? new Set() : new Set(U_IDS.filter((k) => k !== u)));
   const ring = `conic-gradient(${U_IDS.map((u, i) => `${UNIVERSES[u].color} ${(i / U_IDS.length) * 100}% ${((i + 1) / U_IDS.length) * 100}%`).join(', ')})`;
 
+  const [classic, setClassic] = useState(false);
+  useEffect(() => setClassic(false), [section]);
   return (
     <main className="home">
-      {section === 'spotlight' && <Spotlight profiles={profiles} />}
-      {section === 'map' && <>
+      {(section === 'spotlight' || (section === 'map' && !classic)) &&
+        <Edition landing={section === 'spotlight'} compact={phone} only={only}
+          filter={u => setHidden(u ? new Set(U_IDS.filter(k => k !== u)) : new Set())} />}
+      {section === 'map' && <button className="edition-toggle" onClick={() => setClassic(!classic)}>
+        {classic ? 'Return to the v3 map' : 'View the original map and story charts (v2)'}
+      </button>}
+      {section === 'map' && classic && <>
         <section className="stage" id="map" aria-labelledby="map-title">
           <div className="map-head">
             <h2 id="map-title">The moral map</h2>
