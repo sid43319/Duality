@@ -43,3 +43,13 @@ Require at least three voluntary decisions. Find the largest drop from an earlie
 For a drop of at least 30 from >= 65 to <= 30, count consecutive closing readings >= 65. Two or more indicate sustained recovery. One indicates a final reversal, even if the act is heroic. A dark ending with two consecutive dark choices indicates a sustained fall. Otherwise report an unresolved fall. Without that drop, report low variation for range < 20, then rising or declining for endpoint shifts of at least 25, otherwise mixed. These describe evidence, not forgiveness. Never infer a completed redemption from one scene.
 
 Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
+
+## Pilot review
+
+Run `npm run test:v3` for 35 decisions from nine characters. The fixtures in `tools/calibration.mjs` are interpretations of existing scene descriptions. They are deliberately incomplete. Each trial changes one feasible rating by one step while holding impact and scene selection fixed. Flips count changes in pattern, not probabilities.
+
+* Batman changes pattern in 11 of 59 trials near the 20-point range boundary. Snape changes in 3 of 56. Flag these labels for review before showing them to visitors.
+* The Joker and Palpatine both reach (100, 0). The maximum rule prevents double counting but hides differences between cruelty and pursuit of power. Preserve their separate malice and self-interest readings.
+* Lelouch and Anakin both show a final reversal. In this sample Lelouch's last act is scored separately from the regime that preceded it. Include the regime before drawing conclusions about his arc.
+* Zuko shows sustained recovery. Test again with all earlier reversals included. Clark's sample covers rescues only.
+* A neutral, harmless choice scores 75 on L. A high endpoint alone cannot establish repair. Review the actual ending choices before using moral language such as redemption.
