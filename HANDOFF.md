@@ -1,5 +1,31 @@
 # Handoff: version 3 overhaul (Claude to Codex, 22 December 2026)
 
+## Five new profiles ready for artwork
+
+The local roster now has 46 characters and 325 story events. X-Men is still pending. This is a review build. Do not push.
+
+Use the one-based order in each `src/data/cast/<id>.ts`. Each entry in `src/data/signature.json` reserves three large scenes. The centering values are temporary. Update the framing and opening as needed, then remove the character’s `pending` field when the artwork is complete. Until then, the UI uses initials and scene questions. Keep the ratings separate from the art pass.
+
+| ID | Numbered moments | Suggested signature frames |
+| --- | ---: | --- |
+| voldemort | 8 | 2 framing Hagrid, 5 Godric’s Hollow, 8 Snape and Nagini |
+| draco | 9 | 4 the necklace, 7 the tower, 8 Malfoy Manor |
+| euphemia | 8 | 2 the hotel, 6 the school festival, 8 the ceremony |
+| grievous | 8 | 1 the pod hunters, 4 Koth in captivity, 6 Dathomir |
+| katara | 8 | 5 stopping Hama, 7 sparing Yon Rha, 8 healing Zuko |
+
+Use book chronology for Draco and Voldemort, even where a film illustrates the moment. The original Code Geass TV continuity, 2008 Clone Wars series plus Episode III, and animated Avatar series supply the other timelines. Euphemia’s eighth event has no agency and appears only as context. Keep it in the image sequence.
+
+Check `AGENTS.md` for the art commands, regenerate credits, and run `node tools/check-data.mjs --release` as well as the usual tests and build. The release check fails while any explicit art placeholders remain.
+
+### Reference notes
+
+- [Draco biography](https://www.hp-lexicon.org/character/malfoy-family/draco-malfoy/), [Astronomy Tower](https://www.hp-lexicon.org/source/the-harry-potter-novels/hbp/hbp27/), [Malfoy Manor](https://www.hp-lexicon.org/source/the-harry-potter-novels/dh/dh23/). Hesitation is observable. A deliberate plan to protect Harry is speculative.
+- [Voldemort chronology](https://www.hp-lexicon.org/character/lord-voldemort/) and [Hepzibah Smith](https://www.hp-lexicon.org/character/hepzibah-smith/). The diary’s flashback belongs to Tom’s school years.
+- [Code Geass episode guide](https://en.wikipedia.org/wiki/List_of_Code_Geass_season_1_episodes) and [Stage 22 dialogue](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e22&tv-show=code-geass-hangyaku-no-lelouch-2006). Keep the succession concession separate from the compelled order.
+- [Rising Malevolence](https://www.starwars.com/series/clone-wars/rising-malevolence-episode-gallery), [Shadow of Malevolence](https://www.starwars.com/series/clone-wars/shadow-of-malevolence-episode-gallery), [Eeth Koth](https://www.starwars.com/databank/eeth-koth), [Massacre](https://www.starwars.com/series/clone-wars/massacre-episode-guide). Avoid mixing in Legends.
+- [The Crossroads of Destiny](https://en.wikipedia.org/wiki/The_Crossroads_of_Destiny), [Book Three guide](https://en.wikipedia.org/wiki/Avatar:_The_Last_Airbender_season_3), [Katara confronts Yon Rha](https://www.youtube.com/watch?v=KidddOSDCIM). The commander she bloodbends and the retired man she spares are different people.
+
 ## Codex review after the handoff
 
 - Reviewed all 24 quiz alternatives and revised 16 rating sets. Compare the motive in the option with the score, especially for punishment versus prevention. The test uses the same thresholds as character profiles. In a uniform random stress test, 4,665 of 10,000 sets produced “self-sacrifice and cruelty”. This is a property of those synthetic inputs. Actual player frequencies are unknown.

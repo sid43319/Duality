@@ -9,6 +9,27 @@ export const bookSources: Record<string, string> = {
 };
 
 export const harryPotter: Scores = {
+  draco: [
+    ['The slur', [1,0,3,0,3, 4,0,4,0,1], 'Uses prejudice to humiliate a peer and defend his status.'],
+    ['Potter Stinks', [1,0,3,0,3, 4,0,4,0,1], 'Turns a rival’s isolation into public entertainment.'],
+    ['On the train', [2,0,3,0,3, 4,0,4,0,3], 'Retaliates against a defenseless spy after the threat has passed.'],
+    ['The necklace', [3,0,3,2,0, 4,1,3,0,4], 'Family and survival matter. Coercion constrains his options but he still chooses the method and exposes bystanders.'],
+    ['Poisoned mead', [3,0,3,2,0, 4,1,4,0,4], 'A second indirect attempt after the first has already demonstrated the danger to others.'],
+    ['The cabinet', [3,0,3,2,0, 4,1,3,0,3], 'Enables an armed incursion under credible threats without attributing every attacker’s act to him.'],
+    ['A lowering wand', [0,1,2,2,0, 4,0,4,3,0], 'He does not cast the curse. Fear, relief and reluctance to kill are plausible. No completed defection or rescue.'],
+    ['At the Manor', [0,1,2,2,0, 4,0,3,1,0], 'Withholds certainty, but recognition and intent are unclear. No assumption that he planned the escape.'],
+    ['The diadem hunt', [1,0,3,1,0, 4,0,3,0,3], 'Attempts capture for advantage. Crabbe chooses the lethal fire independently.'],
+  ],
+  voldemort: [
+    ['The Chamber opens', [4,0,4,0,2, 4,0,4,0,4], 'Targets children for their ancestry. The campaign makes others suffer by design.'],
+    ['Blaming Hagrid', [3,0,4,0,0, 4,0,4,0,3], 'Engineers an innocent pupil’s expulsion to keep his own place. A lasting injustice without total control over Hagrid’s life.'],
+    ['The Riddle house', [4,0,4,0,2, 4,0,4,0,4], 'Revenge extends to two grandparents and a framed uncle. No imminent danger.'],
+    ['Hepzibah’s treasures', [4,0,4,0,0, 4,0,4,0,4], 'Uses trust and a vulnerable scapegoat to acquire trophies.'],
+    ['Godric’s Hollow', [4,0,4,0,0, 4,0,4,0,4], 'A possible future rival poses no immediate threat. Killing Lily is a means to reach Harry.'],
+    ['The spare', [4,0,4,0,0, 4,0,4,0,4], 'Disposes of an unwanted witness through an agent.'],
+    ['An audience', [3,0,3,0,4, 4,0,4,0,4], 'Deliberate suffering and humiliation help reassert dominance.'],
+    ['The Elder Wand', [4,0,4,0,0, 4,0,4,0,4], 'Kills someone he considers loyal for the supposed allegiance of a wand.'],
+  ],
   snape: [
     ['The Death Eater', [2,0,4,0,0, 4,0,3,1,2], 'Voluntarily joins a violent movement. No specific killing inferred.'],
     ['The prophecy', [3,0,3,0,0, 4,0,3,0,3], 'Endangers a child by informing Voldemort. Foreseeable danger without knowing the target.'],

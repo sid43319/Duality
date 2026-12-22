@@ -3,6 +3,11 @@
  * shown on the same page. tools/check-data.mjs checks that everyone has one.
  */
 export const VERDICTS: Record<string, string> = {
+  katara: 'Katara uses bloodbending twice. The first time, her friends are about to die. The second, she wants answers from a man she thinks killed her mother. When she finds the right man, she lets him live and keeps the right to refuse him forgiveness.',
+  grievous: 'A Jedi attacks in his own lair. Men in escape pods can do nothing to him. Grievous kills in both situations, but only one puts his life in immediate danger. On the Invisible Hand he takes the escape he denied those men.',
+  euphemia: 'Euphemia puts her name between soldiers, her life between a bombardment and Suzaku, and her claim to the throne behind a compromise. Her plan still leaves Britannia in charge. The massacre is real. The command that made her order it was Lelouch’s.',
+  draco: 'No one makes Draco humiliate Hermione. By the time he faces Dumbledore, his family’s lives are on the line. His wand starts to drop, but the people he let into Hogwarts are already climbing the stairs. At the Manor, even his hesitation leaves room for doubt.',
+  voldemort: 'At school he lets Hagrid take the blame. At the height of his power he sacrifices Snape for a wand. Even when he has everything a follower could give him, Voldemort can still find a use for their death.',
   lelouch: 'He wanted a gentle world for his sister and spent other people to build it. Shirley’s father, Euphie and the Geass Order all paid. What sets him apart is the end: he put his own name and life on the same bill.',
   suzaku: 'He told Zero that results won the wrong way are worthless, then fired the F.L.E.I.J.A. and took over Zero’s mask. His rules kept failing him. The need to protect never did, and it cost him his own name.',
   kallen: 'She followed Zero without a face, then without his trust. When she learned the truth she walked away from Lelouch twice, but never from Japan. Her loyalty was to the cause, and she proved it by fighting the man she had once followed.',

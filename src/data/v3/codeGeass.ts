@@ -10,6 +10,16 @@ export const hostages = {
 } as const;
 
 export const codeGeass: Scores = {
+  euphemia: [
+    ['Cease fire', [0,3,0,4,0, 4,3,4,0,0], 'Uses legitimate authority to stop an immediate threat at the cost of anonymity.'],
+    ['The hotel', [0,3,0,4,0, 4,3,4,4,0], 'Exposes herself to lethal danger to divert the captors from another hostage.'],
+    ['Rescuing Cornelia', [1,3,2,3,0, 4,2,3,1,0], 'Protects a life through armed intervention. Family loyalty and the risks passed to a pilot both count.'],
+    ['Her knight', [0,2,1,4,0, 4,0,4,1,0], 'Challenges exclusion and backs someone she cares about. An appointment does not undo the occupation.'],
+    ['In the crossfire', [0,1,1,4,0, 4,2,3,4,1], 'Attempts to save Suzaku at mortal risk. Credit the attempt without assuming she prevented the strike.'],
+    ['The special zone', [0,2,1,4,0, 4,0,4,1,0], 'Proposes concrete civil recognition inside a limited area. Neither liberation nor the later massacre is an intended result.'],
+    ['The succession', [0,2,1,4,0, 4,0,4,3,0], 'Gives up dynastic power for reconciliation, with Nunnally’s future a personal concern.'],
+    ['The forced order', [4,0,0,0,0, 0,0,4,0,4], 'Devastating harm under total compulsion. No motive or voluntary choice attributed to her. Excluded from all personal scores.'],
+  ],
   lelouch: [
     ['The schoolboy', [0,2,3,3,0, 4,2,3,1,1], 'Concealment protects both siblings.'],
     ['The contract', [4,1,4,1,0, 4,2,4,1,4], 'Immediate threat, but a nonlethal command seems possible.'],

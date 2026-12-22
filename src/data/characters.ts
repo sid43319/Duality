@@ -14,6 +14,7 @@ export const UNIVERSES: Record<UniverseId, Universe> = {
 
 /** How the site refers to a character in a sentence, without a title: 'Prince Zuko' -> 'Zuko'. */
 const SHORT: Record<string, string> = {
+  voldemort: 'Voldemort', grievous: 'Grievous',
   palpatine: 'Palpatine', joker: 'The Joker', fisk: 'Fisk', snape: 'Snape', dumbledore: 'Dumbledore',
   ayanokoji: 'Ayanokoji', kushida: 'Kushida', horikita: 'Horikita', frank: 'Frank', maul: 'Maul', dooku: 'Dooku',
 };

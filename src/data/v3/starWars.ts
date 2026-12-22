@@ -1,6 +1,16 @@
 import type { Scores } from './scores';
 
 export const starWars: Scores = {
+  grievous: [
+    ['No witnesses', [4,0,4,0,0, 4,0,4,0,4], 'Orders defenseless witnesses killed to preserve an advantage. Secrecy is not protective necessity.'],
+    ['Medical transports', [3,0,4,0,0, 4,0,4,0,4], 'Targets evacuees with a disabling weapon in space. Severe danger without claiming every patient died.'],
+    ['Inside the lair', [4,0,4,0,0, 4,3,4,1,0], 'Lethal combat against an armed intruder. Immediate danger matters more than the choice of weapon.'],
+    ['A captive Jedi', [3,0,4,0,3, 4,0,4,0,4], 'Deliberately displays suffering for intimidation and bait. The prisoner is already subdued.'],
+    ['Facing Tarpals', [4,0,4,0,0, 4,2,4,1,0], 'Kills an armed opponent in close combat with capture an alternative. Self-preservation is credible.'],
+    ['Dathomir', [4,0,4,0,1, 4,0,4,1,4], 'Executes a collective reprisal. Fighting defenders does not justify exterminating the coven.'],
+    ['Taking the Chancellor', [2,0,4,0,0, 4,0,3,1,3], 'Treats a captive as leverage. No evidence that Grievous knows Palpatine is Sidious.'],
+    ['An escape pod', [3,0,4,0,0, 4,1,4,0,3], 'Chooses a hazardous exit for himself at the expense of everyone on the bridge.'],
+  ],
   palpatine: [
     ['The kindly senator', [1,1,4,0,0, 4,0,4,0,2], 'Grooms Anakin for future influence.'],
     ['The blockade', [3,0,4,0,0, 4,0,4,0,4], 'Engineers a crisis to gain office.'],

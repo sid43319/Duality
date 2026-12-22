@@ -101,6 +101,21 @@ try {
     complete[c.id] = profile;
   }
   assert.deepEqual(Object.keys(complete).sort(), Object.keys(batch).sort());
+  const { journeyCopy } = await server.ssrLoadModule('/src/data/v3/copy.ts');
+  const pathName = p => journeyCopy(p.summary.journey.pattern, p.timeline.filter(t => t.reading.weight)).name;
+  const euphy = complete.euphemia;
+  const order = euphy.timeline.find(t => t.scene.title === 'The forced order');
+  assert.equal(order.reading.weight, 0);
+  assert.deepEqual(euphy.summary, summarize(euphy.timeline.filter(t => t !== order).map(t => t.reading)));
+  assert.equal(pathName(euphy), 'Consistently light');
+  assert.notEqual(pathName(complete.katara), pathName(complete.anakin));
+  const read = (id, title) => complete[id].timeline.find(t => t.scene.title === title).reading;
+  const rescueHama = read('katara', 'Hama’s lesson'), revenge = read('katara', 'The wrong man');
+  assert.equal(rescueHama.x, revenge.x);
+  assert.ok(rescueHama.culpability < revenge.culpability);
+  assert.ok(read('grievous', 'No witnesses').culpability > read('grievous', 'Inside the lair').culpability);
+  assert.equal(complete.draco.continuity, 'single');
+  assert.equal(complete.voldemort.continuity, 'single');
   for (const [id, before, after] of [
     ['snape', 'The prophecy', 'Lily'], ['zuko', 'Hiring the assassin', 'The apology'],
     ['hermione', 'Staying with Harry', 'Malfoy Manor'],

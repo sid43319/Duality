@@ -1,6 +1,16 @@
 import type { Scores } from './scores';
 
 export const avatar: Scores = {
+  katara: [
+    ['The prison rig', [0,3,1,4,0, 4,2,3,4,0], 'Risks imprisonment to help the captives. They make their own decision to fight.'],
+    ['The scroll', [1,1,3,1,0, 4,0,2,1,1], 'Training matters to her personally and can help Aang. Theft exposes others to a foreseeable chase.'],
+    ['The last water', [0,4,0,4,0, 4,4,4,2,0], 'Spends an irreplaceable resource to save a life. Affection alone does not imply selfishness.'],
+    ['The Painted Lady', [1,3,0,4,0, 4,2,3,3,1], 'Provides relief to enemy civilians while misleading her team and risking the mission.'],
+    ['Hama’s lesson', [1,4,0,4,0, 4,4,4,2,4], 'Overrides autonomy to prevent an imminent killing with no evident safer alternative. Forced circumstances still leave her control of the act.'],
+    ['The wrong man', [2,0,4,0,1, 4,0,4,0,4], 'Uses bodily control in pursuit of revenge. The commander poses no comparable immediate threat to her friends.'],
+    ['Facing Yon Rha', [1,1,2,2,0, 4,0,4,1,2], 'Terrifies a defenseless man but deliberately stops short. Restraint is different from an independent rescue.'],
+    ['Saving Zuko', [0,4,0,4,0, 4,4,4,1,0], 'Treats a life-threatening injury. The immediate danger to the healer has passed.'],
+  ],
   zuko: [
     ['The war meeting', [0,1,0,4,0, 4,3,3,2,0], 'Speaks for the soldiers. Punishment is imposed.'],
     ['Kyoshi Island', [3,0,4,0,1, 4,0,4,0,3], 'Endangers homes for his own restoration.'],

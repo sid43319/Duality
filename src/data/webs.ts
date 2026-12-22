@@ -42,9 +42,13 @@ export interface Web {
 
 export const WEBS: Record<UniverseId, Web> = {
   cg: {
-    blurb: 'A prince in exile, his best friend on the other side of the war, and the two girls who loved the boy behind the mask.',
-    at: { lelouch: [290, 330], suzaku: [710, 330], kallen: [500, 120], shirley: [500, 540] },
+    blurb: 'A prince fighting his own empire, a friend trying to reform it and a princess who believes she can bring them together.',
+    at: { lelouch: [290, 330], suzaku: [710, 330], kallen: [390, 110], shirley: [400, 530], euphemia: [680, 105] },
     ties: [
+      { a: 'euphemia', b: 'suzaku', kind: 'love', label: 'chose him as her knight',
+        text: 'Euphemia chooses a Japanese soldier in front of the very people who question his right to serve. Their feelings for each other outgrow the appointment.' },
+      { a: 'lelouch', b: 'euphemia', kind: 'family', label: 'nearly made peace with his half-sister',
+        text: 'Her offer wins him over. Then his Geass activates during a terrible example, forcing her to give the order that destroys their agreement.' },
       { a: 'lelouch', b: 'suzaku', kind: 'friends', label: 'grew up as his best friend',
         text: 'They became best friends as boys in Japan, just before Britannia invaded. In the end Suzaku puts on the Zero mask to carry out the Zero Requiem Lelouch planned.' },
       { a: 'suzaku', b: 'lelouch', kind: 'betrayal', label: 'handed him to the Emperor',
@@ -63,9 +67,13 @@ export const WEBS: Record<UniverseId, Web> = {
     at: {
       palpatine: [500, 95], maul: [170, 120], dooku: [830, 120],
       obiwan: [190, 360], anakin: [500, 320], mace: [810, 360],
-      luke: [330, 550], yoda: [680, 550],
+      luke: [330, 550], yoda: [680, 550], grievous: [655, 205],
     },
     ties: [
+      { a: 'dooku', b: 'grievous', kind: 'mentor', label: 'trained him to fight Jedi',
+        text: 'Dooku teaches Grievous lightsaber combat. He also sends the general to settle his feud with the Nightsisters.' },
+      { a: 'obiwan', b: 'grievous', kind: 'enemies', label: 'hunted him to Utapau',
+        text: 'After repeated clashes during the Clone Wars, Obi-Wan kills Grievous with a blaster on Utapau.' },
       { a: 'obiwan', b: 'anakin', kind: 'mentor', label: 'trained him',
         text: 'Obi-Wan trains Anakin from a boy and calls him his brother. When Anakin falls, they duel on Mustafar and Obi-Wan leaves him burning.' },
       { a: 'palpatine', b: 'anakin', kind: 'manipulation', label: 'groomed him',
@@ -102,9 +110,13 @@ export const WEBS: Record<UniverseId, Web> = {
   },
 
   atla: {
-    blurb: 'A banished prince between the uncle who believed in him and the sister who never stopped competing, and the Avatar he hunted.',
-    at: { iroh: [230, 160], azula: [770, 160], zuko: [500, 330], aang: [500, 535] },
+    blurb: 'A banished prince hunts the Avatar. The waterbender who helps the Avatar escape will one day save the prince’s life too.',
+    at: { iroh: [230, 160], azula: [770, 160], zuko: [500, 330], aang: [300, 535], katara: [700, 535] },
     ties: [
+      { a: 'katara', b: 'aang', kind: 'saved', label: 'brought him back with spirit water',
+        text: 'After Azula strikes Aang with lightning, Katara uses the water she has carried from the North Pole to save him.' },
+      { a: 'zuko', b: 'katara', kind: 'saved', label: 'took a lightning strike for her',
+        text: 'Azula aims at Katara during the duel. Zuko intercepts the bolt and Katara heals him after subduing Azula.' },
       { a: 'iroh', b: 'zuko', kind: 'mentor', label: 'raised him like a son',
         text: 'Iroh follows Zuko into exile and teaches him what his father never did. Zuko betrays him at Ba Sing Se, and Iroh forgives him the moment he comes back.' },
       { a: 'azula', b: 'zuko', kind: 'rivals', label: "fought him for their father's favor",
@@ -167,9 +179,17 @@ export const WEBS: Record<UniverseId, Web> = {
   },
 
   hp: {
-    blurb: 'Three friends at the centre, and above them two men playing a long, secret game with Harry\'s life.',
-    at: { dumbledore: [290, 130], snape: [710, 130], harry: [500, 320], ron: [270, 520], hermione: [730, 520] },
+    blurb: 'Harry has two friends he can count on. Across the castle, a boy who grew up despising him is learning what serving Voldemort costs.',
+    at: { dumbledore: [230, 125], snape: [520, 105], harry: [450, 315], ron: [240, 520], hermione: [610, 520], draco: [825, 365], voldemort: [805, 120] },
     ties: [
+      { a: 'voldemort', b: 'harry', kind: 'enemies', label: 'tried to kill him as a baby',
+        text: 'Voldemort acts on a prophecy. Lily dies protecting Harry and the curse rebounds on its caster.' },
+      { a: 'voldemort', b: 'draco', kind: 'manipulation', label: 'ordered him to kill Dumbledore',
+        text: 'Draco faces a threat to his entire family. His attempts put Katie Bell and Ron Weasley in the hospital.' },
+      { a: 'draco', b: 'dumbledore', kind: 'enemies', label: 'disarmed him on the tower',
+        text: 'Dumbledore offers to protect the Malfoys. Draco starts to lower his wand before the other Death Eaters arrive.' },
+      { a: 'draco', b: 'harry', kind: 'rivals', label: 'hesitated to identify him',
+        text: 'After years of hostility, Draco stops short of a firm identification when Harry is brought to Malfoy Manor with a swollen face.' },
       { a: 'dumbledore', b: 'snape', kind: 'manipulation', label: 'made him his spy, and his killer',
         text: 'Snape begs Dumbledore to save Lily and spends the rest of his life as his spy. At Dumbledore\'s own request, Snape kills him on the Astronomy Tower.' },
       { a: 'snape', b: 'harry', kind: 'saved', label: 'protected him in secret',
