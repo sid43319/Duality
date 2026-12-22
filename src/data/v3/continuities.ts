@@ -27,7 +27,7 @@ export function memberships(id: string, title: string, universe: string): string
     return keys;
   }
   if (universe === 'hp') return book;
-  if (['cg', 'sw', 'atla'].includes(universe)) return ['main'];
+  if (['cg', 'sw', 'atla', 'dd'].includes(universe)) return ['main'];
   throw new Error('Declare continuities before migrating ' + id);
 }
 

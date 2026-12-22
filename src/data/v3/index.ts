@@ -4,13 +4,14 @@ import { selectScenes } from './revisions';
 import { codeGeass, hostages } from './codeGeass';
 import { starWars } from './starWars';
 import { avatar } from './avatar';
+import { daredevil } from './daredevil';
 import { bookSources, harryPotter } from './harryPotter';
 import type { Scores } from './scores';
 
 import { memberships, summarizeTimelines } from './continuities';
 
 export const migrated: Partial<Record<Character['universe'], Scores>> = {
-  cg: codeGeass, sw: starWars, atla: avatar, hp: harryPotter,
+  cg: codeGeass, sw: starWars, atla: avatar, hp: harryPotter, dd: daredevil,
 };
 
 export function profileV3(character: Character) {
