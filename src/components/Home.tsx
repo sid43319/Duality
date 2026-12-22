@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
 import type { Profile, RankKey } from '../model';
-import type { UniverseId } from '../types';
 import { Atlas } from './Atlas';
 import { Dilemma } from './Dilemma';
-import { Method, Worlds } from './HomeParts';
+import { Method } from './HomeParts';
 import type { Section } from './Nav';
 import { Poster } from './Poster';
 import { Rankings } from './Rankings';
+import { Worlds } from './Worlds';
 
 function Landing() {
   const [featured, setFeatured] = useState('anakin');
@@ -32,7 +32,7 @@ export function Home({ section, profiles, order, open }: {
     {section === 'spotlight' && <Landing />}
     {section === 'map' && <Atlas start="anakin" />}
     {section === 'rankings' && <div className="wrap"><Rankings order={order} profiles={profiles} onPick={open} /></div>}
-    {section === 'worlds' && <div className="wrap"><Worlds only={null} onSolo={(u: UniverseId | null) => { location.hash = u ? '/world/' + u : 'worlds'; }} /></div>}
+    {section === 'worlds' && <Worlds />}
     {section === 'method' && <div className="wrap"><Method /></div>}
   </main>;
 }

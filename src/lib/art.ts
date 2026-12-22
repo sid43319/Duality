@@ -10,6 +10,7 @@ const SIZES = sizes as Record<string, number[]>;
 const url = (path: string) => `${import.meta.env.BASE_URL}${path}.webp`;
 export const stillUrl = (id: string, still?: number) => still ? url(`moments/${id}-${still}`) : null;
 export const sceneUrl = (name: string) => url('scenes/' + name);
+export const backdropUrl = (universe: string) => url('backdrops/' + universe);
 export const faceUrl = (id: string) => url(`characters/face/${id}`);
 
 /** The large picture for a signature scene, or null when the scene is told small. */

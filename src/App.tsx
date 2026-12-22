@@ -5,7 +5,7 @@ import { Home } from './components/Home';
 import { SectionNav, sections, type Section } from './components/Nav';
 import { Profile as ProfilePage } from './components/Profile';
 import { Quiz } from './components/Quiz';
-import { Webs } from './components/Webs';
+import { World } from './components/Worlds';
 import type { UniverseId } from './types';
 
 const PROFILES: Record<string, Profile> = Object.fromEntries(CHARACTERS.map((c) => [c.id, profile(c)]));
@@ -47,7 +47,7 @@ export default function App() {
     <>
       {(section || (id && BY_ID[id])) && <SectionNav active={section} />}
       {world
-        ? <Webs key={world} u={world} profiles={PROFILES} />
+        ? <World key={world} u={world} />
         : id === 'quiz'
         ? <Quiz profiles={PROFILES} open={open} />
         : section
