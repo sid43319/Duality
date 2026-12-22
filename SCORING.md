@@ -1,0 +1,45 @@
+# Duality 3.0 scoring rubric
+
+This is the baseline for calibration. The numbers express editorial judgments about selected choices. They are neither probabilities nor a measure of a person's worth. Keep the math in the authoring tools.
+
+## Select the evidence
+
+Use one decision or deliberate omission at a time, in story order within one continuity. Record the scene, choice, realistic alternatives, affected groups and what the character knew then. Split different decisions when the evidence allows. Never treat a later good result as proof of good intent. Keep disputed motives explicit and compare plausible readings. Missing evidence is not a zero. Leave an unscorable decision out and flag the gap.
+
+Score in whole steps from 0 to 4. Use 1 and 3 between the anchors below. Impact alone uses 1 to 5. Reuse existing impact for the pilot.
+
+| Input | 0 | 2 | 4 |
+|---|---|---|---|
+| Harm | No damage | Serious reversible injury or distress | Death, devastation or lasting severe trauma |
+| Benefit | No gain for others | Meaningful protection or relief | Life saved or lasting liberation |
+| Self-interest | No personal aim | Personal gain matters | Personal gain is a driving goal |
+| Benevolence | No aim to help | Others' welfare matters | Protecting others is a driving goal |
+| Malice | Suffering unwanted or incidental | Suffering partly desired | Suffering is a primary goal |
+| Agency | No control over the act | Substantially impaired choice | Free control |
+| Necessity | Clear safer way to prevent the threat, or no threat | Safer options uncertain | No feasible less harmful response to imminent harm |
+| Awareness | Harm unforeseeable | Serious risk reasonably foreseeable | Harm known or intended |
+| Sacrifice | Nothing willingly risked | Meaningful personal loss accepted | Life or entire future knowingly offered |
+| Rights violation | No infringement | Significant deception or intrusion | Enslavement, murder or total override of autonomy |
+
+Impact measures how revealing the choice is across the story. Use 1 for a small clue, 3 for a substantial test and 5 for a defining commitment. Do not count casualties again here. Score harm and benefit separately across everyone affected, including enemies. A threat can cause terror even when no one dies. Score rights independently of injury. A necessary lethal defense can inflict grave harm without being murder.
+
+Fear, grief, manipulation, loyalty, beneficiaries and confidence belong in notes. Reduce agency only for demonstrated loss of control. Under total compulsion retain the event and its consequences, but exclude it from personal scores and trajectory. Score any earlier voluntary contribution separately. Necessity concerns protection from harm, never how useful violence was for gaining power.
+
+## Formulas
+
+Divide the ten ratings by 4. Keep impact as the weight w.
+
+* Conduct X = 100 max(harm, rights). Use the worse infringement once. This axis describes severity even in self-defense.
+* Purpose Y = 50 (1 + benevolence - max(self-interest, malice)). Mixed and absent motives can share a midpoint. Preserve the component scores and beneficiary notes to distinguish them.
+* Culpability C = X × agency × awareness × (1 - 0.75 necessity). Necessity mitigates without erasing the event. The 75% cap is an editorial choice.
+* Responsibility-adjusted reading L = (100 - C + Y) / 2. Use this for change over time only. The visible path uses X and Y. A high L alone cannot establish virtue.
+* Position = separate weighted means of X and Y. Report benefit, sacrifice and the other inputs separately. Benefit cannot cancel harm, and sacrifice buys no credit. Retain the three independent editorial ethical lenses. Never feed those judgments back into the coordinates.
+* Range = max L minus min L. Variability = sqrt(sum(w (L - mean L)^2) / sum(w)). Compass span = greatest pairwise XY distance / sqrt(2). Dark exposure = share of eligible weight with L <= 30. It measures the sample, not time spent in darkness.
+
+## Journey
+
+Require at least three voluntary decisions. Find the largest drop from an earlier high to a later low. Keep the earliest tied pair. Recovery is final L minus that low. Divide by the drop only for drops of at least 30. Values above 100% are possible.
+
+For a drop of at least 30 from >= 65 to <= 30, count consecutive closing readings >= 65. Two or more indicate sustained recovery. One indicates a final reversal, even if the act is heroic. A dark ending with two consecutive dark choices indicates a sustained fall. Otherwise report an unresolved fall. Without that drop, report low variation for range < 20, then rising or declining for endpoint shifts of at least 25, otherwise mixed. These describe evidence, not forgiveness. Never infer a completed redemption from one scene.
+
+Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
