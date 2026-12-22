@@ -50,7 +50,18 @@ If at least two severe decisions account for at least half the weight, use only 
 4. Self-interest >= 60 gives harm driven by self-interest.
 5. Otherwise use mixed motives behind harm.
 
-For the remaining profiles, use overall motives. Benevolence >= 75 with malice < 25 gives protective. Self-interest >= 75 with benevolence < 25 gives self-interested. Otherwise use mixed motives. These cutoffs and rule order are editorial hypotheses. Check sensitivity before publishing labels. Pooled identities summarize the sampled versions only.
+For remaining profiles count separate eligible scenes, independent of impact. Protection means benevolence >= 75. Costly protection also requires sacrifice >= 75. Serious self-interest requires severe conduct, culpability >= 50, self-interest >= 75 and benevolence below 50. Return the first match and keep all evidence counts available.
+
+1. Two costly protective choices and one instance of malice >= 75 with conduct >= 50 give self-sacrifice and cruelty.
+2. Two protective choices with severe conduct and culpability >= 50 give protective aims, harmful means.
+3. Two protective and two seriously self-interested choices indicate tension between self-interest and care.
+4. Two costly protective choices give self-sacrificing protector.
+5. Overall benevolence >= 75 with malice < 25 gives protective.
+6. Two protective acts with conduct <= 25 plus one seriously self-interested choice give compassion alongside serious harm.
+7. Two protective choices with overall benevolence above self-interest give inclined to protect.
+8. Overall self-interest >= 75 with benevolence < 25 gives self-interested. Otherwise use mixed motives.
+
+These cutoffs and rule order are editorial hypotheses. Pooled identities summarize the sampled versions only.
 
 ## Journey
 
@@ -60,7 +71,23 @@ Supportive decisions require L >= 65 and benevolence >= 50. A dark decision has 
 
 Look for a supportive decision followed by a dark one. Corroborate the fall with two supportive decisions before a dark choice, two dark choices after a supportive one, or two consecutive supportive decisions at the end following the fall. These labels are independent of the largest numerical drop. Two or more consecutive supportive closing decisions indicate sustained recovery. One indicates a final reversal. Two consecutive dark closing decisions indicate a sustained fall. Otherwise report an unresolved fall.
 
-Without a corroborated fall, report low variation for range < 20. Compare the first two readings with the last two. Rising requires both closing decisions to be supportive and each at least 25 above both opening readings. Declining requires each closing reading at least 25 below both opening readings. Otherwise report mixed, meaning no clear direction. These describe evidence, not forgiveness.
+Without a corroborated fall, check for an early turnaround. Require a dark opening, at least three later choices all scoring >= 65, a supportive majority among those later choices and two supportive closing decisions. This describes the recorded sequence only. It cannot date an internal change of heart.
+
+Otherwise report low variation for range < 20. Compare the first two readings with the last two. Rising requires both closing decisions to be supportive and each at least 25 above both opening readings. Declining requires each closing reading at least 25 below both opening readings. Otherwise report mixed, meaning no clear direction. These describe evidence, not forgiveness.
+
+## Scene coverage review after batch 2
+
+Run `node tools/audit-moments.mjs` for all migrated profiles. Counts exclude compelled events. Mild means X <= 25 and severe means X >= 75. Max shift is the largest straight-line movement in compass points after omitting one eligible scene. A large shift can identify a defining moment. It does not prove bias.
+
+Across 1,863 one-step rating changes, identity changes increased from 16 to 24 with the more specific labels. The single-history trajectory change count went from 21 to 22. Earlier batch reports below are historical.
+
+* Snape moves 19.9 points without The tower. The classroom condenses years of conduct into one choice. Compare individual teaching decisions before drawing conclusions about frequency.
+* The siege is Iroh's only severe decision. Removing it moves him 15.8 points and removes the evidence for a turnaround. Seek another independently documented pre-withdrawal decision before treating the early baseline as well sampled.
+* Harry's pooled identity changes in five of six omissions. Prefer separate book and film interpretations. Hermione has only one mild choice in six. Check for omitted everyday acts of care.
+* Dumbledore's label changes in four of six omissions. The plan overlaps several years of other choices. Check for repeated credit or blame. His broad label alone understates the cost of protection.
+* Yoda's Order 66 and Aang's ocean spirit move their positions 18.3 and 17.6 points respectively. Show necessity and control alongside severity.
+
+Select scenes across story phases, relationships, ordinary conduct and crises. Look for counterexamples to the current interpretation. Avoid equal quotas for good and bad acts. Verify any additions before changing the indexed stills. Do not remove a pivotal scene just to stabilize a label.
 
 Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
 

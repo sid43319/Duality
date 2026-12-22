@@ -42,6 +42,16 @@ function identity(active: Reading[], total: number) {
   });
   const overall = motives(active, total);
   const duringHarm = weight ? motives(severe, weight) : null;
+  // Recurring behaviour needs separate decisions, even for a high-impact scene.
+  const protecting = active.filter(e => e.benevolence >= 75);
+  const evidence = {
+    protection: protecting.length,
+    costlyProtection: protecting.filter(e => e.sacrifice >= 75).length,
+    riskyProtection: protecting.filter(e => e.x >= 75 && e.culpability >= 50).length,
+    personalGain: severe.filter(e => e.selfInterest >= 75 && e.benevolence < 50 && e.culpability >= 50).length,
+    cruelty: active.filter(e => e.malice >= 75 && e.x >= 50).length,
+    restraint: protecting.filter(e => e.x <= 25).length,
+  };
   function label() {
     if (duringHarm && severe.length >= 2 && share >= 50) {
       if (duringHarm.malice >= 60) return 'deliberate cruelty';
@@ -53,11 +63,17 @@ function identity(active: Reading[], total: number) {
       if (duringHarm.selfInterest >= 60) return 'harm driven by self-interest';
       return 'mixed motives behind harm';
     }
+    if (evidence.costlyProtection >= 2 && evidence.cruelty) return 'self-sacrifice and cruelty';
+    if (evidence.riskyProtection >= 2) return 'protective aims, harmful means';
+    if (evidence.protection >= 2 && evidence.personalGain >= 2) return 'torn between self-interest and care';
+    if (evidence.costlyProtection >= 2) return 'self-sacrificing protector';
     if (overall.benevolence >= 75 && overall.malice < 25) return 'protective';
+    if (evidence.restraint >= 2 && evidence.personalGain) return 'compassion alongside serious harm';
+    if (evidence.protection >= 2 && overall.benevolence > overall.selfInterest) return 'inclined to protect';
     if (overall.selfInterest >= 75 && overall.benevolence < 25) return 'self-interested';
     return 'mixed motives';
   }
-  return { label: label(), severeShare: share, duringHarm, overall };
+  return { label: label(), evidence, severeShare: share, duringHarm, overall };
 }
 
 function journey(events: Reading[], darkExposure: number) {
@@ -103,6 +119,11 @@ function journey(events: Reading[], darkExposure: number) {
     if (establishedFall) {
       if (closingRun) return closingRun >= 2 ? 'sustained recovery' : 'final reversal';
       return last <= 30 && previous <= 30 ? 'sustained fall' : 'unresolved fall';
+    }
+    // A story may open in darkness and turn early, without a recorded fall.
+    if (values[0] <= 30 && values.length >= 4 && closingRun >= 2 &&
+        values.slice(1).every(v => v >= 65) && highs.slice(1).filter(Boolean).length * 2 > values.length - 1) {
+      return 'early turnaround';
     }
     if (Math.max(...values) - Math.min(...values) < 20) return 'low variation';
     // Both ends need corroboration. A single unusual endpoint cannot set the trend.

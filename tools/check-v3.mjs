@@ -38,6 +38,11 @@ try {
     assert.ok(decision(rescue.with(4, i + 1), 1).light <= decision(rescue.with(4, i), 1).light);
   }
   const fall = summarize([good, good, bad, bad]);
+  assert.equal(summarize([bad, neutral, good, good, good]).journey.pattern, 'early turnaround');
+  assert.notEqual(summarize([bad, bad, good, good, good]).journey.pattern, 'early turnaround');
+  assert.equal(summarize([bad, neutral, good, good]).journey.pattern, 'early turnaround');
+  assert.notEqual(summarize([bad, neutral, neutral, good, good]).journey.pattern, 'early turnaround');
+  assert.notEqual(summarize([bad, neutral, good, good, bad]).journey.pattern, 'early turnaround');
   const rebound = summarize([good, bad, bad, good]);
   assert.equal(summarize([bad, bad, good, neutral, bad, neutral]).journey.pattern, 'mixed');
   assert.equal(summarize([neutral, bad, bad, good]).journey.pattern, 'mixed');
@@ -64,6 +69,9 @@ try {
   assert.equal(summarize([good, good, good]).identity.duringHarm, null);
   const instrumental = decision(attack.with(4, 0), 1);
   const protectiveForce = decision(rescue.with(0, 4), 1);
+  const defense = decision(comfort.with(0, 4).with(6, 4), 1);
+  assert.equal(summarize([defense, good, good]).identity.evidence.personalGain, 0);
+  assert.equal(summarize([protectiveForce, protectiveForce, good, good, good]).identity.evidence.riskyProtection, 0);
   assert.equal(summarize([instrumental, instrumental, good]).identity.label, 'instrumental harm');
   assert.equal(summarize([bad, bad, good]).identity.label, 'deliberate cruelty');
   assert.equal(summarize([protectiveForce, protectiveForce, bad]).identity.label, 'protective aims, harmful means');
@@ -102,6 +110,7 @@ try {
     const identity = result.identity.label;
     assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
     const pattern = result.journey?.pattern ?? 'pooled';
+    if (id === 'iroh') assert.equal(pattern, 'early turnaround');
     if (['harry', 'ron', 'hermione'].includes(id)) {
       assert.equal(result.journey, null);
       assert.deepEqual(Object.keys(profile.byMedium).sort(), ['book', 'film']);
