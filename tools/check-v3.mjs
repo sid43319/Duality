@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
-import { cases } from './calibration.mjs';
+import { cases, hostages } from './calibration.mjs';
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -45,11 +45,24 @@ try {
   assert.equal(decision(attack.with(4, 0), 1).x, bad.x);
   assert.equal(summarize([bad, bad, bad]).journey.pattern, 'persistently dark');
   assert.equal(summarize([good, bad, bad, bad]).journey.pattern, 'sustained fall');
+  assert.equal(summarize([good, bad]).identity, null);
+  assert.deepEqual(fall.identity, rebound.identity);
+  assert.deepEqual(fall.identity, summarize([bad, good, forced, bad, good], 'pooled').identity);
+  assert.equal(summarize([good, good, good]).identity.duringHarm, null);
+  const instrumental = decision(attack.with(4, 0), 1);
+  const protectiveForce = decision(rescue.with(0, 4), 1);
+  assert.equal(summarize([instrumental, instrumental, good]).identity.label, 'instrumental harm');
+  assert.equal(summarize([bad, bad, good]).identity.label, 'deliberate cruelty');
+  assert.equal(summarize([protectiveForce, protectiveForce, bad]).identity.label, 'protective aims, harmful means');
 
   const report = [];
   const full = ['joker', 'palpatine', 'anakin', 'lelouch'];
   for (const [id, rows] of Object.entries(cases)) {
-    const { moments } = CHARACTERS.find(c => c.id === id);
+    const moments = [...CHARACTERS.find(c => c.id === id).moments];
+    if (id === 'lelouch') {
+      assert.equal(moments.at(-1).title, 'Zero Requiem');
+      moments.splice(-1, 0, hostages);
+    }
     if (full.includes(id)) {
       assert.deepEqual(rows.map(r => r[0]).sort(), moments.map(m => m.title).sort());
     }
@@ -68,6 +81,8 @@ try {
     });
     const continuity = id === 'joker' ? 'pooled' : 'single';
     const result = summarize(events, continuity);
+    const identity = result.identity.label;
+    assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
     const pattern = result.journey?.pattern ?? 'pooled';
     if (id === 'joker' || id === 'palpatine') {
       const pilot = summarize(events.slice(-3));
@@ -75,9 +90,10 @@ try {
       if (id === 'joker') assert.equal(pilot.journey.pattern, 'persistently dark');
     }
     if (id === 'lelouch') {
-      // Stress test only. No extra scored scene in the canonical sample.
-      const withInterruption = [...events.slice(0, -1), bad, events.at(-1)];
-      assert.equal(summarize(withInterruption).journey.pattern, 'final reversal');
+      const before = summarize(events.filter((_, i) => rows[i][0] !== hostages.title));
+      assert.equal(before.journey.pattern, 'sustained recovery');
+      assert.equal(pattern, 'final reversal');
+      assert.equal(before.identity.label, identity);
     }
     if (full.includes(id) && result.journey) {
       const sensitive = rows.filter((_, i) =>
@@ -86,22 +102,26 @@ try {
     }
     if (id === 'anakin') assert.equal(pattern, 'final reversal');
     if (id === 'zuko') assert.equal(pattern, 'sustained recovery');
-    let flips = 0, trials = 0;
-    if (result.journey) rows.forEach(([, ratings], i) => ratings.forEach((value, j) => {
+    const omissions = rows.filter((_, i) =>
+      summarize(events.filter((_, j) => j !== i), continuity).identity?.label !== identity);
+    if (full.includes(id)) console.log(id, 'identity changes without:', omissions.map(r => r[0]));
+    let flips = 0, identityFlips = 0, trials = 0;
+    rows.forEach(([, ratings], i) => ratings.forEach((value, j) => {
       for (const next of [value - 1, value + 1]) {
         if (next < 0 || next > 4) continue;
         const alternative = decision(ratings.with(j, next), events[i].weight);
         trials++;
-        if (summarize(events.with(i, alternative)).journey?.pattern !== pattern) flips++;
+        const changed = summarize(events.with(i, alternative), continuity);
+        if (changed.identity?.label !== identity) identityFlips++;
+        if (changed.journey?.pattern !== result.journey?.pattern) flips++;
       }
     }));
     report.push({ id, scenes: rows.length, x: Math.round(result.position.x), y: Math.round(result.position.y),
-      malice: Math.round(result.malice), self: Math.round(result.selfInterest),
-      harmfulAid: Math.round(result.harmfulProtection), dark: Math.round(result.darkExposure),
-      run: result.journey?.longestDarkRun ?? '-', end: result.journey?.closingRun ?? '-',
-      pattern, flips, trials });
+      identity, pattern, identityFlips, flips: result.journey ? flips : '-', trials });
   }
   console.table(report);
+  console.log('Calibration decisions:', report.reduce((n, r) => n + r.scenes, 0),
+    'one-step trials:', report.reduce((n, r) => n + r.trials, 0));
 } finally {
   await server.close();
 }

@@ -25,6 +25,38 @@ export function decision(ratings: Ratings, impact: number) {
 
 type Reading = ReturnType<typeof decision>;
 
+// Use the same moments for conduct and motive. Kindness in unrelated scenes
+// must not turn cruelty into protective violence.
+function identity(active: Reading[], total: number) {
+  if (active.length < 3) return null;
+  const severe = active.filter(e => e.x >= 75);
+  const weight = severe.reduce((sum, e) => sum + e.weight, 0);
+  const share = 100 * weight / total;
+  const motives = (rows: Reading[], denominator: number) => ({
+    malice: rows.reduce((s, e) => s + e.weight * e.malice, 0) / denominator,
+    selfInterest: rows.reduce((s, e) => s + e.weight * e.selfInterest, 0) / denominator,
+    benevolence: rows.reduce((s, e) => s + e.weight * e.benevolence, 0) / denominator,
+  });
+  const overall = motives(active, total);
+  const duringHarm = weight ? motives(severe, weight) : null;
+  function label() {
+    if (duringHarm && severe.length >= 2 && share >= 50) {
+      if (duringHarm.malice >= 60) return 'deliberate cruelty';
+      if (duringHarm.benevolence >= 50) return 'protective aims, harmful means';
+      // Harm as a tool requires a substantial gap between personal gain and cruelty.
+      if (duringHarm.selfInterest >= 75 && duringHarm.selfInterest - duringHarm.malice >= 50) {
+        return 'instrumental harm';
+      }
+      if (duringHarm.selfInterest >= 60) return 'harm driven by self-interest';
+      return 'mixed motives behind harm';
+    }
+    if (overall.benevolence >= 75 && overall.malice < 25) return 'protective';
+    if (overall.selfInterest >= 75 && overall.benevolence < 25) return 'self-interested';
+    return 'mixed motives';
+  }
+  return { label: label(), severeShare: share, duringHarm, overall };
+}
+
 function journey(events: Reading[], darkExposure: number) {
   const values = events.map(e => e.light);
   if (values.length < 3) return null;
@@ -82,6 +114,7 @@ export function summarize(events: Reading[], continuity: 'single' | 'pooled' = '
   }
   return {
     position: { x: mean(e => e.x), y: mean(e => e.y) },
+    identity: identity(active, total),
     malice: mean(e => e.malice), selfInterest: mean(e => e.selfInterest),
     // Share of harmful conduct paired with an explicit aim to help.
     harmfulProtection: mean(e => e.x >= 75 && e.benevolence >= 75 ? 100 : 0),

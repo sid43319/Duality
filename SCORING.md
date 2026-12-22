@@ -37,6 +37,20 @@ Divide the ten ratings by 4. Keep impact as the weight w.
 * Position = separate weighted means of X and Y. Report benefit, sacrifice and the other inputs separately. Benefit cannot cancel harm, and sacrifice buys no credit. Retain the three independent editorial ethical lenses. Never feed those judgments back into the coordinates.
 * Range = max L minus min L. Variability = sqrt(sum(w (L - mean L)^2) / sum(w)). Compass span = greatest pairwise XY distance / sqrt(2). Dark exposure = share of eligible weight with L <= 30. It measures the sample, not time spent in darkness.
 
+## Moral identity
+
+Identity describes recurring choices in the sample, independent of order. It never uses the ending or feeds back into placement. Require three eligible decisions. Average each motive with impact weights both overall and within severe conduct (X >= 75). This keeps kindness elsewhere from recasting a harmful act as protective.
+
+If at least two severe decisions account for at least half the weight, use only their motives. Apply the first matching rule on a 0 to 100 scale.
+
+1. Malice >= 60 gives deliberate cruelty.
+2. Benevolence >= 50 gives protective aims, harmful means.
+3. Self-interest >= 75 and at least 50 points above malice gives instrumental harm.
+4. Self-interest >= 60 gives harm driven by self-interest.
+5. Otherwise use mixed motives behind harm.
+
+For the remaining profiles, use overall motives. Benevolence >= 75 with malice < 25 gives protective. Self-interest >= 75 with benevolence < 25 gives self-interested. Otherwise use mixed motives. These cutoffs and rule order are editorial hypotheses. Check sensitivity before publishing labels. Pooled identities summarize the sampled versions only.
+
 ## Journey
 
 Require at least three voluntary decisions. Find the largest drop from an earlier high to a later low. Keep the earliest tied pair. Recovery is final L minus that low. Divide by the drop only for drops of at least 30. Values above 100% are possible.
@@ -49,9 +63,9 @@ Review with the full chronology before publication. Check sensitivity to adjacen
 
 ## Full-history calibration
 
-Run `npm run test:v3`. Coverage checks match every title for the Joker (9), Palpatine (5), Lelouch (10) and Anakin (10). The other five characters remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.
+Run `npm run test:v3`. Coverage checks match every title for the Joker (9), Palpatine (5), Lelouch (10 plus one calibration scene) and Anakin (10). The other five characters remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.
 
-The test varies each rating one step at a time with impact fixed. It separately omits one scene at a time from complete single timelines. The extra dark interruption before Zero Requiem is synthetic and tests a missing interval. It is excluded from every reported score. A distinct decision during Lelouch's reign needs sourcing before publication.
+The test varies each rating one step at a time with impact fixed. It separately omits one scene at a time from complete histories and reverses all samples to check identity invariance. [Emperor Lelouch, R2 episode 22](https://www.anica.jp/anime/59/code-geass-hangyaku-no-lelouch-r2) supplies The hostage vote between Tomorrow and Zero Requiem. The rights violation is explicit. The peace motive is inferred. This replaces the synthetic interruption. Keep this extra decision in calibration until the ten-scene spotlight layout and indexed stills are addressed.
 
 ## Original pilot review (superseded)
 

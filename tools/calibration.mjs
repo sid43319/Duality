@@ -1,5 +1,14 @@
 // Editorial pilot. Each row references an existing choice by exact title.
 // Harm, benefit, self-interest, benevolence, malice | agency, necessity, awareness, sacrifice, rights.
+// Additional v3 evidence, independent of the published ten illustrated moments.
+// https://www.anica.jp/anime/59/code-geass-hangyaku-no-lelouch-r2 (Turn 22)
+export const hostages = {
+  title: 'The hostage vote', when: 'Ep. 22', source: 'Code Geass R2', side: 'mask', impact: 4,
+  setup: 'The United Federation of Nations wants to limit Britannia’s voting power so it cannot command a majority alone.',
+  choice: 'Lelouch has Suzaku take the leaders hostage instead of accepting a limit or negotiating further.',
+  q: 'Can a vote under threat ever give someone authority?',
+};
+
 export const cases = {
   clark: [
     ['The bridge',       [0,4,0,4,0, 4,4,4,1,0], 'Protects a stranger at risk of exposure.'],
@@ -34,6 +43,7 @@ export const cases = {
     ['One million Zeros', [0,4,2,4,0, 4,3,4,2,0], 'Secures safe passage through deception of the authorities.'],
     ['The Geass Order',   [4,0,4,1,3, 4,0,4,0,4], 'Revenge reaches noncombatants.'],
     ['Tomorrow', [4,4,2,4,0, 4,4,4,2,3], 'Stops forced merging at the cost of his parents.'],
+    [hostages.title, [2,0,3,2,0, 4,0,4,0,4], 'Coercion secures control. A future peace motive is inferred. No pleasure in terror assumed.'],
     ['Zero Requiem',      [1,4,1,4,0, 4,2,4,4,1], 'Public sacrifice only. Lasting peace remains uncertain.'],
   ],
   anakin: [
