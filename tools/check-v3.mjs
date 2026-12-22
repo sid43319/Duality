@@ -13,6 +13,14 @@ try {
   const rescue = [0,4,0,4,0, 4,4,4,0,0];
   const attack = [4,0,4,0,4, 4,0,4,0,4];
   const good = decision(rescue, 1);
+  const comfort = [0,0,4,0,0, 4,0,4,0,0];
+  const neutral = decision(comfort, 1);
+  assert.equal(neutral.y, 50);
+  assert.equal(decision(comfort.with(0, 4).with(6, 4), 1).y, 50);
+  assert.equal(decision(comfort.with(9, 2), 1).y, 12.5);
+  assert.equal(decision(comfort.with(0, 2), 1).y, 12.5);
+  assert.ok(decision(comfort.with(4, 1), 1).y < 50);
+  assert.ok(decision(rescue.with(2, 4), 1).y < good.y);
   const bad = decision(attack, 1);
   const forced = decision(attack.with(5, 0), 5);
   assert.throws(() => decision([], 1), RangeError);
@@ -31,6 +39,11 @@ try {
   }
   const fall = summarize([good, good, bad, bad]);
   const rebound = summarize([good, bad, bad, good]);
+  assert.equal(summarize([bad, bad, good, neutral, bad, neutral]).journey.pattern, 'mixed');
+  assert.equal(summarize([neutral, bad, bad, good]).journey.pattern, 'mixed');
+  assert.equal(summarize([bad, bad, good, good]).journey.pattern, 'rising');
+  assert.equal(summarize([bad, bad, neutral, neutral]).journey.pattern, 'mixed');
+  assert.equal(summarize([good, good, neutral, neutral]).journey.pattern, 'declining');
   assert.deepEqual(fall.position, rebound.position);
   assert.equal(fall.journey.pattern, 'sustained fall');
   assert.equal(rebound.journey.pattern, 'final reversal');
@@ -88,6 +101,12 @@ try {
     const identity = result.identity.label;
     assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
     const pattern = result.journey?.pattern ?? 'pooled';
+    if (id === 'shirley' || id === 'maul') {
+      assert.equal(pattern, 'mixed');
+      events.forEach((_, index) => {
+        assert.equal(summarize(events.filter((_, i) => i !== index)).journey.pattern, pattern, rows[index][0]);
+      });
+    }
     if (id === 'joker' || id === 'palpatine') {
       const pilot = summarize(events.slice(-3));
       console.log(id, 'original three with revised formula', pilot.position, 'malice', pilot.malice);
@@ -124,6 +143,10 @@ try {
       identity, pattern, identityFlips, flips: result.journey ? flips : '-', trials });
   }
   console.table(report);
+  const migratedRows = report.filter(r => complete[r.id]);
+  for (const key of ['trials', 'identityFlips', 'flips']) {
+    console.log('Migrated', key, migratedRows.reduce((n, row) => n + row[key], 0));
+  }
   console.log('Calibration decisions:', report.reduce((n, r) => n + r.scenes, 0),
     'one-step trials:', report.reduce((n, r) => n + r.trials, 0));
 } finally {

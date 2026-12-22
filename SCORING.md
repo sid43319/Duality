@@ -30,7 +30,8 @@ Fear, grief, manipulation, loyalty, beneficiaries and confidence belong in notes
 Divide the ten ratings by 4. Keep impact as the weight w.
 
 * Conduct X = 100 max(harm, rights). Use the worse infringement once. This axis describes severity even in self-defense.
-* Purpose Y = 50 (1 + benevolence - adverse). Adverse = 0.75 max(self-interest, malice) + 0.25 min(self-interest, malice). The stronger motive dominates while the second can still move the score. This editorial split gives either motive alone less weight than both together. It treats swapping the two motives symmetrically. Always retain the separate weighted averages to tell cruelty from pursuit of power.
+* For purpose only, adjust the part of self-interest that exceeds benevolence. Conflict = 1 for any malice, otherwise min(1, 2 max(harm (1 - necessity), rights)). Personal = min(self-interest, benevolence) + conflict max(0, self-interest - benevolence). Ordinary personal needs can temper credit for helping without dragging purpose below neutral. Fully necessary defense without malice or rights violations gets the same protection. At two steps of avoidable harm or infringement the full motive counts. Keep raw motives for identity.
+* Purpose Y = 50 (1 + benevolence - adverse). Adverse = 0.75 max(personal, malice) + 0.25 min(personal, malice). The stronger motive dominates while the second can still move the score.
 * Report the impact share with X >= 75 and benevolence >= 75. This measures the coexistence of severe conduct and protective intent. It awards no credit for successful outcomes.
 * Culpability C = X × agency × awareness × (1 - 0.75 necessity). Necessity mitigates without erasing the event. The 75% cap is an editorial choice.
 * Responsibility-adjusted reading L = (100 - C + Y) / 2. Use this for change over time only. The visible path uses X and Y. A high L alone cannot establish virtue.
@@ -55,9 +56,11 @@ For the remaining profiles, use overall motives. Benevolence >= 75 with malice <
 
 Require at least three voluntary decisions. Find the largest drop from an earlier high to a later low. Keep the earliest tied pair. Recovery is final L minus that low. Divide by the drop only for drops of at least 30. Values above 100% are possible.
 
-Label a dark ending persistently dark if at least 75% of impact is dark and no reading reaches 65. This avoids extrapolating a decline from an unusually mild opening. Report the longest uninterrupted run of dark decisions separately.
+Supportive decisions require L >= 65 and benevolence >= 50. A dark decision has L <= 30. Label a dark ending persistently dark if at least 75% of impact is dark and no decision is supportive. Report the longest uninterrupted run of dark decisions separately.
 
-For a drop of at least 30 from >= 65 to <= 30, count consecutive closing readings >= 65 with benevolence >= 50. Two or more indicate sustained recovery. One indicates a final reversal, even if the act is heroic. A dark ending with two consecutive dark choices indicates a sustained fall. Otherwise report an unresolved fall. Without that drop, report low variation for range < 20, then rising or declining for endpoint shifts of at least 25, otherwise mixed. These describe evidence, not forgiveness. Never infer a completed redemption from one scene.
+Look for a supportive decision followed by a dark one. Corroborate the fall with two supportive decisions before a dark choice, two dark choices after a supportive one, or two consecutive supportive decisions at the end following the fall. These labels are independent of the largest numerical drop. Two or more consecutive supportive closing decisions indicate sustained recovery. One indicates a final reversal. Two consecutive dark closing decisions indicate a sustained fall. Otherwise report an unresolved fall.
+
+Without a corroborated fall, report low variation for range < 20. Compare the first two readings with the last two. Rising requires both closing decisions to be supportive and each at least 25 above both opening readings. Declining requires each closing reading at least 25 below both opening readings. Otherwise report mixed, meaning no clear direction. These describe evidence, not forgiveness.
 
 Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
 
@@ -65,13 +68,12 @@ Review with the full chronology before publication. Check sensitivity to adjacen
 
 The typed [v3 profiles](src/data/v3/index.ts) cover the four current Code Geass and eight Star Wars characters. The app still presents v2 scores until the other universes are ready. Each row uses the title as a key, retains the original impact and still index, and documents the editorial reading. Call `profileV3(character)` for the complete timeline and summary. Unmigrated universes return null. Keep compelled events in the timeline and omit them from personal aggregates. Suzaku's F.L.E.I.J.A. entry scores the compelled firing alone.
 
-Run `npm run test:v3` to regenerate the comparison. This batch covers 80 illustrated decisions and one extra scene. Of 1,119 single-step rating changes, 5 changed identity and 26 changed trajectory. Tests include changing agency from zero to one. They measure sensitivity to the rubric, not confidence in the underlying interpretations.
+Run `npm run test:v3` to regenerate the comparison. This batch covers 80 illustrated decisions and one extra scene. Of 1,119 single-step rating changes, 5 changed identity and 15 changed trajectory (previously 26). Tests include changing agency from zero to one. They measure sensitivity to the rubric, not confidence in the underlying interpretations.
 
 Review before publishing:
 
 * Lelouch and Suzaku share labels. Their positions differ substantially. Explain the conflict using their scenes.
-* Shirley's opening plea for comfort drives her rising label. Consider whether a moment of grief is adequate evidence for a starting moral baseline.
-* Maul's unresolved fall depends on the rescue and betrayal. Omitting either changes the label. One high scene can trigger a fall even in an otherwise dark history.
+* Shirley's plea for comfort scores neutral purpose. Maul's rescue alone cannot establish a fall. Both retain mixed trajectories under every single-scene omission. Their identity labels remain sensitive to scene selection.
 * Dooku's mixed trajectory describes variation in the severity of recorded actions. It does not imply balanced motives. Yoda's identity is sensitive to including defensive force during Order 66.
 
 ## Initial full-history calibration

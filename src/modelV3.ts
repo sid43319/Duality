@@ -12,8 +12,11 @@ export function decision(ratings: Ratings, impact: number) {
   const [harm, benefit, selfInterest, benevolence, malice, agency, necessity, awareness, sacrifice, rights]
     = ratings.map(n => n / 4);
   const x = 100 * Math.max(harm, rights);
-  // Keep the stronger motive dominant without losing the weaker one at saturation.
-  const adverse = 0.75 * Math.max(selfInterest, malice) + 0.25 * Math.min(selfInterest, malice);
+  // Personal gain can temper credit for helping, but is only adverse in
+  // proportion to avoidable harm, rights violations or malicious intent.
+  const conflict = malice > 0 ? 1 : Math.min(1, 2 * Math.max(harm * (1 - necessity), rights));
+  const personal = Math.min(selfInterest, benevolence) + conflict * Math.max(0, selfInterest - benevolence);
+  const adverse = 0.75 * Math.max(personal, malice) + 0.25 * Math.min(personal, malice);
   const y = 50 * (1 + benevolence - adverse);
   const culpability = x * agency * awareness * (1 - 0.75 * necessity);
   return {
@@ -60,22 +63,22 @@ function identity(active: Reading[], total: number) {
 function journey(events: Reading[], darkExposure: number) {
   const values = events.map(e => e.light);
   if (values.length < 3) return null;
-  let peak = 0, from = 0, low = 0, drop = 0;
+  let peak = 0, low = 0, drop = 0;
   for (const [i, value] of values.entries()) {
     if (value > values[peak]) peak = i;
     if (values[peak] - value > drop) {
-      from = peak;
       low = i;
       drop = values[peak] - value;
     }
   }
   const last = values[values.length - 1];
-  const change = last - values[0];
+  const supportive = (e: Reading) => e.light >= 65 && e.benevolence >= 50;
+  const highs = events.map(supportive);
   const recovery = drop >= 30 ? last - values[low] : null;
   const previous = values[values.length - 2];
   let closingRun = 0;
   for (let i = events.length - 1; i >= 0; i--) {
-    if (events[i].light < 65 || events[i].benevolence < 50) break;
+    if (!highs[i]) break;
     closingRun++;
   }
   let darkRun = 0, longestDarkRun = 0;
@@ -85,14 +88,28 @@ function journey(events: Reading[], darkExposure: number) {
   }
   function pattern() {
     // Avoid inferring an arc from one milder opening scene.
-    if (darkExposure >= 75 && values[peak] < 65 && last <= 30) return 'persistently dark';
-    if (drop >= 30 && values[from] >= 65 && values[low] <= 30) {
+    if (darkExposure >= 75 && !highs.includes(true) && last <= 30) return 'persistently dark';
+    // One exceptional rescue followed by one relapse is not a sustained arc.
+    // Look across the history, independently of the single largest raw drop.
+    let priorHighs = 0, laterLows = 0;
+    let establishedFall = false;
+    for (const [i, v] of values.entries()) {
+      if (highs[i]) priorHighs++;
+      if (v <= 30 && priorHighs) {
+        laterLows++;
+        if (priorHighs >= 2 || laterLows >= 2 || closingRun >= 2) establishedFall = true;
+      }
+    }
+    if (establishedFall) {
       if (closingRun) return closingRun >= 2 ? 'sustained recovery' : 'final reversal';
       return last <= 30 && previous <= 30 ? 'sustained fall' : 'unresolved fall';
     }
     if (Math.max(...values) - Math.min(...values) < 20) return 'low variation';
-    if (change >= 25) return 'rising';
-    if (change <= -25) return 'declining';
+    // Both ends need corroboration. A single unusual endpoint cannot set the trend.
+    const opening = values.slice(0, 2);
+    const ending = values.slice(-2);
+    if (closingRun >= 2 && Math.min(...ending) - Math.max(...opening) >= 25) return 'rising';
+    if (Math.min(...opening) - Math.max(...ending) >= 25) return 'declining';
     return 'mixed';
   }
   return { pattern: pattern(), closingRun, longestDarkRun, drop, recovery,
