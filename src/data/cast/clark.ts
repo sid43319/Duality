@@ -17,7 +17,7 @@ export const clark: Character = {
       'Is it right to stop a victim who has become a threat?', 'Smallville'),
     m('Red kryptonite', 'Season 2, Ep. 4', 'mask', [40, 5, 20, 65, 4], [-1, -2, -2],
       'Class rings laced with red kryptonite strip away Clark\'s inhibitions. His parents scramble to find out why their careful son is acting out.',
-      'He flaunts his powers, rebels against his parents and tells Lana he loves her.',
+      'He defies his parents, flirts with another girl on his date with Lana and uses his powers in a bar fight.',
       'Is the real you the one with no inhibitions?', 'Smallville'),
     m('Using Lex', 'Season 2, Ep. 10', 'face', [30, 35, 60, 35, 4], [-1, -1, 0],
       'LuthorCorp is about to bulldoze the Kawatche caves, where Clark found writings about his origins. Only Lex can stand up to his own father.',

@@ -6,6 +6,16 @@ type Scene = Pick<Moment, 'title' | 'when' | 'side' | 'impact' | 'setup' | 'choi
 // Only the v3 selection changes. New cards use stills numbered after the original moments, or none.
 // Existing cards retain their original image indices, even after a swap.
 const additions: Record<string, { remove?: string; before: string; scene: Scene }> = {
+  maul: {
+    before: 'The offered blade',
+    scene: {
+      title: 'Betraying Daki', when: 'Chapter 10', source: 'Star Wars: Maul - Shadow Lord',
+      side: 'mask', impact: 4,
+      setup: 'Maul and Jedi Master Daki fight Darth Vader together. Daki’s apprentice Devon faces two Inquisitors alone.',
+      choice: 'Maul uses the Force to shove Daki toward Vader. Vader kills him.',
+      q: 'Can you sacrifice an ally who never agreed to die?',
+    },
+  },
   frank: {
     remove: 'The park', before: 'The trap',
     scene: {

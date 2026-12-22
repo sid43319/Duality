@@ -30,7 +30,7 @@ export const gwen: Character = {
       'She stops their kiss until they have each ended things honestly with Liz and Harry.',
       'Do you owe honesty to the partner you\'re leaving first?', 'The Spectacular Spider-Man'),
     m('The graveside', 'Season 2, Ep. 13', 'mask', [20, 90, 80, 90, 5], [0, -1, 1],
-      'At Norman\'s funeral, Harry tells her she is the only thing keeping him off Globulin Green. He saw her messages asking to talk.',
+      'At Norman’s funeral, Harry says Gwen is the only thing keeping him off Globulin Green. He got her messages and asks what she wanted to say.',
       'She says it was nothing, glances at Peter, and walks away holding Harry\'s hand.',
       'Is staying with someone to save them love, or a lie?', 'The Spectacular Spider-Man'),
     m('Her father\'s daughter', 'The Amazing Spider-Man (2012) · Middle act', 'mask', [15, 85, 50, 50, 4], [1, -1, 1],
