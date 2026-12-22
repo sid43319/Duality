@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BY_ID, CHARACTERS, UNIVERSES } from './data/characters';
-import { RANKS, profile, type Profile, type RankKey } from './model';
+import { profile, type Profile } from './model';
 import { Home } from './components/Home';
 import { SectionNav, sections, type Section } from './components/Nav';
 import { Profile as ProfilePage } from './components/Profile';
@@ -9,10 +9,6 @@ import { World } from './components/Worlds';
 import type { UniverseId } from './types';
 
 const PROFILES: Record<string, Profile> = Object.fromEntries(CHARACTERS.map((c) => [c.id, profile(c)]));
-const IDS = CHARACTERS.map((c) => c.id);
-const ORDER = Object.fromEntries(
-  RANKS.map((r) => [r.key, [...IDS].sort((a, b) => (PROFILES[b][r.key] ?? 0) - (PROFILES[a][r.key] ?? 0))]),
-) as Record<RankKey, string[]>;
 /** Routes: #/ is Spotlight, #/<id> a character, #/quiz the test, #/worlds and #/world/<universe> the webs. Old #<id> links still work. */
 const route = () => {
   const h = location.hash.replace(/^#\/?/, '');
@@ -51,7 +47,7 @@ export default function App() {
         : id === 'quiz'
         ? <Quiz profiles={PROFILES} open={open} />
         : section
-        ? <Home section={section} profiles={PROFILES} order={ORDER} open={open} />
+        ? <Home section={section} />
         : id ? <ProfilePage key={id} id={id} /> : null}
       <footer className="foot">
         <div className="foot-in">

@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import type { Profile, RankKey } from '../model';
 import { Atlas } from './Atlas';
 import { Dilemma } from './Dilemma';
 import { Method } from './HomeParts';
@@ -22,17 +21,12 @@ function Landing() {
   </>;
 }
 
-export function Home({ section, profiles, order, open }: {
-  section: Section;
-  profiles: Record<string, Profile>;
-  order: Record<RankKey, string[]>;
-  open: (id: string) => void;
-}) {
+export function Home({ section }: { section: Section }) {
   return <main className="home">
     {section === 'spotlight' && <Landing />}
     {section === 'map' && <Atlas start="anakin" />}
-    {section === 'rankings' && <div className="wrap"><Rankings order={order} profiles={profiles} onPick={open} /></div>}
     {section === 'worlds' && <Worlds />}
+    {section === 'rankings' && <Rankings />}
     {section === 'method' && <div className="wrap"><Method /></div>}
   </main>;
 }
