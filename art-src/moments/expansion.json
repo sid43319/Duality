@@ -1,0 +1,601 @@
+[
+ {
+  "file": "portraits/voldemort.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/6/66/Lord_Voldemort_MP.png",
+  "shows": "Lord Voldemort, Deathly Hallows",
+  "match": "official promo",
+  "size": [
+   1200,
+   1369
+  ]
+ },
+ {
+  "file": "portraits/voldemort-mask.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/e/eb/Frank_Dillane_as_Teenage_Tom_Marvolo_Riddle.jpg",
+  "shows": "Tom Riddle at school, Half-Blood Prince",
+  "match": "official promo",
+  "size": [
+   1400,
+   2072
+  ]
+ },
+ {
+  "file": "portraits/draco.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/8/84/Draco_Malfoy_%28HBP_promo%29.jpg",
+  "shows": "Draco Malfoy in school robes, Half-Blood Prince",
+  "match": "official promo",
+  "size": [
+   1226,
+   1863
+  ]
+ },
+ {
+  "file": "portraits/draco-mask.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/b/bf/Emotional_DracoPointingWand_Promo.jpg",
+  "shows": "Draco Malfoy in black, Half-Blood Prince",
+  "match": "official promo",
+  "size": [
+   3543,
+   2914
+  ]
+ },
+ {
+  "file": "portraits/euphemia.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/a/a6/Euphemia_li_Britannia.jpg",
+  "shows": "Euphemia as Sub-Viceroy",
+  "match": "episode frame",
+  "size": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "file": "portraits/euphemia-mask.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/1/16/Code_Geass_Screenshot_0254.jpg",
+  "shows": "Euphemia on Kamine Island, Stage 19",
+  "match": "episode frame",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "portraits/grievous.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/e/e3/ROTS-GeneralGrievousheadshot.png",
+  "shows": "General Grievous, Revenge of the Sith",
+  "match": "film frame",
+  "size": [
+   1905,
+   1863
+  ]
+ },
+ {
+  "file": "portraits/grievous-mask.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/f9/GrievousBeforeCyborg-AORGrievous1.png",
+  "shows": "Grievous before the machine body, Age of Republic: General Grievous 1",
+  "match": "official comic art",
+  "size": [
+   739,
+   547
+  ],
+  "crop": "0.36,0,0.76,1"
+ },
+ {
+  "file": "portraits/katara-mask.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/5/5a/S03E16_-_The_Southern_Raiders_-_Katara_02.png",
+  "shows": "Katara in black, The Southern Raiders",
+  "match": "episode frame",
+  "size": [
+   1382,
+   1058
+  ],
+  "crop": "0.02,0.01,0.98,0.99"
+ },
+ {
+  "file": "voldemort-1.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/3/34/Tom_in_the_Chamber.jpg",
+  "shows": "Tom Riddle in the Chamber of Secrets, from the diary fifty years later",
+  "match": "close",
+  "size": [
+   1837,
+   801
+  ]
+ },
+ {
+  "file": "voldemort-2.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/d/d7/Tom_Riddle_framing_Hagrid.jpg",
+  "shows": "Riddle confronts Hagrid",
+  "match": "exact",
+  "size": [
+   1597,
+   727
+  ]
+ },
+ {
+  "file": "voldemort-3.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/3/37/B4C1M1_Riddle_House_PM.png",
+  "shows": "The Riddle House, official Wizarding World art",
+  "match": "close",
+  "size": [
+   2400,
+   874
+  ]
+ },
+ {
+  "file": "voldemort-4.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/d/da/B6C20M1_Hepzibah_Smith%27s_memory.png",
+  "shows": "Tom Riddle visits Hepzibah Smith while Harry and Dumbledore watch the memory, official Wizarding World art",
+  "match": "exact",
+  "size": [
+   2400,
+   939
+  ]
+ },
+ {
+  "file": "voldemort-5.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/b/b7/Harry_Voldemort_1981.jpg",
+  "shows": "The wand pointed at baby Harry",
+  "match": "exact",
+  "size": [
+   1920,
+   800
+  ]
+ },
+ {
+  "file": "voldemort-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/3/3b/Cedric_Diggory%27s_death.JPG",
+  "shows": "The curse strikes Cedric",
+  "match": "exact",
+  "size": [
+   1280,
+   517
+  ]
+ },
+ {
+  "file": "voldemort-7.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/9/95/Lord_Voldemort_Goblet_of_Fire.jpg",
+  "shows": "Voldemort duels Harry in the graveyard, moments later",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "voldemort-8.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/a/aa/B7C32M1_Nagini%27s_attack_on_Snape.png",
+  "shows": "Nagini attacks Snape, official Wizarding World art",
+  "match": "exact",
+  "size": [
+   2400,
+   939
+  ]
+ },
+ {
+  "file": "draco-1.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/8/81/Harry-potter2_draco_hermione.jpg",
+  "shows": "Draco faces Hermione and Ron",
+  "match": "exact",
+  "size": [
+   1920,
+   802
+  ]
+ },
+ {
+  "file": "draco-3.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/e/e7/The_Hogwarts_Express_clouded_with_darkness_powder.jpg",
+  "shows": "Draco in the darkened train carriage, minutes before he finds Harry",
+  "match": "close",
+  "size": [
+   1851,
+   800
+  ]
+ },
+ {
+  "file": "draco-4.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/1/10/B6C12M1_Cursed_Katie_Bell.jpg",
+  "shows": "Katie Bell cursed by the necklace, official Wizarding World art",
+  "match": "exact",
+  "size": [
+   2400,
+   939
+  ]
+ },
+ {
+  "file": "draco-5.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/3/39/Harry_Potter_saving_a_poisoned_Ronald_Weasley.jpg",
+  "shows": "Harry saves Ron from the poisoned mead",
+  "match": "exact",
+  "size": [
+   1920,
+   800
+  ]
+ },
+ {
+  "file": "draco-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/2/29/Draco_Malfoy_viewing_the_Vanishing_Cabinet_HBPF.jpg",
+  "shows": "Draco and the Vanishing Cabinet",
+  "match": "exact",
+  "size": [
+   1724,
+   800
+  ]
+ },
+ {
+  "file": "draco-7.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/1/1e/Draco_disarms_Dumbledore.jpg",
+  "shows": "Draco and Dumbledore on the Astronomy Tower",
+  "match": "exact",
+  "size": [
+   1920,
+   800
+  ]
+ },
+ {
+  "file": "draco-8.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/2/27/Draco_and_Narcissa_duelling.jpg",
+  "shows": "Draco and Narcissa at Malfoy Manor, minutes later",
+  "match": "close",
+  "size": [
+   1920,
+   800
+  ]
+ },
+ {
+  "file": "draco-9.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/7/7d/Blaise_Zabinin_and_Draco_Malfoy_trying_to_escape_Fiendfyre_DHF2.jpg",
+  "shows": "Draco and Zabini in the Fiendfyre. The film replaces Crabbe with Zabini",
+  "match": "close",
+  "size": [
+   1280,
+   527
+  ]
+ },
+ {
+  "file": "euphemia-1.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/0/02/Orange_Skirmish.png",
+  "shows": "The chaos mine that Suzaku shields Euphemia from, Stage 5",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "euphemia-4.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/f/fc/Knight_-_Episode.png",
+  "shows": "Euphemia at the museum as Suzaku fights on screen",
+  "match": "exact",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "euphemia-6.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/f/f8/Declaration_at_the_School_Festival_-_Episode_Shot_2.png",
+  "shows": "The school festival, just before the announcement",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "euphemia-7.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/4/47/Mass_killing.jpg",
+  "shows": "Euphemia faces the crowd at the ceremony, before her talk with Zero",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "euphemia-8.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/8/88/Lelouch_Command_-_Episode_22_-_Kill_Japanese.jpg",
+  "shows": "The Geass takes hold of Euphemia",
+  "match": "exact",
+  "size": [
+   1050,
+   432
+  ],
+  "crop": "0.0,0.06,0.82,0.66"
+ },
+ {
+  "file": "grievous-1.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/d/df/WolffeKoonSinkerBoost-RM.png",
+  "shows": "Plo Koon and his clones trapped in their escape pod",
+  "match": "close",
+  "size": [
+   1917,
+   810
+  ]
+ },
+ {
+  "file": "grievous-2.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/0/02/Kaliida_shoals_medical_center.png",
+  "shows": "The Kaliida Shoals medical station",
+  "match": "exact",
+  "size": [
+   1520,
+   816
+  ]
+ },
+ {
+  "file": "grievous-3.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/4/46/Nahdar_vs_Grievous.png",
+  "shows": "Grievous locks blades with Nahdar Vebb",
+  "match": "exact",
+  "size": [
+   1920,
+   816
+  ]
+ },
+ {
+  "file": "grievous-4.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/f9/Koth_torture.png",
+  "shows": "Eeth Koth held between crossed lightsabers",
+  "match": "exact",
+  "size": [
+   1920,
+   816
+  ]
+ },
+ {
+  "file": "grievous-5.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/a/a4/TarpalsSacrifice-SW.jpg",
+  "shows": "Tarpals and Grievous",
+  "match": "exact",
+  "size": [
+   1280,
+   544
+  ]
+ },
+ {
+  "file": "grievous-6.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/1/13/DeathOldDaka.jpg",
+  "shows": "Grievous kills Old Daka",
+  "match": "exact",
+  "size": [
+   1279,
+   548
+  ]
+ },
+ {
+  "file": "grievous-7.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/3/3a/Grievous-is-surrounded.png",
+  "shows": "Grievous on the bridge of the Invisible Hand, late in the kidnapping",
+  "match": "close",
+  "size": [
+   2400,
+   990
+  ]
+ },
+ {
+  "file": "grievous-8.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/f/f1/Grievous_escape_pod.png",
+  "shows": "Grievous in the escape pod",
+  "match": "exact",
+  "size": [
+   1919,
+   816
+  ]
+ },
+ {
+  "file": "katara-2.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/4/4a/S01E09_-_The_Waterbending_Scroll-150002_-_Zuko_saves_Katara_from_the_Pirates.jpg",
+  "shows": "What the theft led to: Zuko catches Katara",
+  "match": "close",
+  "size": [
+   1439,
+   1080
+  ]
+ },
+ {
+  "file": "katara-4.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/4/45/S03E03_-_The_Painted_Lady-151739.jpeg",
+  "shows": "Katara unmasked as the Painted Lady",
+  "match": "exact",
+  "size": [
+   1440,
+   1080
+  ]
+ },
+ {
+  "file": "katara-6.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/5/5a/S03E16_-_The_Southern_Raiders_-_Katara_02.png",
+  "shows": "Katara on the hunt for the Southern Raiders",
+  "match": "close",
+  "size": [
+   1382,
+   1058
+  ],
+  "crop": "0.02,0.01,0.98,0.99"
+ },
+ {
+  "file": "katara-8.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/5/5b/S03E20_Sozin%27s_Comet_Part_3_Into_the_Inferno-162521.png",
+  "shows": "Katara as lightning strikes Zuko",
+  "match": "close",
+  "size": [
+   1440,
+   1080
+  ]
+ },
+ {
+  "file": "lelouch-11.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/7/75/Negotiations.JPG",
+  "shows": "Suzaku's Lancelot takes over the council hall",
+  "match": "exact",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "zuko-11.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/3/3d/S03E02_-_The_Headband_-_Combustion_Man.png",
+  "shows": "The assassin Zuko hires, The Headband",
+  "match": "exact",
+  "size": [
+   1382,
+   789
+  ],
+  "crop": "0.02,0.03,0.98,0.76"
+ },
+ {
+  "file": "snape-6.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/a/a6/Trelawney_first_prophecy.jpg",
+  "shows": "Trelawney speaks the prophecy, seen in the glass orb",
+  "match": "exact",
+  "size": [
+   1629,
+   793
+  ]
+ },
+ {
+  "file": "maul-11.webp",
+  "wiki": "starwars.fandom.com",
+  "source": "https://static.wikia.nocookie.net/starwars/images/7/70/Eeko-Dio_Daki_Trailer_Portrait.png",
+  "shows": "Jedi Master Eeko-Dio Daki, official trailer frame",
+  "match": "close",
+  "size": [
+   800,
+   800
+  ]
+ },
+ {
+  "file": "zuko-4.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/3/38/S01E12_-_The_Storm_-_The_Safety_of_the_crew_doesn%27t_matter.png",
+  "shows": "Zuko says the crew's safety does not matter",
+  "match": "exact",
+  "size": [
+   1440,
+   1080
+  ]
+ },
+ {
+  "file": "iroh-3.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/a/a9/S02E20_-_The_Crossroads_of_Destiny-_Aang_and_Iroh_01.jpeg",
+  "shows": "Iroh lights the tunnel with Aang, same episode",
+  "match": "close",
+  "size": [
+   1440,
+   1080
+  ]
+ },
+ {
+  "file": "portraits/katara.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/d/d7/S01E19_The_Siege_of_the_North_Part_1-065924.jpeg",
+  "shows": "Katara, The Siege of the North",
+  "match": "episode frame",
+  "size": [
+   1440,
+   1080
+  ]
+ },
+ {
+  "file": "katara-3.webp",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/9/99/S02E20_-_The_Crossroads_of_Destiny-143815_-_Katara.jpeg",
+  "shows": "Katara in the crystal cave, The Crossroads of Destiny",
+  "match": "close",
+  "size": [
+   1620,
+   1080
+  ]
+ },
+ {
+  "file": "draco-2.webp",
+  "wiki": "harrypotter.fandom.com",
+  "source": "https://static.wikia.nocookie.net/harrypotter/images/e/ee/Draco_on_a_tree.jpeg",
+  "shows": "Draco in the courtyard before he mocks Harry. The badge is not visible",
+  "match": "close",
+  "size": [
+   1027,
+   670
+  ]
+ },
+ {
+  "file": "euphemia-3.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/5/52/Battle_for_Narita.png",
+  "shows": "Suzaku's Lancelot at Narita. Cornelia is not visible",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "euphemia-5.webp",
+  "wiki": "codegeass.fandom.com",
+  "source": "https://static.wikia.nocookie.net/codegeass/images/9/92/Battle_of_Shikine_Island.png",
+  "shows": "The battle on Shikine Island, Stage 18",
+  "match": "close",
+  "size": [
+   1280,
+   720
+  ]
+ },
+ {
+  "file": "katara-5.webp",
+  "wiki": "villains.fandom.com",
+  "source": "https://static.wikia.nocookie.net/villains/images/5/53/Hama_Shocked.png",
+  "shows": "Hama under the full moon. Katara is not visible",
+  "match": "close",
+  "size": [
+   1350,
+   900
+  ]
+ }
+]

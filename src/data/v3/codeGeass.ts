@@ -3,7 +3,7 @@ import type { Scores } from './scores';
 // Additional v3 evidence, independent of the published ten illustrated moments.
 // https://www.anica.jp/anime/59/code-geass-hangyaku-no-lelouch-r2 (Turn 22)
 export const hostages = {
-  title: 'The hostage vote', when: 'Ep. 22', source: 'Code Geass R2', side: 'mask', impact: 4,
+  title: 'The hostage vote', when: 'Ep. 22', source: 'Code Geass R2', side: 'mask', impact: 4, still: 11,
   setup: 'The United Federation of Nations wants to limit Britannia’s voting power so it cannot command a majority alone.',
   choice: 'Lelouch has Suzaku take the leaders hostage instead of accepting a limit or negotiating further.',
   q: 'Can a vote under threat ever give someone authority?',

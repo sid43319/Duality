@@ -19,8 +19,8 @@ export const migrated: Record<Character['universe'], Scores> = {
   bat: batman, spider: spiderMan, sv: smallville, cote: classroom,
 };
 
-/** Scenes whose numbered picture shows something else. No picture is better than a wrong one. */
-const WRONG_STILL = new Set(['The graveside']);
+/** Scenes whose numbered picture shows something else, or that have none. No picture is better than a wrong one. */
+const WRONG_STILL = new Set(['The graveside', 'The hotel', 'The prison rig', 'Facing Yon Rha']);
 
 export function profileV3(character: Character) {
   const { universe, id } = character;

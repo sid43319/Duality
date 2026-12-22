@@ -170,6 +170,20 @@ These images are screenshots and stills from the community wikis named below (im
 | dooku-4.webp | LordSidiousCommands-Nightsisters (Dooku) | starwars.fandom.com | LordSidiousCommands-Nightsisters.png |
 | dooku-5.webp | DookuBeheading-ROTS (Dooku) | starwars.fandom.com | DookuBeheading-ROTS.png |
 
+#### draco
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| draco-1.webp | Draco faces Hermione and Ron | harrypotter.fandom.com | Harry-potter2_draco_hermione.jpg |
+| draco-2.webp | Draco in the courtyard before he mocks Harry. The badge is not visible | harrypotter.fandom.com | Draco_on_a_tree.jpeg |
+| draco-3.webp | Draco in the darkened train carriage, minutes before he finds Harry | harrypotter.fandom.com | The_Hogwarts_Express_clouded_with_darkness_powder.jpg |
+| draco-4.webp | Katie Bell cursed by the necklace, official Wizarding World art | harrypotter.fandom.com | B6C12M1_Cursed_Katie_Bell.jpg |
+| draco-5.webp | Harry saves Ron from the poisoned mead | harrypotter.fandom.com | Harry_Potter_saving_a_poisoned_Ronald_Weasley.jpg |
+| draco-6.webp | Draco and the Vanishing Cabinet | harrypotter.fandom.com | Draco_Malfoy_viewing_the_Vanishing_Cabinet_HBPF.jpg |
+| draco-7.webp | Draco and Dumbledore on the Astronomy Tower | harrypotter.fandom.com | Draco_disarms_Dumbledore.jpg |
+| draco-8.webp | Draco and Narcissa at Malfoy Manor, minutes later | harrypotter.fandom.com | Draco_and_Narcissa_duelling.jpg |
+| draco-9.webp | Draco and Zabini in the Fiendfyre. The film replaces Crabbe with Zabini | harrypotter.fandom.com | Blaise_Zabinin_and_Draco_Malfoy_trying_to_escape_Fiendfyre_DHF2.jpg |
+
 #### dumbledore
 
 | File | What it shows | Source wiki | Original |
@@ -191,6 +205,18 @@ These images are screenshots and stills from the community wikis named below (im
 | eddie-4.webp | Eddie Brock bonded with the symbiote | marvelanimated.fandom.com | Symbiote_Leaves_Eddie_SSM.jpg |
 | eddie-5.webp | Venom threatening Spider-Man | marvelanimated.fandom.com | Venom_Threatens_Loved_One_SSM.jpg |
 | eddie-6.webp | Venom with the gene cleanser. | spiderman.fandom.com | Venom_with_the_gene_cleanser..jpg |
+
+#### euphemia
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| euphemia-1.webp | The chaos mine that Suzaku shields Euphemia from, Stage 5 | codegeass.fandom.com | Orange_Skirmish.png |
+| euphemia-3.webp | Suzaku's Lancelot at Narita. Cornelia is not visible | codegeass.fandom.com | Battle_for_Narita.png |
+| euphemia-4.webp | Euphemia at the museum as Suzaku fights on screen | codegeass.fandom.com | Knight_-_Episode.png |
+| euphemia-5.webp | The battle on Shikine Island, Stage 18 | codegeass.fandom.com | Battle_of_Shikine_Island.png |
+| euphemia-6.webp | The school festival, just before the announcement | codegeass.fandom.com | Declaration_at_the_School_Festival_-_Episode_Shot_2.png |
+| euphemia-7.webp | Euphemia faces the crowd at the ceremony, before her talk with Zero | codegeass.fandom.com | Mass_killing.jpg |
+| euphemia-8.webp | The Geass takes hold of Euphemia | codegeass.fandom.com | Lelouch_Command_-_Episode_22_-_Kill_Japanese.jpg |
 
 #### fisk
 
@@ -214,6 +240,19 @@ These images are screenshots and stills from the community wikis named below (im
 | frank-5.webp | BloodyPunisherStandingOverWRawlins (Punisher) | marvelcinematicuniverse.fandom.com | BloodyPunisherStandingOverWRawlins.png |
 | frank-6.webp | BillyRusso-KnifeFight-Carousel | marvelcinematicuniverse.fandom.com | BillyRusso-KnifeFight-Carousel.jpg |
 | frank-7.webp | Frank with one of Donny's attackers, The Punisher S1E1 | marvelcinematicuniverse.fandom.com | BeardedCastle-InterrogatingLance.jpg |
+
+#### grievous
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| grievous-1.webp | Plo Koon and his clones trapped in their escape pod | starwars.fandom.com | WolffeKoonSinkerBoost-RM.png |
+| grievous-2.webp | The Kaliida Shoals medical station | starwars.fandom.com | Kaliida_shoals_medical_center.png |
+| grievous-3.webp | Grievous locks blades with Nahdar Vebb | starwars.fandom.com | Nahdar_vs_Grievous.png |
+| grievous-4.webp | Eeth Koth held between crossed lightsabers | starwars.fandom.com | Koth_torture.png |
+| grievous-5.webp | Tarpals and Grievous | starwars.fandom.com | TarpalsSacrifice-SW.jpg |
+| grievous-6.webp | Grievous kills Old Daka | starwars.fandom.com | DeathOldDaka.jpg |
+| grievous-7.webp | Grievous on the bridge of the Invisible Hand, late in the kidnapping | starwars.fandom.com | Grievous-is-surrounded.png |
+| grievous-8.webp | Grievous in the escape pod | starwars.fandom.com | Grievous_escape_pod.png |
 
 #### gwen
 
@@ -292,7 +331,7 @@ These images are screenshots and stills from the community wikis named below (im
 |---|---|---|---|
 | iroh-1.webp | The Fire Nation siege of Ba Sing Se | avatar.fandom.com | Siege_of_Ba_Sing_Se.png |
 | iroh-2.webp | General Iroh with his son Lu Ten | avatar.fandom.com | General_Iroh_and_Lu_Ten.png |
-| iroh-3.webp | Iroh's fire breath (Iroh) | avatar.fandom.com | Iroh's_fire_breath.png |
+| iroh-3.webp | Iroh lights the tunnel with Aang, same episode | nickelodeon.fandom.com | S02E20_-_The_Crossroads_of_Destiny-_Aang_and_Iroh_01.jpeg |
 | iroh-4.webp | Iroh hugs Zuko, The Old Masters | hero.fandom.com | Iroh_hugs_Zuko_tighter.png |
 | iroh-5.webp | Iroh leads the White Lotus at Ba Sing Se, Into the Inferno | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-161545.png |
 
@@ -331,6 +370,17 @@ These images are screenshots and stills from the community wikis named below (im
 | kallen-4.webp | Kallen in her pilot suit, shocked, holding a gun | https://codegeass.fandom.com/wiki/File:Kallen_shocked.png | Code Geass R1 |
 | kallen-5.webp | Zero in the spotlight as the Black Knights turn on him | https://codegeass.fandom.com/wiki/File:Betrayal.JPG | Code Geass R2, Turn 19 'Betrayal' |
 | kallen-6.webp | Guren SEITEN versus Lancelot Albion | https://codegeass.fandom.com/wiki/File:Lancelot_Albion_Vs._Guren_Flight_SEITEN_Japan.JPG | Code Geass R2, final battle |
+
+#### katara
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| katara-2.webp | What the theft led to: Zuko catches Katara | nickelodeon.fandom.com | S01E09_-_The_Waterbending_Scroll-150002_-_Zuko_saves_Katara_from_the_Pirates.jpg |
+| katara-3.webp | Katara in the crystal cave, The Crossroads of Destiny | nickelodeon.fandom.com | S02E20_-_The_Crossroads_of_Destiny-143815_-_Katara.jpeg |
+| katara-4.webp | Katara unmasked as the Painted Lady | nickelodeon.fandom.com | S03E03_-_The_Painted_Lady-151739.jpeg |
+| katara-5.webp | Hama under the full moon. Katara is not visible | villains.fandom.com | Hama_Shocked.png |
+| katara-6.webp | Katara on the hunt for the Southern Raiders | nickelodeon.fandom.com | S03E16_-_The_Southern_Raiders_-_Katara_02.png |
+| katara-8.webp | Katara as lightning strikes Zuko | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-162521.png |
 
 #### kei
 
@@ -379,6 +429,7 @@ These images are screenshots and stills from the community wikis named below (im
 | lelouch-8.webp | Geass Order - Children (Geass Order) | codegeass.fandom.com | Geass_Order_-_Children.jpg |
 | lelouch-9.webp | Lelouch Kills Charles and Marianne (English Dub) (The Ragnarök Connection) | codegeass.fandom.com | Lelouch_Kills_Charles_and_Marianne_(English_Dub) |
 | lelouch-10.webp | Lelouch stabbed by Zero (Suzaku) on the dais during Zero Requiem | codegeass.fandom.com | Lelouch_fell.jpg |
+| lelouch-11.webp | Suzaku's Lancelot takes over the council hall | codegeass.fandom.com | Negotiations.JPG |
 
 #### lex
 
@@ -441,6 +492,7 @@ These images are screenshots and stills from the community wikis named below (im
 | maul-8.webp | Crimson Dawn | starwars.fandom.com | MaulHologram-Solo.png |
 | maul-9.webp | The old master | starwars.fandom.com | Maul_and_Ezra.jpg |
 | maul-10.webp | Twin Suns | starwars.fandom.com | Maul_dies_but_for_real_this_time.png |
+| maul-11.webp | Jedi Master Eeko-Dio Daki, official trailer frame | starwars.fandom.com | Eeko-Dio_Daki_Trailer_Portrait.png |
 
 #### norman
 
@@ -522,6 +574,7 @@ These images are screenshots and stills from the community wikis named below (im
 | snape-3.webp | Snape at his desk in Potions class, Philosopher's Stone | harrypotter.fandom.com | Severus_Snape_at_Potions_class_(1991).JPG |
 | snape-4.webp | Snape leading the Death Eaters out of Hogwarts after killing Dumbledore, Half-Blood Prince | harrypotter.fandom.com | Snape_fleeing.jpg |
 | snape-5.webp | Snape gives Harry his memories, Deathly Hallows Part 2 | harrypotter.fandom.com | Snape's_Death...png |
+| snape-6.webp | Trelawney speaks the prophecy, seen in the glass orb | harrypotter.fandom.com | Trelawney_first_prophecy.jpg |
 
 #### suzaku
 
@@ -533,6 +586,19 @@ These images are screenshots and stills from the community wikis named below (im
 | suzaku-4.webp | Geass sigil on the ground at Kamine Island (Island of the Gods episode); Suzaku/Lelouch confrontation arc | codegeass.fandom.com | Island_of_the_Gods_-_episode.png |
 | suzaku-5.webp | F.L.E.I.J.A. detonation over the city | codegeass.fandom.com | FLIEJA_Detonation.jpg |
 | suzaku-6.webp | Suzaku in the Zero costume with sword, Zero Requiem | codegeass.fandom.com | Zero_(Suzaku)_Sword.png |
+
+#### voldemort
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| voldemort-1.webp | Tom Riddle in the Chamber of Secrets, from the diary fifty years later | harrypotter.fandom.com | Tom_in_the_Chamber.jpg |
+| voldemort-2.webp | Riddle confronts Hagrid | harrypotter.fandom.com | Tom_Riddle_framing_Hagrid.jpg |
+| voldemort-3.webp | The Riddle House, official Wizarding World art | harrypotter.fandom.com | B4C1M1_Riddle_House_PM.png |
+| voldemort-4.webp | Tom Riddle visits Hepzibah Smith while Harry and Dumbledore watch the memory, official Wizarding World art | harrypotter.fandom.com | B6C20M1_Hepzibah_Smith's_memory.png |
+| voldemort-5.webp | The wand pointed at baby Harry | harrypotter.fandom.com | Harry_Voldemort_1981.jpg |
+| voldemort-6.webp | The curse strikes Cedric | harrypotter.fandom.com | Cedric_Diggory's_death.JPG |
+| voldemort-7.webp | Voldemort duels Harry in the graveyard, moments later | harrypotter.fandom.com | Lord_Voldemort_Goblet_of_Fire.jpg |
+| voldemort-8.webp | Nagini attacks Snape, official Wizarding World art | harrypotter.fandom.com | B7C32M1_Nagini's_attack_on_Snape.png |
 
 #### yoda
 
@@ -552,13 +618,14 @@ These images are screenshots and stills from the community wikis named below (im
 | zuko-1.webp | Zuko kneels and refuses to fight his father (The Storm flashback) | nickelodeon.fandom.com | Atla_S01E12_The_Storm-155711_Zuko.jpg |
 | zuko-2.webp | Zhao taunts Zuko before their duel (The Southern Air Temple) | nickelodeon.fandom.com | S01E03_-_The_Southern_Air_Temple-_Zuko_and_Zhao.png |
 | zuko-3.webp | Zuko fighting the Kyoshi Warriors on Kyoshi Island | avatar.fandom.com | Zuko_and_Kyoshi_Warriors.png |
-| zuko-4.webp | Zuko saves the helmsman in the storm (The Storm) | avatar.fandom.com | Zuko_saving_the_helmsman.png |
+| zuko-4.webp | Zuko says the crew's safety does not matter | nickelodeon.fandom.com | S01E12_-_The_Storm_-_The_Safety_of_the_crew_doesn't_matter.png |
 | zuko-5.webp | Zuko in the Blue Spirit mask, The Blue Spirit | nickelodeon.fandom.com | S01E13_-_The_Blue_Spirit_-142416.png |
 | zuko-6.webp | The Blue Spirit mask Zuko gives up after Lake Laogai | nickelodeon.fandom.com | S02E17_-_Lake_Laogai_(S02E37)-145314_-_Blue_Spirit_mask.jpg |
 | zuko-7.webp | Zuko and Azula in the crystal catacombs, The Crossroads of Destiny | villains.fandom.com | Screenshot_(151).png |
 | zuko-8.webp | Zuko faces Ozai with both swords, The Day of Black Sun | villains.fandom.com | S3E11_Zuko_learn_everything.jpg |
 | zuko-9.webp | Zuko orders the assassin to stop, The Western Air Temple | nickelodeon.fandom.com | S03E12_-_The_Western_Air_Temple_-_Zuko_orders_Combustion_Man_to_stop.png |
 | zuko-10.webp | Zuko takes Azula's lightning, Sozin's Comet | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-162518.png |
+| zuko-11.webp | The assassin Zuko hires, The Headband | nickelodeon.fandom.com | S03E02_-_The_Headband_-_Combustion_Man.png |
 
 ## New character portraits
 
@@ -568,6 +635,12 @@ These images are screenshots and stills from the community wikis named below (im
 | chloe.webp | Chloe Sullivan (face) | smallville.fandom.com | Crush631.jpg |
 | clark-mask.webp | Clark Kent (mask) | smallville.fandom.com | Exile5.jpg |
 | clark.webp | Clark Kent (face) | smallville.fandom.com | Red_123.jpg |
+| draco-mask.webp | Draco Malfoy in black, Half-Blood Prince | harrypotter.fandom.com | Emotional_DracoPointingWand_Promo.jpg |
+| draco.webp | Draco Malfoy in school robes, Half-Blood Prince | harrypotter.fandom.com | Draco_Malfoy_(HBP_promo).jpg |
+| euphemia-mask.webp | Euphemia on Kamine Island, Stage 19 | codegeass.fandom.com | Code_Geass_Screenshot_0254.jpg |
+| euphemia.webp | Euphemia as Sub-Viceroy | codegeass.fandom.com | Euphemia_li_Britannia.jpg |
+| grievous-mask.webp | Grievous before the machine body, Age of Republic: General Grievous 1 | starwars.fandom.com | GrievousBeforeCyborg-AORGrievous1.png |
+| grievous.webp | General Grievous, Revenge of the Sith | starwars.fandom.com | ROTS-GeneralGrievousheadshot.png |
 | gwen-mask.webp | Gwen after her Season 2 makeover, dressed for a date with Harry | marvelanimated.fandom.com | Gwen_Stacy_Date_SSM.png |
 | gwen.webp | Gwen (glasses, orange hoodie) talking to Peter at the school lockers, cropped to her | marvelanimated.fandom.com | Gwen_Holds_Peters_Hands_SSM.jpg |
 | harry-mask.webp | Harry, Deathly Hallows poster | harrypotter.fandom.com | TDHp2 Textless Poster Harry close.jpg |
@@ -582,6 +655,8 @@ These images are screenshots and stills from the community wikis named below (im
 | jonathan.webp | Jonathan Kent (face) | smallville.fandom.com | SM101-0031.jpg |
 | kallen-mask.webp | Kallen in pilot suit and headband in the Guren cockpit | https://codegeass.fandom.com/wiki/File:Kallen_Kozuki.jpg | Code Geass |
 | kallen.webp | Kallen in her Ashford Academy uniform | https://codegeass.fandom.com/wiki/File:Kallen_Stadtfeld.png | Code Geass R1 |
+| katara-mask.webp | Katara in black, The Southern Raiders | nickelodeon.fandom.com | S03E16_-_The_Southern_Raiders_-_Katara_02.png |
+| katara.webp | Katara, The Siege of the North | nickelodeon.fandom.com | S01E19_The_Siege_of_the_North_Part_1-065924.jpeg |
 | kei-mask.webp | Kei Karuizawa (mask) | you-zitsu.fandom.com | Episode_002-019.jpg |
 | kei.webp | Kei Karuizawa (face) | you-zitsu.fandom.com | Episode_001-062.jpg |
 | lana-mask.webp | Lana Lang (mask) | smallville.fandom.com | Requiem-smallville-4644224-1280-720.jpg |
@@ -594,6 +669,8 @@ These images are screenshots and stills from the community wikis named below (im
 | ron.webp | Ron portrait | harrypotter.fandom.com | OOTP promo front Ron cropped.jpg |
 | shirley-mask.webp | Shirley pointing Zero's gun at the unconscious Zero (Season 1, Ep. 13) | codegeass.fandom.com | Character_-_Shirley_Fenette_(D).jpg |
 | shirley.webp | Shirley Fenette in her Ashford Academy uniform (portrait) | codegeass.fandom.com | Shirleyfenette.png |
+| voldemort-mask.webp | Tom Riddle at school, Half-Blood Prince | harrypotter.fandom.com | Frank_Dillane_as_Teenage_Tom_Marvolo_Riddle.jpg |
+| voldemort.webp | Lord Voldemort, Deathly Hallows | harrypotter.fandom.com | Lord_Voldemort_MP.png |
 
 ## Adaptation portraits
 

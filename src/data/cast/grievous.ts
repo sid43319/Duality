@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const grievous: Character = {
-  id: 'grievous', face: 'General Grievous', mask: 'The Jedi hunter', universe: 'sw',
+  id: 'grievous', face: 'General Grievous', mask: 'The warrior he was', universe: 'sw',
   intro: 'The Separatists’ cyborg general collects lightsabers from fallen Jedi. He fights skilled opponents in person, yet sends droids after survivors who cannot fight back.',
   question: 'What does a warrior owe an enemy who can no longer fight?',
   wound: 'His standing with Dooku depends on victories he can lose in a single duel.',
@@ -37,7 +37,7 @@ export const grievous: Character = {
       'Grievous takes Chancellor Palpatine hostage aboard the Invisible Hand.',
       'How much can a soldier know about the person giving the orders?', 'Revenge of the Sith (2005)'),
     m('An escape pod', 'The bridge', 'mask', [85,0,95,0,4], [-2,-2,-1],
-      'The Invisible Hand is breaking apart. Two Jedi have freed Palpatine and confront Grievous on the bridge.',
+      'The Invisible Hand is breaking apart. Two Jedi brought to the bridge as prisoners have broken free with Palpatine.',
       'He shatters a viewport, exposing everyone to space, then takes an escape pod for himself.',
       'Whose safety can a commander discard to save himself?', 'Revenge of the Sith (2005)'),
   ],

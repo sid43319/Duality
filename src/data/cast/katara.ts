@@ -2,7 +2,7 @@ import type { Character } from '../../types';
 import { m } from '../build';
 
 export const katara: Character = {
-  id: 'katara', face: 'Katara', mask: 'The Painted Lady', universe: 'atla',
+  id: 'katara', face: 'Katara', mask: 'The last southern waterbender', universe: 'atla',
   intro: 'A waterbender from the Southern Water Tribe, Katara heals people on both sides of a war. Hunting her mother’s killer tests what she will do with that same power.',
   question: 'What separates justice from revenge when you have the power to take either?',
   wound: 'Her mother died protecting her, leaving Katara to grow up looking after everyone else.',

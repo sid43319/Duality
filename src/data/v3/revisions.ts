@@ -10,7 +10,7 @@ const additions: Record<string, { remove?: string; before: string; scene: Scene 
     before: 'The offered blade',
     scene: {
       title: 'Betraying Daki', when: 'Chapter 10', source: 'Star Wars: Maul - Shadow Lord',
-      side: 'mask', impact: 4,
+      side: 'mask', impact: 4, still: 11,
       setup: 'Maul and Jedi Master Daki fight Darth Vader together. Daki’s apprentice Devon faces two Inquisitors alone.',
       choice: 'Maul uses the Force to shove Daki toward Vader. Vader kills him.',
       q: 'Can you sacrifice an ally who never agreed to die?',
@@ -29,7 +29,7 @@ const additions: Record<string, { remove?: string; before: string; scene: Scene 
     before: 'Lily',
     scene: {
       title: 'The prophecy', when: 'Before Harry’s birth', source: 'Half-Blood Prince, chapter 25 (book)',
-      side: 'mask', impact: 5,
+      side: 'mask', impact: 5, still: 6,
       setup: 'Snape overhears part of a prophecy about a child who could defeat Voldemort.',
       choice: 'He passes the fragment to Voldemort before he knows which family it will endanger.',
       q: 'What responsibility comes with giving a killer a target?',
@@ -39,7 +39,7 @@ const additions: Record<string, { remove?: string; before: string; scene: Scene 
     remove: "Zhao's Agni Kai", before: 'The eclipse',
     scene: {
       title: 'Hiring the assassin', when: 'Book 3, Ep. 2', source: 'Avatar: The Last Airbender',
-      side: 'mask', impact: 4,
+      side: 'mask', impact: 4, still: 11,
       setup: 'Back home, Zuko fears that Aang survived the attack in Ba Sing Se.',
       choice: 'He hires an assassin to kill Aang and keep his survival secret.',
       q: 'Whose life is he willing to trade for his place at home?',
