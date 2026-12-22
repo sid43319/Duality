@@ -1,68 +1,78 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BY_ID, CHARACTERS, UNIVERSES } from './data/characters';
-import { profile, type Profile } from './model';
+import { useEffect, useRef, useState } from 'react';
 import { Home } from './components/Home';
 import { SectionNav, sections, type Section } from './components/Nav';
-import { Profile as ProfilePage } from './components/Profile';
+import { Profile } from './components/Profile';
 import { Quiz } from './components/Quiz';
 import { World } from './components/Worlds';
+import { BY_ID, UNIVERSES } from './data/characters';
 import type { UniverseId } from './types';
 
-const PROFILES: Record<string, Profile> = Object.fromEntries(CHARACTERS.map((c) => [c.id, profile(c)]));
-/** Routes: #/ is Spotlight, #/<id> a character, #/quiz the test, #/worlds and #/world/<universe> the webs. Old #<id> links still work. */
-const route = () => {
+type Page =
+  | { kind: 'section'; section: Section }
+  | { kind: 'world'; u: UniverseId }
+  | { kind: 'person'; id: string }
+  | { kind: 'quiz' };
+
+/** Routes: #/ is Spotlight, #<section>, #/world/<universe>, #/quiz and #/<character>. Anything else lands on Spotlight. */
+function route(): Page {
   const h = location.hash.replace(/^#\/?/, '');
-  if (Object.hasOwn(sections, h)) return h;
-  if (h.startsWith('world/')) return h.slice(6) in UNIVERSES ? h : 'worlds';
-  return h === 'quiz' || BY_ID[h] ? h : null;
-};
-/** The universe of a #/world/<u> route, or null for any other page. */
-const worldOf = (id: string | null) => (id?.startsWith('world/') ? (id.slice(6) as UniverseId) : null);
+  if (h === 'quiz') return { kind: 'quiz' };
+  if (h.startsWith('world/')) {
+    const u = h.slice(6);
+    return Object.hasOwn(UNIVERSES, u) ? { kind: 'world', u: u as UniverseId } : { kind: 'section', section: 'worlds' };
+  }
+  if (Object.hasOwn(BY_ID, h)) return { kind: 'person', id: h };
+  return { kind: 'section', section: Object.hasOwn(sections, h) ? h as Section : 'spotlight' };
+}
+
+const title = (page: Page) => page.kind === 'quiz' ? 'Take the test'
+  : page.kind === 'world' ? UNIVERSES[page.u].name
+  : page.kind === 'person' ? BY_ID[page.id].face
+  : page.section === 'spotlight' ? '' : sections[page.section];
 
 export default function App() {
-  const [id, setId] = useState<string | null>(route);
+  const [page, setPage] = useState(route);
+  const content = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onHash = () => { setId(route()); scrollTo({ top: 0, behavior: 'instant' }); };
+    const onHash = () => {
+      setPage(route());
+      scrollTo({ top: 0, behavior: 'instant' });
+      // Start keyboard and screen reader users at the top of the new page.
+      content.current?.focus({ preventScroll: true });
+    };
     addEventListener('hashchange', onHash);
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  const open = useCallback((next: string | null) => { location.hash = next ? `/${next}` : 'map'; }, []);
-
-  const world = worldOf(id);
-  const section: Section | null = world ? 'worlds' : id && (id === 'quiz' || BY_ID[id]) ? null : (id as Section | null) ?? 'spotlight';
-
   useEffect(() => {
-    document.title = world ? `${UNIVERSES[world].name} · Worlds · Duality`
-      : section ? section === 'spotlight' ? 'Duality' : sections[section] + ' · Duality'
-      : id === 'quiz' ? 'The Duality test · Duality' : id ? `${BY_ID[id].face} / ${BY_ID[id].mask} · Duality` : 'Duality';
-  }, [id, world, section]);
+    const name = title(page);
+    document.title = name ? name + ' · Duality' : "Duality · The moral map of fiction's split souls";
+  }, [page]);
 
-  return (
-    <>
-      {(section || (id && BY_ID[id])) && <SectionNav active={section} />}
-      {world
-        ? <World key={world} u={world} />
-        : id === 'quiz'
-        ? <Quiz profiles={PROFILES} open={open} />
-        : section
-        ? <Home section={section} />
-        : id ? <ProfilePage key={id} id={id} /> : null}
-      <footer className="foot">
-        <div className="foot-in">
-          <div className="foot-brand">
-            <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
-            <p>The moral map of fiction's split souls.</p>
-          </div>
-          <nav className="foot-nav" aria-label="Footer">
-            <a href="#map">The map</a>
-            <a href="#/quiz">Take the test</a>
-            <a href={`${import.meta.env.BASE_URL}characters/CREDITS.md`} target="_blank" rel="noreferrer">Image credits</a>
-          </nav>
-        </div>
-        <p className="foot-fine">An unofficial, non-commercial fan project. Characters, names and images belong to their creators and rights holders.</p>
-      </footer>
-    </>
-  );
+  return <>
+    {/* A button, because the address after # is already the page. */}
+    <button className="skip" onClick={() => content.current?.focus()}>Skip to the page</button>
+    {page.kind !== 'quiz' && <SectionNav active={page.kind === 'section' ? page.section : page.kind === 'world' ? 'worlds' : null} />}
+    <div ref={content} className="content" tabIndex={-1}>
+      {page.kind === 'section' && <Home section={page.section} />}
+      {page.kind === 'world' && <World key={page.u} u={page.u} />}
+      {page.kind === 'person' && <Profile key={page.id} id={page.id} />}
+      {page.kind === 'quiz' && <Quiz />}
+    </div>
+    <footer className="foot">
+      <div>
+        <a className="brand" href="#/" aria-label="Duality home"><span>DUAL</span><span>ITY</span></a>
+        <nav aria-label="Footer">
+          <a href="#map">Map</a>
+          <a href="#worlds">Worlds</a>
+          <a href="#rankings">Rankings</a>
+          <a href="#method">How we judge</a>
+          <a href="#/quiz">Take the test</a>
+          <a href={`${import.meta.env.BASE_URL}characters/CREDITS.md`} target="_blank" rel="noreferrer">Image credits</a>
+        </nav>
+      </div>
+      <p>An unofficial, non-commercial fan project. Characters, names and images belong to their creators and rights holders.</p>
+    </footer>
+  </>;
 }

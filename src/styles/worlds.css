@@ -1,5 +1,5 @@
 /* ── Nine windows ── */
-.worlds-head { background: var(--bone); color: var(--bg); padding: 26px var(--gutter); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 28px; }
+.worlds-head { background: var(--bone); color: var(--dark); padding: 26px var(--gutter); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 28px; }
 .worlds-head h1 { font-size: clamp(32px, 3.4vw, 64px); text-transform: uppercase; }
 .worlds-head p { margin: 0; font: clamp(20px, 1.7vw, 28px)/1.2 var(--serif); }
 .windows { display: flex; height: max(520px, calc(100svh - 170px)); background: #000; gap: 2px; }
@@ -15,7 +15,7 @@
 .window:is(:hover, :focus-visible) { flex-grow: 4.4; outline: none; }
 .window:is(:hover, :focus-visible) strong { writing-mode: horizontal-tb; rotate: none; left: 28px; bottom: calc(100% - 100px); translate: 0; }
 .window:is(:hover, :focus-visible) > div { opacity: 1; visibility: visible; transition: opacity .25s .18s; }
-.window:focus-visible { box-shadow: inset 0 0 0 4px var(--bone); }
+.window:focus-visible { outline: 4px solid var(--bone); outline-offset: -8px; }
 @media (prefers-reduced-motion: no-preference) { .window { transition: flex-grow .5s cubic-bezier(.3, .8, .3, 1); } }
 
 /* ── One world ── */
@@ -27,7 +27,7 @@
 .world-hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#08080b99, transparent 22% 34%, #08080bd9 88%); }
 .world-hero .back { position: absolute; left: var(--gutter); top: 14px; min-height: 44px; display: flex; align-items: center; font-weight: 600; text-decoration: none; text-shadow: 0 1px 8px #000; }
 .world-hero p { margin: 0; }
-.world-hero .when { opacity: 1; }
+.world-hero .when { width: fit-content; opacity: 1; background: var(--dark); padding: 3px 9px; margin-bottom: 10px; }
 .world-hero h1 { font-size: clamp(56px, 11vw, 200px); line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
 .world-hero .ask { font: clamp(22px, 2.1vw, 34px)/1.25 var(--serif); max-width: 34ch; max-width: min(46ch, 100%); margin-top: 14px; text-wrap: pretty; }
 .world-cast { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 48px 2px; padding: 64px 0; }
@@ -72,7 +72,7 @@
 .ties-text p { margin: 0; font-size: 16px; }
 .ties-text .when { font-size: 14px; }
 .ties-text .dark .when { color: var(--hot); opacity: 1; }
-.ties-text li button { font: 23px/1.25 var(--serif); text-align: left; }
+.ties-text li button { min-height: 44px; font: 23px/1.25 var(--serif); text-align: left; }
 .ties-text li button:hover { text-decoration: underline; }
 .ties-text li button + p { margin-top: 6px; }
 .ties-text > a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }

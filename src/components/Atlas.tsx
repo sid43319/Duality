@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
 import { HISTORIES, mainTelling, stepsIn, tellings, worldOf } from '../data/v3/histories';
 import { IDENTITY, JOURNEY, telling } from '../data/v3/copy';
@@ -19,13 +20,17 @@ export function useMedia(query: string) {
 }
 
 /** The moral map with a panel that introduces one person, then walks through their choices one by one. */
-export function Atlas({ start, world }: { start: string; world?: string }) {
+export function Atlas({ start, world, main }: { start: string; world?: string; main?: boolean }) {
+  // On its own page the map is the page title.
+  const Title = main ? 'h1' : 'h2';
+  const Scene = main ? 'h2' : 'h3';
   const compact = useMedia('(max-width: 700px)');
   const [only, setOnly] = useState(world ?? '');
   const [id, setId] = useState(start);
   const [version, setVersion] = useState('');
   const [step, setStep] = useState(-1);
   const heading = useRef<HTMLHeadingElement>(null);
+  const begin = useRef<HTMLButtonElement>(null);
   const cast = useMemo(() => CHARACTERS.filter(c => !only || c.universe === only), [only]);
   const ids = useMemo(() => cast.map(c => c.id), [cast]);
   const { summary, byContinuity } = HISTORIES[id];
@@ -39,13 +44,14 @@ export function Atlas({ start, world }: { start: string; world?: string }) {
 
   function pick(next: string) { setId(next); setVersion(''); setStep(-1); }
   function walk(to: number) {
-    setStep(to);
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    // Draw the new step first, so there is something to move focus to.
+    flushSync(() => setStep(to));
+    (heading.current ?? begin.current)?.focus({ preventScroll: true });
   }
 
   return <section className="atlas" aria-label="The moral map">
     <div className="atlas-head">
-      <h2>The moral map</h2>
+      <Title>The moral map</Title>
       <p>How far will they go, and who is it for?</p>
       {!world && <select aria-label="Filter by world" value={only} onChange={e => {
         setOnly(e.target.value);
@@ -65,7 +71,7 @@ export function Atlas({ start, world }: { start: string; world?: string }) {
         <div className="atlas-text">
           {now ? <>
             <p className="when">Choice {step + 1} of {steps.length} · {now.scene.source ?? now.scene.when}</p>
-            <h3 ref={heading} tabIndex={-1}>{now.scene.title}</h3>
+            <Scene ref={heading} tabIndex={-1}>{now.scene.title}</Scene>
             <p>{now.scene.setup}</p>
             <p><b>{now.scene.choice}</b></p>
             <div className="atlas-steps">
@@ -86,7 +92,7 @@ export function Atlas({ start, world }: { start: string; world?: string }) {
             </select></label>}
             {journey && <p className="when">Their path: {JOURNEY[journey.pattern].name.toLowerCase()}</p>}
             <div className="atlas-steps">
-              <button className="go" onClick={() => walk(0)}>Walk through {steps.length} choices →</button>
+              <button ref={begin} className="go" onClick={() => walk(0)}>Walk through {steps.length} choices →</button>
               <a href={'#/' + id}>{firstName(BY_ID[id])}’s full story ↗</a>
             </div>
           </>}

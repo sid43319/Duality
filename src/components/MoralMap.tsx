@@ -106,7 +106,7 @@ export function MoralMap({ ids, selected, compact = false, onPick, trail, you }:
       const at = on && walked ? walked[walked.length - 1] : layout[id];
       return <li key={id} className={(on ? 'on' : '') + (at.y > g.H * .8 ? ' above' : '') + (at.x < g.W * .12 ? ' start' : at.x > g.W * .88 ? ' end' : '')}
         style={{ ...place(at), '--c': UNIVERSES[c.universe].color } as CSSProperties}>
-        <button aria-pressed={on} onClick={() => onPick(id)}><img src={faceUrl(id)} alt="" draggable={false} /><span>{c.face}</span></button>
+        <button aria-pressed={on} onClick={() => onPick(id)}><img src={faceUrl(id)} alt="" loading="lazy" draggable={false} /><span>{c.face}</span></button>
       </li>;
     })}
       {you && <li className="you" style={place({ x: X(you.x), y: Y(you.y) })}><b>You</b></li>}

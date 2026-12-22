@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Atlas } from './Atlas';
 import { Dilemma } from './Dilemma';
-import { Method } from './HomeParts';
+import { Method } from './Method';
 import type { Section } from './Nav';
 import { Poster } from './Poster';
 import { Rankings } from './Rankings';
@@ -24,9 +24,9 @@ function Landing() {
 export function Home({ section }: { section: Section }) {
   return <main className="home">
     {section === 'spotlight' && <Landing />}
-    {section === 'map' && <Atlas start="anakin" />}
+    {section === 'map' && <Atlas start="anakin" main />}
     {section === 'worlds' && <Worlds />}
     {section === 'rankings' && <Rankings />}
-    {section === 'method' && <div className="wrap"><Method /></div>}
+    {section === 'method' && <Method />}
   </main>;
 }

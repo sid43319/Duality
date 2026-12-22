@@ -19,11 +19,11 @@ export function Worlds() {
     </div>
     <div className="windows">
       {WORLDS.map(u => <a key={u} href={'#/world/' + u} className={'window ' + u} style={accent(u)}>
-        <img src={backdropUrl(u)} alt="" />
+        <img src={backdropUrl(u)} alt="" loading="lazy" />
         <strong>{UNIVERSES[u].name}</strong>
         <div>
           <p>{WEBS[u].blurb}</p>
-          <span className="faces">{castOf(u).map(c => <img key={c.id} src={faceUrl(c.id)} alt={c.face} title={c.face} />)}</span>
+          <span className="faces">{castOf(u).map(c => <img key={c.id} src={faceUrl(c.id)} alt={c.face} title={c.face} loading="lazy" />)}</span>
         </div>
       </a>)}
     </div>

@@ -26,24 +26,30 @@ const BOARDS: Board[] = [
   { key: 'gives', question: 'Who gives up the most?', note: 'What their choices cost them, by their own decision.',
     value: s => s.sacrifice, proof: r => r.sacrifice * (r.benevolence >= 50 ? 1 : .5), cuts: [60, 45, 25], dark: false,
     groups: ['Nearly everything', 'A great deal', 'Something', 'Very little'] },
-  { key: 'means', question: 'Who means to hurt people?', note: 'How often causing pain is part of the point, and not a side effect.',
+  { key: 'means', question: 'Who means to hurt people?', note: 'How much causing pain is part of the point, across all their choices.',
     value: s => s.malice, proof: r => r.malice + r.culpability / 10, cuts: [45, 20, .5], dark: true,
     groups: ['They mean it', 'Sometimes', 'At their very worst', 'Never'] },
   { key: 'divided', question: 'Who is most divided?', note: 'The distance between their lightest choice and their darkest.',
     value: s => s.range, proof: r => 100 - r.light, cuts: [80, 60, 30], dark: true,
     groups: ['Two different people', 'Deeply divided', 'Some of each', 'The same all through'] },
-  { key: 'price', question: 'Who hurts people to protect people?', note: 'How often serious harm comes with a real wish to help.',
+  { key: 'price', question: 'Who hurts people to protect people?', note: 'How much of their story is serious harm, or overriding someone, done with a real wish to help.',
     value: s => s.harmfulProtection, proof: r => r.x >= 75 && r.benevolence >= 75 ? r.x + r.benevolence : 0, cuts: [40, 15, .5], dark: true,
-    groups: ['It is how they work', 'A real part of them', 'Now and then', 'Never'] },
+    groups: ['A large part of their story', 'Some of their story', 'A small part', 'Never'] },
 ];
 
 const still = (id: string, n?: number) => signatureScene(id, n)?.src ?? stillUrl(id, n);
+
+/** The titles of the lightest and darkest decisions, including the few without a picture. */
+function extremes(id: string) {
+  const sorted = HISTORIES[id].timeline.filter(t => t.reading.weight).sort((a, b) => b.reading.light - a.reading.light);
+  return [sorted[0], sorted[sorted.length - 1]].map(t => t.scene.title);
+}
 
 /** The decision that best answers the question, preferring the ones that matter most in the story. */
 function reason(id: string, board: Board) {
   const best = (score: (r: Reading) => number) => {
     const rate = ({ reading, scene }: Step) => score(reading) + reading.weight + (signatureScene(id, scene.still) ? 3 : 0);
-    return HISTORIES[id].timeline.filter(t => t.scene.still).reduce((a, b) => rate(b) > rate(a) ? b : a);
+    return HISTORIES[id].timeline.filter(t => t.scene.still && t.reading.weight).reduce((a, b) => rate(b) > rate(a) ? b : a);
   };
   const main = best(board.proof);
   return board.key === 'divided' ? [best(r => r.light), main] : [main];
@@ -51,6 +57,7 @@ function reason(id: string, board: Board) {
 
 function Leader({ id, rank, board }: { id: string; rank: number; board: Board }) {
   const why = reason(id, board);
+  const [lightest, darkest] = extremes(id);
   return <a className={'leader r' + rank} href={'#/' + id}>
     <span className={'leader-art' + (why.length > 1 ? ' two' : '')}>
       {why.map(({ scene }) => <img key={scene.title} src={still(id, scene.still)!} alt=""
@@ -59,7 +66,7 @@ function Leader({ id, rank, board }: { id: string; rank: number; board: Board })
     <span className="leader-text">
       <i>{rank}</i>
       <b>{BY_ID[id].face}</b>
-      {why.length > 1 ? <span>From “{why[0].scene.title}” to “{why[1].scene.title}”.</span> : <span><strong>{why[0].scene.title}.</strong> {why[0].scene.choice}</span>}
+      {why.length > 1 ? <span>From “{lightest}” to “{darkest}”.</span> : <span><strong>{why[0].scene.title}.</strong> {why[0].scene.choice}</span>}
     </span>
   </a>;
 }
@@ -79,7 +86,7 @@ export function Rankings() {
     <div className="leaders" key={key}>
       {order.slice(0, 3).map(({ id }, i) => <Leader key={id} id={id} rank={i + 1} board={board} />)}
     </div>
-    <p className="rank-note">{board.note} Drawn from every choice we follow, so one good or terrible day does not decide it. <a href="#method">How we judge</a></p>
+    <p className="rank-note" aria-live="polite">{board.note} Drawn from every choice we follow, so one good or terrible day does not decide it. <a href="#method">How we judge</a></p>
     <div className={'groups' + (board.dark ? ' dark' : '')}>
       {board.groups.map((name, g) => {
         const here = order.filter(o => group(o.v) === g);

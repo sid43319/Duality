@@ -1,14 +1,9 @@
-/* Shared surface: bone and black, squared corners, one red line. */
-.topbar :is(.brand span, .topnav a, .quiz-cta) { border-radius: 0; }
-.topbar .quiz-cta { background: var(--bone); color: var(--bg); padding: 11px 18px; font: 16px/1.2 var(--display); text-decoration: none; }
-.topbar .quiz-cta:hover { background: #fff; }
-.topbar .topnav a[aria-current] { background: none; box-shadow: inset 0 -2px var(--bone); }
-.home, .profile, .world-page { --serif: Newsreader, Georgia, serif; --gutter: clamp(20px, 5vw, 100px); --dark: #08080b; --hot: #ff4a58; }
+/* The homepage, the map and its panel. */
 .home button { border: 0; background: none; padding: 0; color: inherit; }
 .home a { color: inherit; text-underline-offset: 5px; }
 .when { font-size: 14px; font-weight: 600; opacity: .8; }
 .paper-button { display: inline-block; font-weight: 600; text-decoration: none; }
-.home .paper-button { background: var(--bone); color: var(--bg); padding: 15px 26px; }
+.home .paper-button { background: var(--bone); color: var(--dark); padding: 15px 26px; }
 .home .paper-button:hover { background: #fff; }
 
 /* ── The poster ── */
@@ -48,7 +43,7 @@
 .landing-map { outline: none; scroll-margin-top: 0; }
 .atlas { background: var(--bone); color: var(--dark); }
 .atlas-head { display: flex; align-items: baseline; gap: 8px 28px; flex-wrap: wrap; padding: 26px var(--gutter); }
-.atlas-head h2 { font-size: clamp(32px, 3.4vw, 64px); text-transform: uppercase; }
+.atlas-head :is(h1, h2) { font-size: clamp(32px, 3.4vw, 64px); text-transform: uppercase; }
 .atlas-head p { font: clamp(20px, 1.7vw, 28px)/1.2 var(--serif); margin: 0; }
 .atlas select { font: inherit; color: inherit; color-scheme: light; background: transparent; border: 0; border-bottom: 1px solid; border-radius: 0; padding: 6px 0; min-height: 44px; max-width: 100%; cursor: pointer; }
 .atlas-head select { margin-left: auto; font-weight: 600; }
@@ -63,7 +58,7 @@
 .atlas-art.split::after { content: ''; position: absolute; left: calc(50% - 1px); width: 2px; height: 100%; background: var(--red); }
 .atlas-text { padding: 20px clamp(20px, 2vw, 36px) 24px; display: flex; flex-direction: column; gap: 10px; }
 .atlas-text p { margin: 0; font-size: 15px; line-height: 1.5; }
-.atlas-text h3 { font-size: 34px; text-transform: uppercase; outline: none; }
+.atlas-text :is(h2, h3) { font-size: 34px; text-transform: uppercase; outline: none; }
 .atlas-text select { color-scheme: dark; }
 .atlas select.atlas-name { font: 34px/1.1 var(--display); text-transform: uppercase; background: var(--dark); }
 .atlas-text .label { font: 24px/1.15 var(--display); text-transform: uppercase; color: var(--hot); margin-top: 6px; }
@@ -110,7 +105,7 @@
 .dilemma::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#08080b66, transparent 25%, #08080bd9 62%, #08080b); }
 .dilemma > div { max-width: 900px; }
 .dilemma p { margin: 0; font-size: 17px; max-width: 62ch; }
-.dilemma h2 { font: clamp(38px, 4.4vw, 76px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; margin: 10px 0 18px; }
+.dilemma h2 { font: clamp(38px, 4.4vw, 76px)/1.05 var(--serif); letter-spacing: -.03em; text-wrap: balance; margin: 10px 0 18px; outline: none; }
 .dilemma-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
 .dilemma-options button { background: var(--bone); color: var(--dark); min-height: 64px; padding: 12px 22px; font-size: 17px; font-weight: 600; text-align: left; }
 .dilemma-options button:hover { background: var(--red); color: #fff; }

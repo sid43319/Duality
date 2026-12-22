@@ -1,407 +1,229 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { BY_ID, CHARACTERS, UNIVERSES } from '../data/characters';
-import { SCENARIOS, type QuizOption, type Scenario } from '../data/quiz';
-import { AXES, LENS_INFO, LEVELS, archetypeOf, fingerprint, level, lensVerdict, tierOf, type AxisKey, type Point, type Profile } from '../model';
-import type { Character, Lens, Moment } from '../types';
-import { Backdrop } from './Theme';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { BY_ID, CHARACTERS, firstName } from '../data/characters';
+import { SCENARIOS, type QuizOption } from '../data/quiz';
+import { list } from '../data/v3/copy';
+import { HISTORIES, worldOf } from '../data/v3/histories';
+import { opening, signatureScene, stillUrl } from '../lib/art';
+import { decision, summarize } from '../modelV3';
+import { useMedia } from './Atlas';
 import { MoralMap } from './MoralMap';
-import { Portrait, initials, useArt, useImg } from './Portrait';
 
-interface Opt extends QuizOption { canon: boolean }
-interface Round { s: Scenario; c: Character; m: Moment; n: number; opts: Opt[] }
+const shuffle = <T,>(items: T[]) => items.map(item => ({ item, at: Math.random() })).sort((a, b) => a.at - b.at).map(({ item }) => item);
 
-const shuffle = <T,>(a: T[]) => {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
-  return b;
+/** Every scene with its three options in a fresh order. The canon option uses the character's own ratings. */
+const deal = () => SCENARIOS.map(({ id, moment, you, canon, alts, art }) => {
+  const step = HISTORIES[id].timeline.find(t => t.scene.title === moment);
+  if (!step) throw new Error(`Quiz scene not found: ${id}, ${moment}`);
+  const options: (QuizOption & { canon?: boolean })[] = shuffle([{ ...canon, ratings: step.ratings, canon: true }, ...alts]);
+  const [before, after] = art ?? [step.scene.still, step.scene.still];
+  return { id, you, scene: step.scene, options, before, after };
+});
+type Round = ReturnType<typeof deal>[number];
+
+/** The v3 identities, said to you. */
+const YOU: Record<string, string> = {
+  'deliberate cruelty': 'When you did harm, you meant it. The suffering was part of the point.',
+  'protective aims, harmful means': 'You act to protect people, and other people pay for the way you do it.',
+  'instrumental harm': 'You will hurt people when it is useful. It is rarely personal.',
+  'harm driven by self-interest': 'Most of your harm came from something you wanted, or could not bear to lose.',
+  'mixed motives behind harm': 'You did serious harm, and no single motive explains it.',
+  'self-sacrifice and cruelty': 'You give up a great deal for others, and at least once you meant to hurt someone.',
+  'torn between self-interest and care': 'What you want for yourself keeps pulling against the people you care about.',
+  'self-sacrificing protector': 'Again and again you protect other people, and take the cost on yourself.',
+  'protective': 'You look after other people, and rarely hurt anyone to do it.',
+  'compassion alongside serious harm': 'Real kindness and real harm sit side by side in your answers.',
+  'inclined to protect': 'You lean toward helping others, with exceptions that matter.',
+  'self-interested': 'Most of your choices were about you.',
+  'mixed motives': 'Your choices pull in different directions. No single motive runs through them.',
+};
+const TRAIT: Record<string, string> = {
+  'repeatedly overrides others’ rights': 'you repeatedly override other people’s rights',
+  'accepts personal sacrifice': 'you accept personal sacrifice',
+  'often protects without force': 'you often protect without force',
 };
 
-/** Scenarios whose character and moment exist, each with its three options in a fresh random order. */
-function deal(): Round[] {
-  return SCENARIOS.flatMap((s) => {
-    const c = BY_ID[s.id];
-    const n = c ? c.moments.findIndex((m) => m.title === s.moment) : -1;
-    if (!c || n < 0) return [];
-    const m = c.moments[n];
-    const canon: Opt = { text: s.canon, means: m.means, ends: m.ends, cost: m.cost, canon: true };
-    return [{ s, c, m, n, opts: shuffle([canon, ...s.alts.map((a) => ({ ...a, canon: false }))]) }];
+function judge(rounds: Round[], picks: number[]) {
+  const chosen = rounds.map((round, i) => {
+    const option = round.options[picks[i]];
+    return { ...round, option, reading: decision(option.ratings, round.scene.impact) };
   });
+  // The scenes belong to unrelated people, so they never form a journey.
+  const read = (rows: typeof chosen) => summarize(rows.map(r => r.reading), 'pooled')!;
+  const summary = read(chosen);
+  const identity = summary.identity!;
+  // A choice shaped the result if leaving it out would move you, or change the words.
+  const shaped = chosen.map((c, i) => {
+    const without = read(chosen.filter((_, j) => j !== i));
+    const moved = Math.hypot(without.position.x - summary.position.x, without.position.y - summary.position.y);
+    return { ...c, moved: moved + (without.identity?.label !== identity.label ? 10 : 0) };
+  }).sort((a, b) => b.moved - a.moved).slice(0, 3);
+  const vector = (s: typeof summary) => [s.position.x, s.position.y, s.malice, s.selfInterest, s.sacrifice];
+  const mine = vector(summary);
+  const closest = CHARACTERS.map(({ id }) => {
+    const other = HISTORIES[id].summary;
+    return { id, gap: Math.hypot(...vector(other).map((v, i) => v - mine[i])) - (other.identity.label === identity.label ? 12 : 0) };
+  }).sort((a, b) => a.gap - b.gap)[0].id;
+  const shared = chosen.find(c => c.id === closest && c.option.canon);
+  const name = firstName(BY_ID[closest]);
+  const why = shared ? `In “${shared.scene.title}” you made the choice ${name} made: ${shared.option.text}`
+    : HISTORIES[closest].summary.identity.label === identity.label ? `${name}’s choices follow the same pattern: ${identity.label}.`
+    : `Overall, you and ${name} land close together on harm and motive, though the pattern is different.`;
+  return { summary, identity, shaped, closest, why };
 }
 
-const clamp = (v: number) => Math.max(0, Math.min(100, v));
-const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
-const light = (p: Point) => (100 - p.x + p.y) / 2;
-
-type Axis5 = Exclude<AxisKey, 'contested'>;
-/** The five traits a quiz can measure (nobody argues about you yet), with their weight in the match. */
-const STATS: { key: Axis5; w: number }[] = [
-  { key: 'ruthless', w: 2 },
-  { key: 'selfless', w: 2 },
-  { key: 'defensible', w: 1 },
-  { key: 'split', w: 0.5 },
-  { key: 'tragedy', w: 1 },
-];
-const AXIS = Object.fromEntries(AXES.map((a) => [a.key, a])) as Record<AxisKey, (typeof AXES)[number]>;
-/** Trait questions, asked of you rather than of them. */
-const YOU_ASK: Record<Axis5, string> = {
-  ruthless: 'How far you will go',
-  selfless: 'Who it is all for',
-  defensible: 'Whether your worst calls hold up',
-  split: 'How much your choices swing',
-  tragedy: 'How much your choices cost you',
-};
-
-function score(rounds: Round[], picks: number[], profiles: Record<string, Profile>) {
-  const chosen = picks.map((k, i) => ({ ...rounds[i].opts[k], pressure: rounds[i].m.pressure }));
-  const pos = { x: mean(chosen.map((o) => o.means)), y: mean(chosen.map((o) => o.ends)) };
-  const sins = chosen.filter((o) => o.means >= 50);
-  const justification = sins.length ? clamp(mean(sins.map((o) => 0.65 * o.ends + 0.35 * o.pressure))) : null;
-  const k = Math.min(3, Math.floor(chosen.length / 2));
-  const cen = (os: typeof chosen) => ({ x: mean(os.map((o) => o.means)), y: mean(os.map((o) => o.ends)) });
-  const drift = k ? light(cen(chosen.slice(-k))) - light(cen(chosen.slice(0, k))) : 0;
-  const f: Record<Axis5, number> = {
-    ruthless: pos.x,
-    selfless: pos.y,
-    defensible: justification ?? 100,
-    split: clamp(Math.sqrt(mean(chosen.map((o) => (o.means - pos.x) ** 2 + (o.ends - pos.y) ** 2)))),
-    tragedy: clamp(mean(chosen.map((o) => 0.55 * o.cost + 0.45 * o.pressure))),
-  };
-  const W = STATS.reduce((a, s) => a + s.w, 0);
-  const matches = Object.values(profiles)
-    .map((p) => {
-      const g = fingerprint(p);
-      const d = Math.sqrt(STATS.reduce((a, s) => a + s.w * (f[s.key] - g[s.key]) ** 2, 0) / W);
-      return { id: p.id, match: Math.round(Math.max(0, 100 - d * 1.6)) };
-    })
-    .sort((a, b) => b.match - a.match)
-    .slice(0, 3);
-  const canon = chosen.filter((o) => o.canon).length;
-  const hits = chosen.map((o) => o.canon);
-  return { pos, f, justification, drift, archetype: archetypeOf(pos, drift), matches, canon, hits, total: chosen.length };
-}
-
-function yourVerdict(r: ReturnType<typeof score>): string {
-  const { x, y } = r.pos;
-  const hands = x < 30 ? 'You keep clean hands' : x < 40 ? 'You mostly keep clean hands' : x < 50 ? 'You bend the rules' : x < 70 ? 'You get your hands dirty' : 'You will do almost anything';
-  const motive = y >= 70 ? 'for other people' : y >= 50 ? 'mostly for others' : y >= 30 ? 'mostly for yourself' : 'for yourself alone';
-  const arc = r.drift >= 18 ? ', and you finished lighter than you started' : r.drift <= -18 ? ', and you finished darker than you started' : '';
-  const j = r.justification;
-  const defend = j === null ? 'You never truly crossed the line.'
-    : j >= 60 ? 'When you did cross the line, you had a case.'
-    : j >= 40 ? 'Your darkest calls would split the room.'
-    : 'Your darkest calls are hard to defend.';
-  const canon = r.canon / r.total;
-  const fate = canon >= 0.67 ? ' Fiction would recognise you: you mostly chose what they chose.'
-    : canon <= 0.25 ? ' You rewrote almost every story you walked into.' : '';
-  return `${hands}, ${motive}${arc}. ${defend}${fate}`;
-}
-
-/** The archetype's one-liner, told to you. */
-const YOU_LINE: Record<string, string> = {
-  Predator: 'Ruthless, and only ever for yourself.',
-  Redeemed: 'You ended far lighter than you began.',
-  Fallen: 'You began in the light and walked out of it.',
-  'Dirty hands': 'You use harmful methods to help others.',
-  Guardian: 'You hold the line, mostly clean.',
-  'Tragic villain': 'You do harm, and it harms you back.',
-  Drifter: 'You look after yourself with relatively little harm to others.',
-};
-
-const JUDGE: Record<'util' | 'duty' | 'virtue', string> = { util: 'Outcomes', duty: 'Duty', virtue: 'Character' };
-const tone = (v: Lens) => (v > 0 ? 'up' : v < 0 ? 'down' : 'mid');
-
-/* ───────── Pieces ───────── */
-
-/** A small split portrait: the face self on the left in bone, the mask self on the right in red. */
-function SplitTile({ id }: { id: string }) {
-  const c = BY_ID[id];
-  const face = useArt(id, 'heroFace');
-  const mask = useArt(id, 'heroMask');
-  return (
-    <div className="qz-tile" style={{ '--c': UNIVERSES[c.universe].color } as CSSProperties}>
-      {face ? (
-        <>
-          <img className="l" src={face} alt="" draggable={false} />
-          <img className={`r${mask && mask !== face ? ' own' : ''}`} src={mask ?? face} alt="" draggable={false} />
-        </>
-      ) : <span className="mono">{initials(c.face)}</span>}
+/** Twelve tall slivers of the people you are about to stand in for. */
+function Intro({ begin }: { begin: () => void }) {
+  return <section className="quiz-intro">
+    <div className="quiz-slivers" aria-hidden="true">
+      {SCENARIOS.map(({ id }, i) => {
+        const { src, focus } = opening(id)[i % 2];
+        return <span key={id}><img src={src} alt="" style={{ objectPosition: focus }} /></span>;
+      })}
     </div>
-  );
-}
-
-/** Tier letter for a trait score. */
-function Tier({ v }: { v: number }) {
-  const t = tierOf(v);
-  return <span className={`qz-tier t-${t}`} aria-label={`Tier ${t}`}>{t}</span>;
-}
-
-/** Five blocks, one per level word: you light up to your level. */
-function Steps({ k, v }: { k: Axis5; v: number }) {
-  const at = 'DCBAS'.indexOf(tierOf(v));
-  return (
-    <div className="qz-steps5" aria-hidden>
-      {LEVELS[k].map((w, i) => <i key={w} className={i < at ? 'on' : i === at ? 'on at' : ''} title={w} />)}
+    <div>
+      <h1>Which split soul are you?</h1>
+      <p>{SCENARIOS.length} real scenes, three ways out of each. Say what you would do, then see what they did. There are no right answers here.</p>
+      <button className="quiz-go" onClick={begin} autoFocus>Begin</button>
     </div>
-  );
+  </section>;
 }
 
-/* ───────── One scene ───────── */
-
-function Scene({ r, idx, total, pick, onPick, onNext }: {
-  r: Round; idx: number; total: number; pick: number | null; onPick: (k: number) => void; onNext: () => void;
+function Scene({ round, pick, last, choose, next }: {
+  round: Round; pick: number | undefined; last: boolean; choose: (k: number | undefined) => void; next: () => void;
 }) {
-  const still = useImg(`moments/${r.c.id}-${r.n + 1}`, `characters/${r.c.id}`);
-  const u = UNIVERSES[r.c.universe];
-  const who = r.c.face;
-  const done = pick !== null;
-  const matched = done && r.opts[pick].canon;
-  const reveal = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (done) reveal.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [done]);
-  return (
-    <div className={`qz-stage${still ? ' has-still' : ''}`} style={{ '--c': u.color } as CSSProperties}>
-      {still && <img key={still} className="qz-still" src={still} alt="" />}
-      <div className="qz-bg"><Backdrop u={r.c.universe} strength={0.7} /></div>
-      <div className="qz-bars" aria-hidden />
-      <div className="qz-scene" key={idx}>
-        <div className="qz-meta">
-          <span className="qz-u">{u.name}</span>
-          <span className="qz-when">{r.m.when}</span>
-          <span className="qz-num">Scene {idx + 1} of {total}</span>
+  const { id, you, scene, options, before, after } = round;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const said = pick === undefined ? null : options[pick];
+  const still = said ? after : before;
+  const big = signatureScene(id, still);
+  const name = firstName(BY_ID[id]);
+  const answered = said !== null;
+  useEffect(() => {
+    if (answered) result.current?.focus({ preventScroll: true }); else heading.current?.focus({ preventScroll: true });
+    if (answered) result.current?.scrollIntoView({ block: 'nearest' });
+  }, [answered]);
+  // A picture never grows past 1.5 times its own size. On wide screens a smaller one fades into the dark.
+  const [size, setSize] = useState({ w: big?.w ?? 960, h: big?.h ?? 540 });
+  return <section className="quiz-scene" style={{ '--w': size.w * 1.5 + 'px', '--h': size.h * 1.5 + 'px' } as CSSProperties}>
+    <img key={still} src={big?.src ?? stillUrl(id, still)!} alt="" style={{ objectPosition: big?.focus }}
+      onLoad={e => setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
+    <div className="quiz-copy">
+      <p>You are {BY_ID[id].face}</p>
+      {/* The question often gives the answer away, so it waits until you have chosen. */}
+      <h1 ref={heading} tabIndex={-1} className={said ? undefined : 'quiz-you'}>{said ? scene.q : you}</h1>
+      {said ? <div className="quiz-result" ref={result} tabIndex={-1}>
+        <div>
+          <small>You said</small>
+          <b>{said.text}</b>
+          <p>{said.cost}</p>
         </div>
-        <div className="qz-who">
-          <Portrait id={r.c.id} className="qz-who-face" />
-          <div>
-            <small>You are</small>
-            <h2 className="qz-h">{who}</h2>
-          </div>
+        <div>
+          <small>What {name} did</small>
+          <b>{said.canon ? 'The same.' : options.find(o => o.canon)!.text}</b>
+          <p>{scene.choice}</p>
         </div>
-        <p className="qz-setup">{r.s.you}</p>
-        <p className="qz-q">{r.m.q}</p>
-        <div className="qz-opts" role="group" aria-label="Your choice">
-          {r.opts.map((o, k) => {
-            const state = !done ? '' : k === pick ? (o.canon ? ' picked canon' : ' picked') : o.canon ? ' canon' : ' faded';
-            return (
-              <button key={k} className={`qz-opt${state}`} disabled={done} onClick={() => onPick(k)} aria-pressed={k === pick}>
-                <span className="qz-key">{k + 1}</span>
-                <span className="qz-opt-text">{o.text}</span>
-                {done && o.canon && <i className="qz-tag">What {who} did</i>}
-                {done && k === pick && !o.canon && <i className="qz-tag you">Your call</i>}
-              </button>
-            );
-          })}
+        <div className="quiz-row">
+          <button className="quiz-go" onClick={next}>{last ? 'See what it says about you' : 'Next scene'} →</button>
+          <button className="quiz-link" onClick={() => choose(undefined)}>Change my answer</button>
         </div>
-        {done && (
-          <div className={`qz-reveal ${matched ? 'hit' : 'miss'}`} aria-live="polite" ref={reveal}>
-            <div className="qz-banner">
-              <span className="qz-mark" aria-hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  {matched ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 4v6a4 4 0 0 0 4 4h8M14 10l4 4-4 4M6 20v-3" />}
-                </svg>
-              </span>
-              <div>
-                <strong>{matched ? 'You matched' : 'You chose differently'}</strong>
-                <span>{matched ? `You made the same call as ${who}.` : `${who} took another road.`}</span>
-              </div>
-            </div>
-            <div className="qz-canon">
-              <small>What {who} did</small>
-              <p>{r.m.choice}</p>
-            </div>
-            <div className="qz-judges-wrap">
-              <small>Three readings of the original choice</small>
-              <div className="qz-judges">
-                {(Object.keys(JUDGE) as (keyof typeof JUDGE)[]).map((k) => (
-                  <span key={k} className={`qz-judge ${tone(r.m[k])}`} title={LENS_INFO[k].ask}>
-                    <small>{JUDGE[k]}</small>{lensVerdict(r.m[k])}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <button className="btn red qz-next" onClick={onNext}>
-              {idx + 1 === total ? 'See who you are' : 'Next scene'} <kbd>Enter</kbd>
-            </button>
-          </div>
-        )}
+      </div> : <ol className="quiz-options">
+        {options.map((o, k) => <li key={o.text}><button onClick={() => choose(k)}><i>{k + 1}</i>{o.text}</button></li>)}
+      </ol>}
+    </div>
+  </section>;
+}
+
+const ALL = CHARACTERS.map(c => c.id);
+
+function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; restart: () => void }) {
+  const { summary, identity, shaped, closest, why } = useMemo(() => judge(rounds, picks), [rounds, picks]);
+  const compact = useMedia('(max-width: 700px)');
+  const [copied, setCopied] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  const twin = BY_ID[closest];
+  const traits = identity.traits.map(t => TRAIT[t]).filter(Boolean);
+  async function copy() {
+    const text = `Duality calls me: ${identity.label}. Closest soul: ${twin.face}. ${location.origin}${location.pathname}#/quiz`;
+    try { await navigator.clipboard.writeText(text); setCopied('Copied'); } catch { setCopied('Copying is blocked in this browser'); }
+  }
+  return <>
+    <section className="quiz-identity">
+      <p>Your moral identity</p>
+      <h1 ref={heading} tabIndex={-1}>{identity.label}</h1>
+      <p className="quiz-ask">{YOU[identity.label]}</p>
+      <p>Read from {rounds.length} choices.{traits.length > 0 && ` Across them, ${list(traits)}.`}
+        {identity.provisional && ' This is a close call. One different answer could change it.'} <a href="#method">How we read a character</a></p>
+    </section>
+    <section className="quiz-shaped">
+      <h2>The choices that shaped it most</h2>
+      <ol>{shaped.map(({ id, after, option }) => <li key={id}>
+        <img src={stillUrl(id, after)!} alt="" loading="lazy" />
+        <p>As {BY_ID[id].face}</p>
+        <h3>{option.text}</h3>
+        <p>{option.cost}</p>
+      </li>)}</ol>
+    </section>
+    <section className="quiz-place">
+      <h2>Where you stand</h2>
+      <p>Your place among all {CHARACTERS.length}, with your closest match marked.</p>
+      <MoralMap ids={ALL} selected={closest} compact={compact} you={summary.position} onPick={id => { location.hash = '/' + id; }} />
+    </section>
+    <section className="quiz-twin">
+      <a href={'#/' + closest} aria-label={`Read ${twin.face}’s story`}>
+        {opening(closest).map(({ src, focus }) => <img key={src} src={src} alt="" loading="lazy" style={{ objectPosition: focus }} />)}
+      </a>
+      <div>
+        <p>Your closest match, from {worldOf(closest).name}</p>
+        <h2>{twin.face}</h2>
+        <p className="quiz-ask">{why}</p>
+        <p>{HISTORIES[closest].summary.identity.label === identity.label ? twin.intro : `Their own identity: ${HISTORIES[closest].summary.identity.label}. ${twin.intro}`}</p>
+        <div className="quiz-row">
+          <a className="quiz-go" href={'#/' + closest}>Read {firstName(twin)}’s story →</a>
+          <button className="quiz-link" onClick={restart}>Take it again</button>
+          <button className="quiz-link" onClick={copy}>Copy my result</button>
+          <span role="status">{copied}</span>
+        </div>
       </div>
-    </div>
-  );
+    </section>
+  </>;
 }
 
-/* ───────── Results ───────── */
-
-function Results({ res, profiles, open, restart }: {
-  res: ReturnType<typeof score>; profiles: Record<string, Profile>; open: (id: string) => void; restart: () => void;
-}) {
-  const [copied, setCopied] = useState(false);
-  const top = res.matches[0];
-  const topC = BY_ID[top.id];
-  const topP = profiles[top.id];
-  const share = async () => {
-    const text = `I'm a ${res.archetype.name} on Duality: ${level('ruthless', res.f.ruthless)}, ${level('selfless', res.f.selfless)}. Closest soul: ${topC.face} (${top.match}% match).`;
-    try { await navigator.clipboard.writeText(`${text} ${location.origin}${location.pathname}#/quiz`); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ }
-  };
-
-  return (
-    <div className="qz-results">
-      <Backdrop u={topC.universe} strength={0.6}>
-        <section className="qz-card" style={{ '--c': UNIVERSES[topC.universe].color } as CSSProperties}>
-          <div className="qz-card-main">
-            <small className="qz-kicker">Your moral file</small>
-            <p className="qz-arch-lbl">Your archetype</p>
-            <h1 className="qz-arch">{res.archetype.name}</h1>
-            <p className="qz-line">{YOU_LINE[res.archetype.name] ?? res.archetype.line}</p>
-            <p className="qz-sum">{yourVerdict(res)}</p>
-
-            <div className="qz-traits-head">
-              <h2>Your traits</h2>
-              <span className="qz-legend">Tier <b>S</b> is the strongest, <b>D</b> the faintest</span>
-            </div>
-            <ul className="qz-traits">
-              {STATS.map(({ key }) => {
-                const v = res.f[key];
-                const none = key === 'defensible' && res.justification === null;
-                return (
-                  <li key={key} className="qz-trait">
-                    <div className="qz-trait-name">
-                      <span>{AXIS[key].name}</span>
-                      <small>{YOU_ASK[key]}</small>
-                    </div>
-                    <div className="qz-trait-val">
-                      <b>{level(key, v)}</b>
-                      <Tier v={v} />
-                    </div>
-                    <div className="qz-trait-meter">
-                      <Steps k={key} v={v} />
-                      <span className="qz-ends"><small>{none ? 'You never crossed the line' : AXIS[key].lo}</small>{!none && <small>{AXIS[key].hi}</small>}</span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="qz-canonrow">
-              <span className="qz-canon-lbl">Same call as canon</span>
-              <span className="qz-pips" aria-hidden>{res.hits.map((h, i) => <i key={i} className={h ? 'on' : ''} />)}</span>
-              <b>{res.canon} of {res.total} scenes</b>
-            </div>
-          </div>
-
-          <div className="qz-twin">
-            <small className="qz-kicker">You are most like</small>
-            <a href={`#/${top.id}`} className="qz-twin-top">
-              <span className="qz-twin-art"><SplitTile id={top.id} /></span>
-              <span className="qz-twin-pct"><b>{top.match}%</b> match</span>
-              <span className="qz-twin-name">
-                <b>{topC.face}</b>
-                <em>{topC.mask}</em>
-              </span>
-              <span className="qz-twin-arch">{topP.archetype.name} · {UNIVERSES[topC.universe].name}</span>
-              <span className="qz-twin-go">Read their story →</span>
-            </a>
-            <small className="qz-kicker dim">Also close</small>
-            <ol className="qz-more">
-              {res.matches.slice(1).map((m) => (
-                <li key={m.id}>
-                  <a href={`#/${m.id}`}>
-                    <Portrait id={m.id} className="md" />
-                    <span><b>{BY_ID[m.id].face}</b><em>{profiles[m.id].archetype.name}</em></span>
-                    <strong>{m.match}%</strong>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      </Backdrop>
-
-      <section className="qz-mapsec wrap">
-        <h2>Where you stand</h2>
-        <p className="qz-mapnote">Your dot among the whole cast. The highlighted path is {topC.face}'s story, your closest match.</p>
-        <MoralMap ids={CHARACTERS.map(c => c.id)} selected={top.id} onPick={open} you={res.pos} />
-        <div className="qz-actions">
-          <button className="btn red" onClick={restart}>Take it again</button>
-          <button className="btn" onClick={share}>{copied ? 'Copied' : 'Copy my result'}</button>
-          <a className="btn" href="#map">Back to the map</a>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ───────── The quiz ───────── */
-
-/** Enough split portraits to tile the intro wall, cast first then repeated. */
-const WALL = Array.from({ length: 32 }, (_, i) => CHARACTERS[(i * 7) % CHARACTERS.length].id);
-
-export function Quiz({ profiles, open }: { profiles: Record<string, Profile>; open: (id: string) => void }) {
-  const [rounds, setRounds] = useState<Round[]>(deal);
-  const [phase, setPhase] = useState<'intro' | 'play' | 'done'>('intro');
-  const [i, setI] = useState(0);
-  const [picks, setPicks] = useState<number[]>([]);
+export function Quiz() {
+  const [rounds, setRounds] = useState(deal);
+  /** -1 is the introduction, and one past the last scene is the result. */
+  const [at, setAt] = useState(-1);
+  const [picks, setPicks] = useState<(number | undefined)[]>([]);
   const total = rounds.length;
-  const pick = picks[i] ?? null;
-
-  const start = useCallback(() => { setPhase('play'); setI(0); setPicks([]); scrollTo({ top: 0 }); }, []);
-  const restart = useCallback(() => { setRounds(deal()); setPhase('intro'); setI(0); setPicks([]); scrollTo({ top: 0 }); }, []);
-  const choose = useCallback((k: number) => setPicks((p) => (p[i] !== undefined ? p : Object.assign([...p], { [i]: k }))), [i]);
-  const next = useCallback(() => {
-    if (i + 1 >= total) setPhase('done'); else setI(i + 1);
-    scrollTo({ top: 0 });
-  }, [i, total]);
+  const go = (to: number) => { setAt(to); scrollTo({ top: 0, behavior: 'instant' }); };
+  const choose = (k: number | undefined) => setPicks(p => rounds.map((_, i) => i === at ? k : p[i]));
+  const playing = at >= 0 && at < total;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (phase === 'intro' && e.key === 'Enter') { e.preventDefault(); start(); }
-      if (phase !== 'play') return;
-      if (pick === null && ['1', '2', '3'].includes(e.key)) choose(Number(e.key) - 1);
-      else if (pick !== null && e.key === 'Enter') { e.preventDefault(); next(); }
+      if (!playing || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const k = Number(e.key) - 1;
+      if (picks[at] === undefined && rounds[at].options[k]) choose(k);
+      // Enter on a focused button or link already does what it says.
+      if (e.key === 'Enter' && picks[at] !== undefined && !(e.target as Element).closest('a, button')) { e.preventDefault(); go(at + 1); }
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [phase, pick, start, choose, next]);
+  });
 
-  const res = useMemo(() => (phase === 'done' ? score(rounds, picks, profiles) : null), [phase, rounds, picks, profiles]);
-
-  return (
-    <div className="quiz">
-      <header className="qz-top">
-        <a className="brand sm" href="#/"><span>DUAL</span><span>ITY</span></a>
-        {phase === 'play' ? (
-          <div className="qz-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + (pick === null ? 0 : 1)} aria-label="Progress">
-            {rounds.map((_, k) => (
-              <i key={k} className={k < i || (k === i && pick !== null) ? (rounds[k].opts[picks[k]]?.canon ? 'hit' : 'done') : k === i ? 'now' : ''} />
-            ))}
-          </div>
-        ) : <span className="qz-title">The Duality test</span>}
-        {phase === 'play' && <span className="qz-count">{i + 1}/{total}</span>}
-        <a className="qz-exit" href="#/">Exit</a>
-      </header>
-
-      {phase === 'intro' && (
-        <section className="qz-intro">
-          <div className="qz-wall" aria-hidden>
-            {WALL.map((id, k) => <SplitTile key={k} id={id} />)}
-          </div>
-          <div className="qz-intro-body">
-            <small className="qz-kicker">The Duality test</small>
-            <h1>Which split soul<br />are <em>you</em>?</h1>
-            <p>Stand where they stood. Choose one of three roads. One is what really happened; you only find out which after you choose.</p>
-            <ol className="qz-facts">
-              <li><b>{total}</b><span>scenes from fiction's hardest choices</span></li>
-              <li><b>3</b><span>roads each, one of them canon</span></li>
-              <li><b>1</b><span>moral file: archetype, traits and your closest match</span></li>
-            </ol>
-            <button className="btn red qz-start" onClick={start} autoFocus>Begin <kbd>Enter</kbd></button>
-            <p className="qz-fine">Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to choose, <kbd>Enter</kbd> to continue.</p>
-          </div>
-        </section>
-      )}
-
-      {phase === 'play' && rounds[i] && (
-        <Scene r={rounds[i]} idx={i} total={total} pick={pick} onPick={choose} onNext={next} />
-      )}
-
-      {phase === 'done' && res && <Results res={res} profiles={profiles} open={open} restart={restart} />}
-    </div>
-  );
+  return <main className="quiz">
+    <header className="quiz-top">
+      <a className="brand" href="#/" aria-label="Duality home"><span>DUAL</span><span>ITY</span></a>
+      {playing && <>
+        <button className="quiz-link" onClick={() => go(at - 1)}>← Back</button>
+        <span>Scene {at + 1} of {total}</span>
+      </>}
+      <a href="#/">Exit</a>
+      {playing && <i style={{ width: (at / total) * 100 + '%' }} />}
+    </header>
+    {at < 0 && <Intro begin={() => go(0)} />}
+    {playing && <Scene key={rounds[at].id} round={rounds[at]} pick={picks[at]} last={at + 1 === total} choose={choose} next={() => go(at + 1)} />}
+    {at >= total && <Result rounds={rounds} picks={picks as number[]} restart={() => { setRounds(deal()); setPicks([]); go(-1); }} />}
+  </main>;
 }

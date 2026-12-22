@@ -1,138 +1,140 @@
+import type { Ratings } from '../modelV3';
+
 /**
- * The quiz: you stand where a character stood and choose. One option is what they actually did
- * (scored from their moment in characters.ts); the other two are hand-written roads not taken.
+ * The test: you stand where a character stood and choose. One option is what they actually did.
+ * Its v3 ratings come from their own decision, matched by title. The other two are roads not taken,
+ * rated on the same scale (see SCORING.md) as the likely result of that choice.
  */
 
 export interface QuizOption {
   text: string;
-  /** 0 clean hands .. 100 blood on them. */
-  means: number;
-  /** 0 only yourself .. 100 entirely others. */
-  ends: number;
-  /** What it would cost you: 0 nothing .. 100 everything. */
-  cost: number;
+  /** What it costs, or who pays for it. Shown after choosing. */
+  cost: string;
+  /** Harm, benefit, self-interest, benevolence, malice, agency, necessity, awareness, sacrifice, rights. */
+  ratings: Ratings;
 }
 
 export interface Scenario {
-  /** Character id in characters.ts. */
+  /** Character id. */
   id: string;
-  /** Title of the canon moment in that character's list (its scores and still are pulled from there). */
+  /** Title of the character's decision, which supplies the picture, the question and the canon ratings. */
   moment: string;
-  /** The setup, told to you in the second person. */
+  /** Stills to use before and after choosing, when the decision's own picture is wrong or gives it away. */
+  art?: [before: number, after: number];
+  /** The setup, told to you. */
   you: string;
   /** What the character actually did, phrased as an option. */
-  canon: string;
-  /** Cost of the canon choice is taken from the moment; these are the roads not taken. */
+  canon: Omit<QuizOption, 'ratings'>;
   alts: [QuizOption, QuizOption];
 }
 
 export const SCENARIOS: Scenario[] = [
   {
     id: 'anakin', moment: 'The Tusken camp',
-    you: 'After a month of nightmares you ride across the Dune Sea and find your mother in a Tusken camp, bound to a frame and beaten for weeks. She whispers your name and dies in your arms. The Tuskens sleep in the huts all around you.',
-    canon: 'Kill every one of them. The men, the women and the children.',
+    you: 'After weeks of nightmares you find your mother in a Tusken camp, tied up and beaten. She says your name and dies in your arms. The camp is asleep around you.',
+    canon: { text: 'Kill everyone in the camp.', cost: 'Everyone in the camp pays for what some of them did, children included.' },
     alts: [
-      { text: 'Carry her body out and leave before anyone wakes.', means: 10, ends: 30, cost: 40 },
-      { text: 'Kill the warriors who took her, and spare the rest.', means: 70, ends: 35, cost: 50 },
+      { text: 'Carry her out before anyone wakes.', cost: 'Nobody else dies tonight. The people who did this walk free.', ratings: [0,0,2,1,0, 4,0,4,1,0] },
+      { text: 'Kill the warriors who took her.', cost: 'The children live. You still killed for revenge.', ratings: [4,0,4,1,3, 4,0,4,1,4] },
     ],
   },
   {
     id: 'zuko', moment: 'The crypt',
-    you: 'In the crystal catacombs under Ba Sing Se, your sister offers you everything you have chased for three years: your honor, your father\'s love, your way home. Your uncle, who has stood by you through all of it, begs you to choose your own path.',
-    canon: 'Side with Azula and take back your place as prince.',
+    you: 'Your sister offers you everything you have chased for three years: your honor, your father, your way home. Your uncle, who never left you, begs you to choose your own path.',
+    canon: { text: 'Join your sister and go home a prince.', cost: 'You get your home back. Your uncle pays for it in a prison cell.' },
     alts: [
-      { text: 'Stand with your uncle and the Avatar against Azula.', means: 10, ends: 75, cost: 85 },
-      { text: 'Walk away from all of them and let the others fight it out.', means: 25, ends: 30, cost: 60 },
+      { text: 'Stand with your uncle against her.', cost: 'You give up the throne, your father and perhaps your last way home.', ratings: [1,3,1,4,0, 4,2,4,3,0] },
+      { text: 'Refuse them both and leave.', cost: 'You betray nobody. Your uncle has to fight without you.', ratings: [1,0,3,1,0, 4,0,3,2,0] },
     ],
   },
   {
     id: 'bruce', moment: 'The Joker, again',
-    you: 'The Joker lies beaten at your feet, still laughing. You have locked him in Arkham more times than you can count. Every time he got out, people died. Nobody is watching.',
-    canon: 'Cuff him and send him back to Arkham.',
+    you: 'The Joker lies beaten at your feet, still laughing. You have locked him up more times than you can count. Every time he gets out, people die. Nobody is watching.',
+    canon: { text: 'Send him back to Arkham.', cost: 'You keep your rule. If he gets out again, someone else pays for it.' },
     alts: [
-      { text: 'End it here. He never hurts anyone again.', means: 90, ends: 75, cost: 70 },
-      { text: 'Hang up the cowl. Gotham can deal with its own monsters.', means: 15, ends: 15, cost: 30 },
+      { text: 'End it here, for good.', cost: 'He never hurts anyone again. You killed a helpless man to be sure of it.', ratings: [4,4,1,4,1, 4,1,4,2,4] },
+      { text: 'Walk away and hang up the cowl.', cost: 'You get your life back. His next victims have nobody coming.', ratings: [1,0,4,0,0, 4,0,3,1,0] },
     ],
   },
   {
     id: 'matt', moment: 'Fisk',
-    you: 'Wilson Fisk, the man who bought your city and had your friends\' friends killed, lies broken on the street in front of you. He has money, lawyers and judges. He may well walk free. Your fists are already bloody.',
-    canon: 'Leave him alive for the police.',
+    you: 'Wilson Fisk bought your city and had people killed to keep it. Now he lies beaten in the street in front of you. He has money, lawyers and judges, and he may walk free.',
+    canon: { text: 'Leave him for the police.', cost: 'You trust a system he has bought before. If it fails, the city pays.' },
     alts: [
-      { text: 'Finish it. Hell\'s Kitchen cannot survive him twice.', means: 95, ends: 80, cost: 70 },
-      { text: 'Make sure he never walks again, then leave him for the police.', means: 75, ends: 65, cost: 40 },
+      { text: 'Kill him while you can.', cost: 'The city is rid of him. You become the thing you confess to.', ratings: [4,4,1,4,2, 4,1,4,3,4] },
+      { text: 'Make sure he never walks again.', cost: 'He cannot come back the same. You crippled a man who had already lost.', ratings: [4,1,2,3,2, 4,0,4,1,4] },
     ],
   },
   {
-    id: 'lelouch', moment: 'Zero Requiem',
-    you: 'You made yourself emperor and the most hated tyrant in history, on purpose. Every army and every nation now hates one man: you. Your best friend waits in the crowd, wearing Zero\'s mask.',
-    canon: 'Let him run you through in public, so the world\'s hatred dies with you.',
+    id: 'lelouch', moment: 'Zero Requiem', art: [2, 10],
+    you: "You made yourself emperor, and the most hated man alive, on purpose. Every nation now hates one person instead of each other. Your best friend waits in the crowd in Zero's mask.",
+    canon: { text: 'Let him kill you in front of the world.', cost: 'The hatred dies with you. Your sister has to watch it happen.' },
     alts: [
-      { text: 'Keep the throne and enforce peace with Geass, forever.', means: 85, ends: 45, cost: 10 },
-      { text: 'Abdicate, hand power to the nations, and vanish with your sister.', means: 30, ends: 60, cost: 40 },
+      { text: 'Keep the throne and enforce the peace.', cost: 'There is peace. Nobody alive gets a say in it.', ratings: [3,2,2,2,0, 4,0,4,1,4] },
+      { text: 'Give up power and vanish with your sister.', cost: 'You both live. The hatred you gathered has nowhere to go.', ratings: [1,1,2,2,0, 4,0,3,2,0] },
     ],
   },
   {
     id: 'peter', moment: 'The black suit',
-    you: 'A strange black suit has been clinging to you for days. You are stronger and faster than ever, and for once you are winning. You just hit a thug much harder than you needed to, and you liked it.',
-    canon: 'Keep the suit. You are finally winning.',
+    you: 'A black suit has made you stronger and meaner. You have just learned that Flint Marko shot your Uncle Ben. Now you have him cornered in the subway tunnels, and he is losing.',
+    canon: { text: 'Wash him into the sewers and let him die.', cost: 'You tried to kill a beaten man. It does not bring your uncle back.' },
     alts: [
-      { text: 'Tear it off, even if it means fighting weaker.', means: 10, ends: 85, cost: 60 },
-      { text: 'Keep it, and settle some scores while you are at it.', means: 85, ends: 10, cost: 20 },
+      { text: 'Beat him and hand him to the police.', cost: 'He answers to a court. You never get the payback you came for.', ratings: [2,2,2,3,1, 4,1,4,0,0] },
+      { text: 'Tear off the suit and let him run.', cost: 'You stay yourself. The man who shot your uncle is free tonight.', ratings: [1,0,1,2,0, 4,0,3,2,0] },
     ],
   },
   {
     id: 'snape', moment: 'The tower',
-    you: 'The top of the Astronomy Tower. Dumbledore, already dying of a curse, made you swear to kill him when the time came, to spare Draco\'s soul and keep your cover. Now he looks at you and says your name. The Death Eaters are watching.',
-    canon: 'Raise your wand and kill him.',
+    you: 'Dumbledore is already dying of a curse. He made you promise to kill him when the time came, to spare Draco and keep your cover. Now he says your name. The Death Eaters are watching.',
+    canon: { text: 'Keep the promise and kill him.', cost: 'He gets the death he asked for. Everyone who trusted you calls you a murderer.' },
     alts: [
-      { text: 'Refuse. Blow your cover and get Draco out.', means: 30, ends: 70, cost: 90 },
-      { text: 'Stand back and let one of the Death Eaters do it.', means: 60, ends: 20, cost: 20 },
+      { text: 'Refuse, and get Draco out.', cost: 'Your cover is gone, along with everyone it could have protected.', ratings: [1,2,1,4,0, 4,2,4,4,0] },
+      { text: 'Stand back and let the others do it.', cost: 'Your hands stay clean. The dying man you made a promise to gets no mercy.', ratings: [3,0,3,1,0, 4,1,4,0,2] },
     ],
   },
   {
     id: 'ayanokoji', moment: 'Kei',
-    you: 'Karuizawa rules your class, but you have learned she hides a past of savage bullying. If her old tormentors drag it back up, she will shatter, and whoever saves her will own her.',
-    canon: 'Let it happen, then save her and make her your loyal tool.',
+    you: 'Karuizawa rules your class, but you have learned she was once bullied without mercy. If it starts again she will break, and she will cling to whoever saves her. You could use someone like that.',
+    canon: { text: 'Arrange for it to happen, then save her.', cost: 'You gain a loyal ally. She pays for it by living through it again.' },
     alts: [
-      { text: 'Quietly warn her and help her, no strings attached.', means: 10, ends: 80, cost: 20 },
-      { text: 'Stay out of it. She is not your problem.', means: 20, ends: 10, cost: 0 },
+      { text: 'Warn her quietly and help her.', cost: 'She is safer, and she owes you nothing.', ratings: [0,3,0,3,0, 4,0,3,1,0] },
+      { text: 'Stay out of it.', cost: 'You did nothing to her. You also knew, and said nothing.', ratings: [1,0,2,0,0, 4,0,3,0,0] },
     ],
   },
   {
     id: 'obiwan', moment: 'Mustafar',
-    you: 'Your brother has slaughtered the younglings and choked his own wife. You have beaten him: maimed, burning on the black sand beside a river of lava, screaming that he hates you.',
-    canon: 'Leave him there and walk away.',
+    you: 'Your brother has slaughtered the Jedi and choked his own wife. You have beaten him. He lies burning beside a river of lava, screaming that he hates you.',
+    canon: { text: 'Leave him there and walk away.', cost: 'You cannot bring yourself to kill him. He is left to burn alive.' },
     alts: [
-      { text: 'End his suffering with your saber.', means: 75, ends: 70, cost: 100 },
-      { text: 'Drag him out and bring him back for trial, whatever it costs.', means: 15, ends: 80, cost: 90 },
+      { text: 'End his suffering.', cost: 'It is over quickly. You killed your brother with your own hands.', ratings: [4,1,0,4,0, 4,2,4,3,2] },
+      { text: 'Drag him out to stand trial.', cost: 'He lives, and he hates you. Anything he does next is partly on you.', ratings: [1,2,1,4,0, 4,1,4,3,1] },
     ],
   },
   {
-    id: 'aang', moment: 'Ozai',
-    you: 'The comet is burning out. The Fire Lord is pinned beneath you, helpless. Your friends, your teachers, even your past lives have told you the same thing: kill him, or the war never ends.',
-    canon: 'Find another way: take his bending and spare his life.',
+    id: 'aang', moment: 'Ozai', art: [4, 5],
+    you: 'The Fire Lord lies helpless beneath you. Your friends, and even your past lives, have told you the same thing: kill him, or the war never ends.',
+    canon: { text: 'Take away his bending and let him live.', cost: 'Nobody dies. You bet the whole world on something you had never tried.' },
     alts: [
-      { text: 'Do what your past lives said. End him.', means: 80, ends: 85, cost: 70 },
-      { text: 'Let him go and run. You never asked to be the Avatar.', means: 10, ends: 10, cost: 30 },
+      { text: 'Kill him and end the war.', cost: 'The war is over. You broke the first thing your people taught you.', ratings: [4,4,1,4,0, 4,3,4,3,3] },
+      { text: 'Let him go. You never wanted this.', cost: 'You are free of it. The people he reaches next are not.', ratings: [3,0,4,0,0, 4,0,4,0,0] },
     ],
   },
   {
     id: 'kallen', moment: 'You must live',
-    you: 'The Black Knights have turned their guns on Zero after learning about his Geass. You are the only one still beside him. You ask him what you are to him. All he says is that you must live.',
-    canon: 'Lower your guard and walk away from him.',
+    you: "The Black Knights have learned about Zero's Geass and turned their guns on him. You ask him what you are to him. All he says is that you must live.",
+    canon: { text: 'Walk away and leave him to them.', cost: 'You survive. The person you followed faces the guns alone.' },
     alts: [
-      { text: 'Stay, and stand between him and the guns.', means: 50, ends: 70, cost: 90 },
-      { text: 'Turn your own gun on him. He lied to all of you.', means: 75, ends: 50, cost: 50 },
+      { text: 'Stay between him and the guns.', cost: 'You may die for someone who still will not tell you the truth.', ratings: [0,3,1,4,0, 4,0,4,4,0] },
+      { text: 'Turn your own gun on him.', cost: 'The people he lied to get their revenge. He gets no chance to explain.', ratings: [3,0,2,2,2, 4,0,4,0,3] },
     ],
   },
   {
-    id: 'gwen', moment: 'The graveside',
-    you: 'At Norman Osborn\'s funeral, Harry tells you that you are the only thing keeping him off the Globulin Green. He got your breakup messages. Peter, the boy you just admitted you love, stands a few feet away.',
-    canon: 'Tell Harry the messages were nothing and take his hand.',
+    id: 'gwen', moment: 'The graveside', art: [5, 5],
+    you: "At Norman Osborn's funeral, Harry says you are the only thing keeping him off the drug. He saw your messages asking to talk. Peter, who you have just admitted you love, is a few feet away.",
+    canon: { text: "Say it was nothing and take Harry's hand.", cost: 'Harry has someone to lean on. You and Peter pay for a lie.' },
     alts: [
-      { text: 'Tell Harry the truth and go to Peter.', means: 5, ends: 30, cost: 40 },
-      { text: 'Stay by Harry\'s side as a friend, and tell him honestly it is over.', means: 5, ends: 75, cost: 50 },
+      { text: 'Tell Harry the truth and go to Peter.', cost: "You are honest at last. Harry hears it at his father's funeral.", ratings: [1,0,3,1,0, 4,0,3,0,0] },
+      { text: 'End it now, but stay as his friend.', cost: 'He keeps a friend. He loses you on the worst day of his life.', ratings: [1,2,1,3,0, 4,0,4,1,0] },
     ],
   },
 ];
