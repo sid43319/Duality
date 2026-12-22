@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS } from '../data/characters';
 import { HISTORIES, worldOf, type Step, type Summary } from '../data/v3/histories';
 import { faceUrl, signatureScene, stillUrl } from '../lib/art';
+import { TimelineNav } from './TimelineNav';
 
 type Reading = Step['reading'];
 type Board = {
@@ -72,11 +73,16 @@ function Leader({ id, rank, board }: { id: string; rank: number; board: Board })
 }
 
 export function Rankings() {
-  const [key, setKey] = useState(BOARDS[0].key);
+  const [key, setKey] = useState(() => {
+    const selected = new URLSearchParams(location.search).get('board');
+    return BOARDS.find(b => b.key === selected)?.key ?? BOARDS[0].key;
+  });
   const board = BOARDS.find(b => b.key === key)!;
   const order = useMemo(() => CHARACTERS.map(c => ({ id: c.id, v: board.value(HISTORIES[c.id].summary) })).sort((a, b) => b.v - a.v), [board]);
   const group = (v: number) => { const at = board.cuts.findIndex(cut => v >= cut); return at < 0 ? 3 : at; };
-  return <section className="rankings" aria-labelledby="rank-title">
+  return <>
+  <TimelineNav selection={{ board: key }} />
+  <section className="rankings" aria-labelledby="rank-title">
     <div className="rank-ask">
       <h1 id="rank-title">Ask about all of them</h1>
       <div role="group" aria-label="Question">
@@ -98,5 +104,5 @@ export function Rankings() {
         </section>;
       })}
     </div>
-  </section>;
+  </section></>;
 }

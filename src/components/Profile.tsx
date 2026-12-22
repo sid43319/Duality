@@ -1,8 +1,8 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
 import { identityCopy, journeyCopy, list, telling } from '../data/v3/copy';
-import { HISTORIES, kindred, mainTelling, stepsIn, tellings, worldOf, type Step } from '../data/v3/histories';
-import { VERDICTS } from '../data/v3/verdicts';
+import { HISTORIES, kindred, mainTelling, stepsIn, tellings, worldOf, xTimeline, type Step } from '../data/v3/histories';
+import { REVISED, VERDICTS } from '../data/v3/verdicts';
 import { WEBS } from '../data/webs';
 import { artPending, faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
 import { Path } from './Path';
@@ -189,7 +189,7 @@ export function Profile({ id }: { id: string }) {
 
     <section className="verdict" aria-labelledby="verdict-title">
       <h2 id="verdict-title">The verdict</h2>
-      <p>{VERDICTS[id]}</p>
+      <p>{xTimeline === 'revised' && BY_ID[id].universe === 'xmen' ? REVISED[id] : VERDICTS[id]}</p>
     </section>
 
     <Related id={id} />

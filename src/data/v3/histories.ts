@@ -1,9 +1,13 @@
 import { BY_ID, CHARACTERS, UNIVERSES } from '../characters';
-import { profileV3 } from './index';
+import { profileV3, type XTimeline } from './index';
+
+// Hash links preserve the selected branch, including on reload or a shared URL.
+export const xTimeline: XTimeline = typeof location !== 'undefined' &&
+  new URLSearchParams(location.search).get('timeline') === 'revised' ? 'revised' : 'original';
 
 /** Every character's v3 profile, computed once and shared by every page. */
 export const HISTORIES = Object.fromEntries(CHARACTERS.map(c => {
-  const { summary, ...rest } = profileV3(c);
+  const { summary, ...rest } = profileV3(c, xTimeline);
   if (!summary?.identity) throw new Error('Missing v3 result for ' + c.id);
   return [c.id, { ...rest, summary: { ...summary, identity: summary.identity } }];
 }));

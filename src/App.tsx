@@ -6,6 +6,7 @@ import { Quiz } from './components/Quiz';
 import { World } from './components/Worlds';
 import { BY_ID, UNIVERSES } from './data/characters';
 import type { UniverseId } from './types';
+import { TimelineNav } from './components/TimelineNav';
 
 type Page =
   | { kind: 'section'; section: Section }
@@ -55,6 +56,8 @@ export default function App() {
     <button className="skip" onClick={() => content.current?.focus()}>Skip to the page</button>
     {page.kind !== 'quiz' && <SectionNav active={page.kind === 'section' ? page.section : page.kind === 'world' ? 'worlds' : null} />}
     <div ref={content} className="content" tabIndex={-1}>
+      {((page.kind === 'person' && BY_ID[page.id].universe === 'xmen') ||
+        (page.kind === 'world' && page.u === 'xmen')) && <TimelineNav detail />}
       {page.kind === 'section' && <Home section={page.section} />}
       {page.kind === 'world' && <World key={page.u} u={page.u} />}
       {page.kind === 'person' && <Profile key={page.id} id={page.id} />}

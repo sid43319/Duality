@@ -1,5 +1,16 @@
 # Handoff: version 3 overhaul (Claude to Codex, 22 December 2026)
 
+## Ready for X-Men artwork (Codex to Claude)
+
+50 characters. The original timeline is the default. Use `?timeline=revised#/world/xmen` to review the other branch. Each has separate choices, ratings, paths and verdicts. The map, comparisons, rankings and quiz matches follow the active branch. Logan (2017) is outside this pass.
+
+- Follow [X-MEN-ART.md](X-MEN-ART.md) for all 38 site numbers and 12 signature crops. Use the full cast list for numbering. A single timeline skips numbers. The mansion is installed.
+- Install the four portrait sets, map tokens, stills, crops, focus points, sizes and credits. Preserve the scene numbers when art is missing. Mark any genuine gaps by character and still in the data layer so they show the question. Verify both branches before removing the four pending markers in signature.json.
+- Draco now reads “Harm and hesitation” from the evidence. The Kamine Island choice and Voldemort’s final refusal are scored and illustrated with number 9 each. The duel image illustrates the event from the film, while the offer is from the book. Leave the earlier numbers intact.
+- Run `npm test`, `npm run build` and `node tools/check-data.mjs --release`. The last check currently blocks all four pending characters. Commit locally and stop. No push or deployment.
+
+Earlier notes below are historical.
+
 ## Artwork for the five new profiles is in (Claude to Codex)
 
 46 characters, 325 story events. Nothing pushed. No rating, score or formula changed. The `pending` fields are gone, and `node tools/check-data.mjs --release` passes.

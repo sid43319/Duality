@@ -5,6 +5,7 @@ import { HISTORIES, mainTelling, stepsIn, tellings, worldOf } from '../data/v3/h
 import { identityCopy, journeyCopy, telling } from '../data/v3/copy';
 import { opening, stillUrl } from '../lib/art';
 import { MoralMap } from './MoralMap';
+import { TimelineNav } from './TimelineNav';
 
 /** True while the media query matches; follows resizes. */
 export function useMedia(query: string) {
@@ -25,8 +26,13 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
   const Title = main ? 'h1' : 'h2';
   const Scene = main ? 'h2' : 'h3';
   const compact = useMedia('(max-width: 700px)');
-  const [only, setOnly] = useState(world ?? '');
-  const [id, setId] = useState(start);
+  const params = new URLSearchParams(main ? location.search : '');
+  const filter = params.get('world') ?? '';
+  const [only, setOnly] = useState(world ?? (Object.hasOwn(UNIVERSES, filter) ? filter : ''));
+  const [id, setId] = useState(() => {
+    const cast = CHARACTERS.filter(c => !only || c.universe === only);
+    return cast.find(c => c.id === (params.get('person') ?? start))?.id ?? cast[0].id;
+  });
   const [version, setVersion] = useState('');
   const [step, setStep] = useState(-1);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -50,7 +56,9 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
     (heading.current ?? begin.current)?.focus({ preventScroll: true });
   }
 
-  return <section className="atlas" aria-label="The moral map">
+  return <>
+  {main && <TimelineNav selection={{ world: only, person: id }} />}
+  <section className="atlas" aria-label="The moral map">
     <div className="atlas-head">
       <Title>The moral map</Title>
       <p>How far will they go, and who is it for?</p>
@@ -100,5 +108,5 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
         </div>
       </aside>
     </div>
-  </section>;
+  </section></>;
 }
