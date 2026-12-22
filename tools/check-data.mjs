@@ -71,9 +71,14 @@ try {
     const missing = c.moments.map((_, i) => i + 1).filter((i) => !has(`moments/${c.id}-${i}`));
     if (missing.length) warn(`no still for moment ${missing.join(', ')}`);
     const stills = profileV3(c).timeline.map(({ scene }) => scene.still);
+    const pending = signature[c.id]?.pending;
+    if (pending) {
+      if (!/^[A-Z]{2}$/.test(pending)) err('invalid temporary initials');
+      if (process.argv.includes('--release')) err('artwork still pending');
+    }
     for (const [k] of signature[c.id]?.scenes ?? []) {
       if (!stills.includes(k)) err(`signature scene ${k} is not in the v3 timeline`);
-      if (!has(`scenes/${c.id}-${k}`)) err(`no large still for signature scene ${k} (run tools/stills.py)`);
+      if (!has(`scenes/${c.id}-${k}`)) (pending ? warn : err)(`no large still for signature scene ${k} (run tools/stills.py)`);
     }
     if (signature[c.id]?.scenes.length !== 3) err('needs three signature scenes (src/data/signature.json)');
     for (let i = n + 1; has(`moments/${c.id}-${i}`); i++) if (!stills.includes(i)) warn(`stale still moments/${c.id}-${i} (only ${n} moments)`);

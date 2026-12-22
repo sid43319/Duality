@@ -1,10 +1,10 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
-import { IDENTITY, JOURNEY, list, telling } from '../data/v3/copy';
+import { IDENTITY, journeyCopy, list, telling } from '../data/v3/copy';
 import { HISTORIES, kindred, mainTelling, stepsIn, tellings, worldOf, type Step } from '../data/v3/histories';
 import { VERDICTS } from '../data/v3/verdicts';
 import { WEBS } from '../data/webs';
-import { faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
+import { artPending, faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
 import { Path } from './Path';
 
 const anchor = (t: Step) => 'scene-' + t.scene.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -17,14 +17,14 @@ const goTo = (t: Step) => {
 function Opening({ id }: { id: string }) {
   const c = BY_ID[id];
   const halves = opening(id);
-  return <header className={'open' + (halves[0].focus ? ' scenes' : '')}>
+  return <header className={'open' + (halves[0].focus ? ' scenes' : '') + (artPending(id) ? ' pending' : '')}>
     <div className="open-art" aria-hidden="true">
       {halves.map(({ src, focus }, i) => <div key={i}><img src={src} alt="" style={{ objectPosition: focus }} /></div>)}
     </div>
     <a className="open-world" href={`#/world/${c.universe}`}>{worldOf(id).name}</a>
     <div className="open-copy">
       <h1>{c.face}</h1>
-      <p className="open-mask">{c.mask}</p>
+      <p className="open-mask">{c.mask}{artPending(id) && ' · Artwork pending'}</p>
       <p className="ask">{c.question}</p>
     </div>
   </header>;
@@ -47,6 +47,7 @@ function Decision({ id, step }: { id: string; step: Step }) {
       <h3>{scene.title}</h3>
       <p>{scene.setup}</p>
       <p className="did">{scene.choice}</p>
+      {!step.reading.weight && <p>This event is shown for context. It carries no weight in the placement or path.</p>}
       {big && <p className="ask">{scene.q}</p>}
     </div>
     {!small && !big && <p className="ask">{scene.q}</p>}
@@ -132,6 +133,8 @@ export function Profile({ id }: { id: string }) {
   // A path needs one continuous story, so tellings are never joined into one line.
   const traced = version || mainTelling(id);
   const journey = traced || !versions.length ? (history.byContinuity[traced] ?? summary).journey : null;
+  const choices = stepsIn(id, traced).filter(t => t.reading.weight);
+  const path = journey && journeyCopy(journey.pattern, choices);
   // Tellings that share no scenes read as separate chapters. Books and films share theirs.
   const own = history.timeline.map(t => [...new Set(t.continuities.map(chapterOf))]);
   const chapters = !version && versions.length && own.every(o => o.length === 1)
@@ -165,18 +168,18 @@ export function Profile({ id }: { id: string }) {
 
     <section className="journey" aria-labelledby="journey-title">
       <div className="journey-head">
-        <h2 id="journey-title">{journey ? JOURNEY[journey.pattern].name : 'Too short to trace'}</h2>
-        <p>{journey ? JOURNEY[journey.pattern].line : 'This telling shows fewer than three choices, so there is no path to draw.'}
+        <h2 id="journey-title">{path ? path.name : 'Too short to trace'}</h2>
+        <p>{path ? path.line : 'This telling shows fewer than three choices, so there is no path to draw.'}
           {traced && !version && ` This is the path in one telling: ${telling(traced)}.`}</p>
       </div>
-      {journey && <Path steps={stepsIn(id, traced)} onPick={goTo} />}
+      {journey && <Path steps={choices} onPick={goTo} />}
     </section>
 
     <section className="identity" aria-labelledby="identity-title">
       <p>Moral identity</p>
       <h2 id="identity-title">{identity.label}</h2>
       <p className="ask">{IDENTITY[identity.label]}</p>
-      <p className="basis">Read from {history.timeline.length} decisions{versions.length > 1 && ` across ${versions.length} tellings`}.
+      <p className="basis">Read from {history.timeline.filter(t => t.reading.weight).length} decisions{versions.length > 1 && ` across ${versions.length} tellings`}.
         {identity.traits.length > 0 && ` Across them, ${firstName(c)} ${list(identity.traits)}.`}
         {identity.provisional && ' This is a close call. Leave out one or two of these decisions and the label could change.'}
         {' '}<a href="#method">How we read a character</a></p>

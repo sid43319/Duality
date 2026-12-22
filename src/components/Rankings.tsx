@@ -60,7 +60,7 @@ function Leader({ id, rank, board }: { id: string; rank: number; board: Board })
   const [lightest, darkest] = extremes(id);
   return <a className={'leader r' + rank} href={'#/' + id}>
     <span className={'leader-art' + (why.length > 1 ? ' two' : '')}>
-      {why.map(({ scene }) => <img key={scene.title} src={still(id, scene.still)!} alt=""
+      {why.map(({ scene }) => <img key={scene.title} src={still(id, scene.still) ?? faceUrl(id)} alt=""
         style={{ objectPosition: signatureScene(id, scene.still)?.focus }} />)}
     </span>
     <span className="leader-text">

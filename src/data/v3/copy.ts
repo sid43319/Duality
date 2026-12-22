@@ -1,4 +1,5 @@
 /** Plain-English wording for the v3 results. Labels come from src/modelV3.ts; nothing here changes a score. */
+import type { Step } from './histories';
 
 export const IDENTITY: Record<string, string> = {
   'deliberate cruelty': 'Their worst choices were made to hurt. The suffering was part of the point.',
@@ -17,7 +18,7 @@ export const IDENTITY: Record<string, string> = {
 };
 
 export const JOURNEY: Record<string, { name: string; line: string }> = {
-  'persistently dark': { name: 'No way back', line: 'The path starts dark and ends dark.' },
+  'persistently dark': { name: 'Persistently dark', line: 'The path starts dark and ends dark.' },
   'sustained recovery': { name: 'The long way back', line: 'They fall, then climb out, and the last few choices hold.' },
   'final reversal': { name: 'One last turn', line: 'After a fall, the ending points the other way.' },
   'sustained fall': { name: 'The fall', line: 'They reach somewhere better, then go down and stay down.' },
@@ -29,6 +30,17 @@ export const JOURNEY: Record<string, { name: string; line: string }> = {
   'declining': { name: 'The slide', line: 'They end in a clearly darker place than they began.' },
   'mixed': { name: 'No straight line', line: 'They go up and down, with no single turning point.' },
 };
+
+/** Describe the range within a pattern using the same light and dark bands as journey(). */
+export function journeyCopy(pattern: string, choices: Step[]) {
+  if (pattern === 'mixed' && choices.every(t => t.reading.light >= 65)) {
+    return { name: 'Consistently light', line: 'The choices vary, but even the lowest point stays on the light side.' };
+  }
+  if (pattern === 'final reversal' && choices.filter(t => t.reading.light <= 30).length === 1) {
+    return { name: 'Back from one dark choice', line: 'One decision takes the path into darkness. The final choice returns it to the light.' };
+  }
+  return JOURNEY[pattern];
+}
 
 const TELLINGS: Record<string, string> = {
   book: 'Books', film: 'Films', anime: 'Anime', novel: 'Light novels',

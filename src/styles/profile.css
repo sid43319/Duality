@@ -9,6 +9,8 @@
 /* Opening */
 .open { position: relative; height: calc(100svh - 67px); min-height: 600px; max-height: 1150px; overflow: hidden; display: grid; align-items: end; background: var(--dark); }
 .open-art { position: absolute; inset: 0 0 14%; }
+.open.pending .open-art { opacity: .18; }
+.open.pending { min-height: 0; height: auto; padding-block: clamp(92px, 14vh, 160px) 48px; }
 .open-art div { position: absolute; inset: 0 50% 0 0; overflow: hidden; }
 .open-art div:last-child { inset: 0 0 0 50%; }
 .open-art img { position: absolute; top: 0; left: 0; width: 200%; height: 100%; object-fit: cover; }

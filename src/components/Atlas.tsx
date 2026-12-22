@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { BY_ID, CHARACTERS, UNIVERSES, firstName } from '../data/characters';
 import { HISTORIES, mainTelling, stepsIn, tellings, worldOf } from '../data/v3/histories';
-import { IDENTITY, JOURNEY, telling } from '../data/v3/copy';
+import { IDENTITY, journeyCopy, telling } from '../data/v3/copy';
 import { opening, stillUrl } from '../lib/art';
 import { MoralMap } from './MoralMap';
 
@@ -37,7 +37,7 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
   const versions = tellings(id);
   // Films, shows, books and games are separate stories, so a walk always follows one of them.
   const told = version || mainTelling(id) || versions[0] || '';
-  const steps = stepsIn(id, told);
+  const steps = stepsIn(id, told).filter(t => t.reading.weight);
   const now = steps[step];
   const journey = (byContinuity[told] ?? summary).journey;
   const still = now && stillUrl(id, now.scene.still);
@@ -90,7 +90,7 @@ export function Atlas({ start, world, main }: { start: string; world?: string; m
             {versions.length > 1 && <label>Follow them in <select value={told} onChange={e => setVersion(e.target.value)}>
               {versions.map(v => <option key={v} value={v}>{telling(v)}</option>)}
             </select></label>}
-            {journey && <p className="when">Their path: {JOURNEY[journey.pattern].name.toLowerCase()}</p>}
+            {journey && <p className="when">Their path: {journeyCopy(journey.pattern, steps).name.toLowerCase()}</p>}
             <div className="atlas-steps">
               <button ref={begin} className="go" onClick={() => walk(0)}>Walk through {steps.length} choices →</button>
               <a href={'#/' + id}>{firstName(BY_ID[id])}’s full story ↗</a>
