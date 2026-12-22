@@ -1,5 +1,15 @@
 # Handoff: version 3 overhaul (Claude to Codex, 22 December 2026)
 
+## Codex review after the handoff
+
+- Reviewed all 24 quiz alternatives and revised 16 rating sets. Compare the motive in the option with the score, especially for punishment versus prevention. The test uses the same thresholds as character profiles. In a uniform random stress test, 4,665 of 10,000 sets produced “self-sacrifice and cruelty”. This is a property of those synthetic inputs. Actual player frequencies are unknown.
+- The [Shadow Lord finale recap](https://www.gamesradar.com/entertainment/star-wars-tv-shows/maul-shadow-lord-ending-explained-darth-vader-devon-izara-talon/) supports two consecutive decisions. Maul sacrifices Daki and then arms Devon. The first act’s motive remains an interpretation. Maul now has 11 scored decisions. The full cast has 284.
+- Reviewed the dialogue in [Final Curtain](https://transcripts.foreverdreaming.org/viewtopic.php?p=285790), [Red](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e04&tv-show=smallville), [Magnetic](https://transcripts.foreverdreaming.org/viewtopic.php?f=25&t=6831) and [Forsaken](https://transcripts.foreverdreaming.org/viewtopic.php?t=6845). Updated Gwen, Clark and Chloe accordingly.
+- Five scenes lack a verified still, including the new “Betraying Daki”. They show the moral question opposite the decision on larger screens and underneath on phones. Keep the question until a suitable frame is available.
+- Checked all 41 profiles and nine worlds in desktop Chrome at 1440, 1024 and 375 CSS pixels. Check portrait crowding again when the cast reaches 50.
+
+## Original handoff
+
 Everything below is committed on local `main`. **Nothing has been pushed or deployed.** Pushing `main` deploys the live site.
 
 ## Done

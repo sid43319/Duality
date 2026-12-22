@@ -49,6 +49,7 @@ function Decision({ id, step }: { id: string; step: Step }) {
       <p className="did">{scene.choice}</p>
       {big && <p className="ask">{scene.q}</p>}
     </div>
+    {!small && !big && <p className="ask">{scene.q}</p>}
   </article>;
 }
 

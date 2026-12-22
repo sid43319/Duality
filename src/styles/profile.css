@@ -67,6 +67,8 @@
 .act .when { font-size: 16px; opacity: .78; }
 .act .act-text > h3 { font-size: clamp(30px, 3vw, 48px); margin-top: 6px; }
 .act .did { font-weight: 650; }
+.act.bare > .ask { grid-row: 1; padding-inline: 5vw; font-size: clamp(28px, 3.1vw, 50px); text-wrap: balance; }
+.face .act.bare > .ask { grid-column: 2; }
 .act.small figure { margin-inline: 5vw; width: min(560px, 36vw); aspect-ratio: 16/9; }
 .act:is(.wide, .half, .key) .act-text > h3 { font-size: clamp(44px, 5.6vw, 96px); }
 .act:is(.wide, .half, .key) .act-text > p { font-size: 20px; }
@@ -173,6 +175,8 @@
   .before > .versions-count { justify-self: start; margin: -14px 20px 0 var(--pad); padding: 0; }
   .band:not(:has(> .wide:nth-child(2))) > .band-side { width: auto; margin: 0; padding: 0 20px 0 var(--pad); }
   .act { grid-template-columns: 1fr; gap: 18px; }
+  .act.bare > .act-text { grid-row: 1; }
+  .band .act.bare > .ask { grid-column: 1; grid-row: 2; padding: 0 20px 0 var(--pad); font-size: 27px; }
   .act figure, .face .act figure, .mask .act figure { grid-column: 1; grid-row: 1; justify-self: stretch; }
   .act .act-text, .mask .act-text, .face .act-text { grid-column: 1; grid-row: 2; padding: 0 20px 0 var(--pad); }
   .act.small figure, .act.key figure { width: auto; max-height: none; margin: 0 20px 0 var(--pad); }
