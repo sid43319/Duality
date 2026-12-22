@@ -6,7 +6,7 @@ export const REVISED: Record<string, string> = {
   magneto: 'Erik spends years trying to make the world safe for mutants. In Cairo he nearly tears it apart. Turning his power against Apocalypse saves the people in front of him. The people in the cities he tore apart have no such second chance.',
   xavier: 'Charles trusts Raven with the future of everyone on Earth. Two years later he still cannot trust Jean with the truth about her own father. Giving Moira her memories back shows he knows what he took.',
   wolverine: 'At Nagasaki, Logan lets a stranger shelter behind his body. At the school, he lets Charles into the memories he usually keeps buried. For once the part of him that heals fastest is the part his friend needs least.',
-  mystique: 'In Paris someone has to stop Raven. In Washington she stops herself. The freedom Charles gives her there is the same freedom she fights for when she opens Kurt’s cage.',
+  mystique: 'In Paris someone has to stop Raven. In Washington she stops herself. The freedom Charles gives her there is the same freedom she fights for when she gets Kurt out of the cage fights.',
 };
 
 export const VERDICTS: Record<string, string> = {

@@ -42,7 +42,7 @@ export const mystique: Character = {
       'What changes when she stops herself?', 'X-Men: Days of Future Past (2014)'),
     m('Opening the cage', 'Berlin, 1983', 'face', [32,96,82,72,4], [2,1,2],
       'A crowd pays to watch mutants fight. Kurt is trapped in the cage with Angel.',
-      'Raven cuts the power to the cage and helps Kurt escape.',
+      'Raven gets Kurt out of the fight club and finds him a way to America.',
       'Who acts when everyone else paid to watch?', 'X-Men: Apocalypse (2016)'),
     m('Reaching Jean', 'Red Hook, 1992', 'face', [0,99,94,98,5], [2,2,2],
       'Jean has lost control of her powers. Her friends struggle to get close.',

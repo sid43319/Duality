@@ -10,7 +10,7 @@ export const wolverine: Character = {
   moments: [
     m('The well', 'Nagasaki, 1945', 'face', [0,98,100,95,4], [2,2,2],
       'An atomic bomb falls. Yashida, a Japanese officer who freed prisoners, is exposed to the blast.',
-      'Logan pulls Yashida into a well and takes the burns across his own back.',
+      'Logan pulls Yashida into a well and shields him from the blast with his own body.',
       'Does healing later make the pain count less?', 'The Wolverine (2013)'),
     m('Walking away', 'Team X', 'face', [4,71,65,52,3], [1,2,1],
       'On a mission in Nigeria, Victor turns on villagers while his teammates look on.',

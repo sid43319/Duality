@@ -14,7 +14,7 @@ export const magneto: Character = {
       'What does the slowness of the killing tell you?', 'X-Men: First Class (2011)'),
     m('Returning fire', 'Cuba, 1962', 'face', [90,49,90,10,5], [-2,-2,-1],
       'Two fleets fire on the beach. Erik stops the missiles in midair.',
-      'He turns them back on the crews until Charles intervenes.',
+      'He turns them back on the crews. He stops when a bullet he deflects hits Charles.',
       'Once the missiles stop, who still needs defending?', 'X-Men: First Class (2011)'),
     m('Rogue’s place', 'Liberty Island', 'mask', [98,24,45,0,5], [-2,-2,-2],
       'Powering a machine to mutate world leaders nearly killed Erik. Rogue can absorb his powers.',
