@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
-import { cases } from './calibration.mjs';
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -96,10 +95,10 @@ try {
   const { migrated, profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
   const complete = {};
   const batch = Object.assign({}, ...Object.values(migrated));
-  assert.ok(Object.keys(cases).every(id => !(id in batch)), 'Pilot shadows a migrated profile');
   for (const c of CHARACTERS) {
     const profile = profileV3(c);
-    if (profile) complete[c.id] = profile;
+    assert.ok(profile?.summary?.identity, c.id);
+    complete[c.id] = profile;
   }
   assert.deepEqual(Object.keys(complete).sort(), Object.keys(batch).sort());
   for (const [id, before, after] of [
@@ -111,24 +110,24 @@ try {
   }
   assert.equal(complete.zuko.timeline.length, 10);
   assert.ok(complete.dumbledore.summary.identity.traits.includes('repeatedly overrides others’ rights'));
-  const full = ['joker', ...Object.keys(batch)];
-  for (const [id, rows] of Object.entries({ ...batch, ...cases })) {
+  assert.equal(complete.frank.timeline.length, 6);
+  assert.ok(complete.frank.timeline.some(t => t.scene.title === 'Saving Donny'));
+  assert.equal(complete.jonathan.timeline[0].scene.title, 'Saving Lex');
+  assert.equal(complete.kushida.timeline[0].scene.title, 'Her old class');
+  assert.equal(complete.joker.byContinuity['Telltale villain'].journey, null);
+  assert.equal(complete.joker.byContinuity['Telltale vigilante'].journey, null);
+  assert.equal(Object.keys(complete.peter.byContinuity).length, 4);
+  for (const [id, rows] of Object.entries(batch)) {
     const { moments } = CHARACTERS.find(c => c.id === id);
     const profile = complete[id];
-    let last = -1;
-    const events = profile ? profile.timeline.map(t => t.reading) : rows.map(([title, ratings, note]) => {
-      const i = moments.findIndex(m => m.title === title);
-      assert.ok(i > last && note, id + ' missing or out of sequence: ' + title);
-      last = i;
-      return decision(ratings, moments[i].impact);
-    });
-    const continuity = profile?.continuity ?? (id === 'joker' ? 'pooled' : 'single');
-    const result = profile ? profile.summary : summarize(events, continuity);
+    const events = profile.timeline.map(t => t.reading);
+    const { continuity, summary: result } = profile;
+    if (Object.keys(profile.byContinuity).length > 1) assert.equal(result.journey, null);
     if (id === 'suzaku') {
       assert.equal(events[4].weight, 0);
       assert.deepEqual(result, summarize(events.filter((_, i) => i !== 4)));
     }
-    if (profile) profile.timeline.forEach(({ scene }) => {
+    profile.timeline.forEach(({ scene }) => {
       if (scene.still) assert.equal(moments[scene.still - 1].title, scene.title);
       else {
         assert.ok(['The hostage vote', 'Hiring the assassin', 'The prophecy', 'Staying with Harry', 'Saving Donny'].includes(scene.title));
@@ -168,7 +167,7 @@ try {
       assert.equal(pattern, 'final reversal');
       assert.equal(before.identity.label, identity);
     }
-    if (full.includes(id) && result.journey) {
+    if (result.journey) {
       const sensitive = rows.filter((_, i) =>
         summarize(events.filter((_, j) => j !== i)).journey.pattern !== pattern);
       console.log(id, 'omissions changing pattern:', sensitive.map(r => r[0]));
@@ -177,17 +176,17 @@ try {
     if (id === 'luke') assert.notEqual(summarize([...events, bad]).identity.label, 'self-sacrifice and cruelty');
     const omissions = rows.filter((_, i) =>
       summarize(events.filter((_, j) => j !== i), continuity).identity?.label !== identity);
-    if (full.includes(id)) console.log(id, 'identity changes without:', omissions.map(r => r[0]));
-    if (profile) {
-      assert.equal(result.identity.provisional, events.filter(e => e.weight).length <= 3 ||
-        omissions.length * 3 > events.filter(e => e.weight).length);
-      report.push({ id, x: Math.round(result.position.x), y: Math.round(result.position.y),
-        identity, provisional: result.identity.provisional, pattern: Object.entries(profile.byContinuity)
-          .map(([key, group]) => (key === 'main' ? '' : key + ' ') + (group.journey?.pattern ?? 'insufficient')).join(', ') });
-      checkSensitivity(profile, decision, summarize, stats);
-    }
+    console.log(id, 'identity changes without:', omissions.map(r => r[0]));
+    assert.equal(result.identity.provisional, events.filter(e => e.weight).length <= 3 ||
+      omissions.length * 3 > events.filter(e => e.weight).length);
+    report.push({ id, x: Math.round(result.position.x), y: Math.round(result.position.y),
+      identity, provisional: result.identity.provisional, pattern: Object.entries(profile.byContinuity)
+        .map(([key, group]) => (key === 'main' ? '' : key + ' ') + (group.journey?.pattern ?? 'insufficient')).join(', ') });
+    checkSensitivity(profile, decision, summarize, stats);
   }
   console.table(report);
+  console.log('Profiles', report.length, 'decisions', Object.values(complete).reduce((n, p) => n + p.timeline.length, 0),
+    'provisional identities', report.filter(r => r.provisional).length);
   console.table(stats);
 } finally {
   await server.close();
@@ -225,7 +224,11 @@ function checkSensitivity(profile, decision, summarize, stats) {
           if (!original) continue;
           const group = entries.map((t,k) => k === i ? alt : t.reading)
             .filter((_,k) => entries[k].continuities.includes(key));
-          tally(prefix + 'trajectory', summarize(group).journey?.pattern !== original.pattern);
+          const pattern = summarize(group).journey?.pattern;
+          if (impact && pattern !== original.pattern) {
+            console.log('Impact-sensitive trajectory', scene.title, key, value, next, original.pattern, pattern);
+          }
+          tally(prefix + 'trajectory', pattern !== original.pattern);
         }
       }
     });

@@ -6,6 +6,123 @@ const both = ['book', 'film'];
 const book = ['book'];
 const film = ['film'];
 const groups: Record<string, Record<string, string[]>> = {
+  bruce: {
+    "The gun": ["Nolan"],
+    "The execution": ["Nolan"],
+    "Andrea": ["DCAU"],
+    "The Joker, again": ["DCAU"],
+    "Sonar": ["Nolan"],
+    "Taking the blame": ["Nolan"],
+    "A better world": ["DCAU"],
+    "The Wayne legacy": ["Telltale"],
+    "John Doe": ["Telltale"],
+    "The Bat": ["Nolan"],
+  },
+  harvey: {
+    "Big Bad Harv": ["DCAU"],
+    "The campaign": ["Telltale"],
+    "White knight": ["Nolan"],
+    "The interrogation": ["Nolan"],
+    "I am Batman": ["Nolan"],
+    "Rachel": ["Nolan"],
+    "The scar": ["DCAU"],
+    "Turning on Bruce": ["Telltale"],
+    "Gordon's son": ["Nolan"],
+  },
+  joker: {
+    "A friend in Arkham": ["Telltale vigilante","Telltale villain"],
+    "The vigilante": ["Telltale vigilante"],
+    "Betrayed": ["Telltale villain"],
+    "Joker's Favor": ["DCAU"],
+    "Valestra": ["DCAU"],
+    "Mad Love": ["DCAU"],
+    "Two addresses": ["Nolan"],
+    "The hospital": ["Nolan"],
+    "The ferries": ["Nolan"],
+  },
+  peter: {
+    "The thief": ["Raimi"],
+    "Spider-Man no more": ["Raimi"],
+    "The train": ["Raimi"],
+    "The black suit": ["Raimi"],
+    "Letting go": ["Spectacular"],
+    "The lies": ["Spectacular"],
+    "The promise": ["Amazing"],
+    "The clock tower": ["Amazing"],
+    "Cure them": ["MCU"],
+    "Forget me": ["MCU"],
+  },
+  gwen: {
+    "The jazz club": ["Raimi"],
+    "The Bugle photos": ["Spectacular"],
+    "Confronting Harry": ["Spectacular"],
+    "The Thanksgiving kiss": ["Spectacular"],
+    "Not like this": ["Spectacular"],
+    "The graveside": ["Spectacular"],
+    "Her father's daughter": ["Amazing"],
+    "My choice": ["Amazing"],
+  },
+  norman: {
+    "The experiment": ["Raimi"],
+    "The festival": ["Raimi"],
+    "The bridge": ["Raimi"],
+    "Like a father": ["Raimi"],
+    "Aunt May": ["Raimi"],
+    "The father": ["Spectacular"],
+    "The Goblin": ["Spectacular"],
+    "The vanishing act": ["Spectacular"],
+    "The inheritance": ["Amazing"],
+  },
+  eddie: {
+    "Big brother": ["Spectacular"],
+    "The Lizard": ["Spectacular"],
+    "The blame": ["Spectacular"],
+    "The symbiote": ["Spectacular"],
+    "The hunt": ["Spectacular"],
+    "The cleanser": ["Spectacular"],
+  },
+  ayanokoji: {
+    "Fifty points": ["anime"],
+    "Buying a point": ["anime"],
+    "The island exam": ["anime"],
+    "Kei": ["anime"],
+    "The rooftop": ["anime"],
+    "His father": ["anime"],
+    "Ichinose's door": ["novel"],
+    "The vote": ["novel"],
+    "The confession": ["novel"],
+  },
+  ichinose: {
+    "Facing down Ryuen": ["anime"],
+    "Outcome one": ["anime"],
+    "Helping Class C anyway": ["anime"],
+    "Smiling through rumors": ["novel"],
+    "Shut away": ["novel"],
+    "The public confession": ["novel"],
+  },
+  kei: {
+    "Borrowed boyfriend": ["anime"],
+    "Denying the shove": ["anime"],
+    "Revenge request": ["anime"],
+    "Whatever you want": ["anime"],
+    "Hiding the VIP": ["anime"],
+    "The rooftop": ["anime"],
+  },
+  horikita: {
+    "The free lunch": ["anime"],
+    "Class A or nothing": ["anime"],
+    "Splitting the cost": ["anime"],
+    "Refusing the deal": ["anime"],
+    "Needing allies": ["anime"],
+  },
+  kushida: {
+    "Everyone's friend": ["anime"],
+    "Off stage": ["anime"],
+    "The threat": ["anime"],
+    "Her old class": ["anime","novel"],
+    "The leak": ["novel"],
+    "Horikita": ["anime"],
+  },
   harry: {
     'Sparing Pettigrew': both, Sectumsempra: both, 'Imperius in Gringotts': both,
     'Crucio on Amycus': book, 'Into the forest': both, 'Snapping the wand': film,
@@ -27,7 +144,7 @@ export function memberships(id: string, title: string, universe: string): string
     return keys;
   }
   if (universe === 'hp') return book;
-  if (['cg', 'sw', 'atla', 'dd'].includes(universe)) return ['main'];
+  if (['cg', 'sw', 'atla', 'dd', 'sv'].includes(universe)) return ['main'];
   throw new Error('Declare continuities before migrating ' + id);
 }
 

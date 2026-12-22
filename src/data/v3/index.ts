@@ -5,25 +5,35 @@ import { codeGeass, hostages } from './codeGeass';
 import { starWars } from './starWars';
 import { avatar } from './avatar';
 import { daredevil } from './daredevil';
+import { batman } from './batman';
+import { spiderMan } from './spiderMan';
+import { smallville } from './smallville';
+import { classroom } from './classroom';
 import { bookSources, harryPotter } from './harryPotter';
 import type { Scores } from './scores';
 
 import { memberships, summarizeTimelines } from './continuities';
 
-export const migrated: Partial<Record<Character['universe'], Scores>> = {
+export const migrated: Record<Character['universe'], Scores> = {
   cg: codeGeass, sw: starWars, atla: avatar, hp: harryPotter, dd: daredevil,
+  bat: batman, spider: spiderMan, sv: smallville, cote: classroom,
 };
 
 export function profileV3(character: Character) {
   const { universe, id } = character;
   const scores = migrated[universe];
-  if (!scores) return null;
   const rows = scores[id];
   if (!rows) throw new Error('Missing v3 scores for ' + id);
   const scenes = character.moments.map((m, i) => ({
     ...m, still: i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
   }));
   const history = selectScenes(id, scenes);
+  // Place flashbacks at the time of the decision, retaining their display stills.
+  if (id === 'jonathan') history.unshift(...history.splice(1, 2));
+  if (id === 'kushida') {
+    history.unshift(...history.splice(3, 1));
+    history.push(...history.splice(4, 1));
+  }
   if (id === 'lelouch') history.splice(-1, 0, hostages);
   // Kenobi precedes Rebels. Preserve each scene's original still index.
   if (id === 'anakin') {

@@ -1,0 +1,45 @@
+import type { Scores } from './scores';
+
+export const spiderMan: Scores = {
+  gwen: [
+    ["The jazz club", [0,1,1,3,0, 4,0,4,1,0], "Refuses to participate in humiliating Mary Jane."],
+    ["The Bugle photos", [0,2,1,4,0, 4,0,4,1,0], "Supports Martha despite her loyalty to Peter."],
+    ["Confronting Harry", [0,2,2,4,0, 4,2,4,2,0], "Persists in helping Harry despite personal danger."],
+    ["The Thanksgiving kiss", [0,1,3,1,0, 4,0,3,0,0], "Expresses affection without asking Peter to reciprocate."],
+    ["Not like this", [0,1,1,4,0, 4,0,4,1,0], "Delays a relationship to respect both partners."],
+    ["The graveside", [1,1,2,3,0, 4,0,3,1,1], "Conceals her feelings to spare Harry another loss."],
+    ["Her father's daughter", [1,3,2,4,0, 4,3,3,2,1], "Protects Peter and the city while withholding information."],
+    ["My choice", [0,4,1,4,0, 4,3,4,4,0], "Freely returns to danger to help stop Electro."],
+  ],
+  norman: [
+    ["The experiment", [4,0,4,0,0, 4,0,3,2,0], "Knowingly tests an unstable treatment. Rates the initial risk, not an intention to kill."],
+    ["The festival", [4,0,4,0,2, 3,0,4,0,4], "Kills the board for revenge under the formula’s influence."],
+    ["The bridge", [3,0,4,0,4, 3,0,4,0,4], "Deliberately terrorizes civilians to torment Peter."],
+    ["Like a father", [2,0,4,0,2, 3,0,4,0,3], "Attempts a fatal ambush under cover of a plea."],
+    ["Aunt May", [4,0,4,0,3, 3,0,4,0,4], "Rates the Goblin’s deliberate attack, not the host’s earlier plea for help."],
+    ["The father", [1,0,3,1,0, 4,0,3,0,1], "Makes approval conditional on winning."],
+    ["The Goblin", [3,0,4,0,1, 4,0,4,1,3], "Uses violence to control organized crime."],
+    ["The vanishing act", [3,0,4,0,0, 4,0,4,0,2], "Abandons his son and deceives him for a clean escape."],
+    ["The inheritance", [1,2,3,2,0, 4,0,4,1,0], "Shares vital information but offers little comfort."],
+  ],
+  peter: [
+    ["The thief", [2,0,4,0,1, 4,0,2,0,1], "Refuses to intervene out of spite. A later killing was not reasonably predictable."],
+    ["Spider-Man no more", [1,1,4,0,0, 4,0,3,0,0], "Gives up patrols for an ordinary life. Citywide crime is not his doing."],
+    ["The train", [0,4,0,4,0, 4,4,4,4,0], "Uses his body to save passengers at extreme risk."],
+    ["The black suit", [3,0,4,0,3, 3,0,4,0,4], "Targets Sandman for revenge and humiliates others under the suit’s influence."],
+    ["Letting go", [0,3,2,4,0, 4,3,4,3,0], "Rejects a dangerous source of power despite the loss."],
+    ["The lies", [1,1,2,3,0, 4,0,3,1,2], "Secrecy limits others’ ability to make informed choices."],
+    ["The promise", [1,2,2,3,0, 4,1,3,1,1], "Tries to honor a promise while sending conflicting signals."],
+    ["The clock tower", [0,1,2,4,0, 4,3,2,3,0], "Accepts Gwen’s agency and attempts a rescue. Failing to catch her is not intent to harm."],
+    ["Cure them", [2,3,1,4,0, 4,2,3,3,3], "Traps Strange to give the displaced villains a chance. The Goblin’s actions are his own."],
+    ["Forget me", [2,4,0,4,0, 4,3,4,4,4], "Accepts profound loss to protect the world while others lose their memories."],
+  ],
+  eddie: [
+    ["Big brother", [0,2,1,4,0, 4,0,3,1,0], "Offers Peter support without seeking leverage."],
+    ["The Lizard", [0,4,0,4,0, 4,3,4,4,0], "Risks his safety to pull Peter clear."],
+    ["The blame", [1,1,3,0,1, 4,0,3,0,1], "Assigns blame in anger as his own circumstances deteriorate."],
+    ["The symbiote", [2,1,4,0,2, 3,0,3,1,2], "Accepts the symbiote to pursue revenge despite the risks."],
+    ["The hunt", [3,0,4,0,4, 3,0,4,0,4], "Targets loved ones to make Peter suffer."],
+    ["The cleanser", [3,0,4,0,3, 3,0,4,0,4], "Attempts forced treatment and exposure as punishment."],
+  ],
+};

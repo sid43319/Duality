@@ -79,7 +79,7 @@ Otherwise report low variation for range < 20. Compare the first two readings wi
 
 ## Current review
 
-See [the 21-character report](MODEL-REVIEW.md) for the current results. Score shared choices once overall. Each timeline entry declares its continuities through the resolver in src/data/v3/continuities.ts. Pooling multiple timelines suppresses the combined journey. Use byContinuity for each distinct story. New universes require an explicit decision about membership.
+See [the full cast report](CAST-REVIEW.md) for current results and [the earlier review](MODEL-REVIEW.md) for the blind test. Score shared choices once overall. Each timeline entry declares its continuities through the resolver in src/data/v3/continuities.ts. Pooling multiple timelines suppresses the combined journey. Use byContinuity for each distinct story. New universes require an explicit decision about membership.
 
 The audit flags shares above 75% for mild or severe conduct, protective intent or personal gain. It checks explicitly registered background dependencies, not arbitrary natural language. Review warnings in context. They are not quotas.
 
