@@ -71,7 +71,8 @@ try {
   const report = [];
   const { migrated, profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
   const complete = {};
-  const batch = { ...migrated.cg, ...migrated.sw };
+  const batch = Object.assign({}, ...Object.values(migrated));
+  assert.ok(Object.keys(cases).every(id => !(id in batch)), 'Pilot shadows a migrated profile');
   for (const c of CHARACTERS) {
     const profile = profileV3(c);
     if (profile) complete[c.id] = profile;
@@ -88,7 +89,7 @@ try {
       last = i;
       return decision(ratings, moments[i].impact);
     });
-    const continuity = id === 'joker' ? 'pooled' : 'single';
+    const continuity = profile?.continuity ?? (id === 'joker' ? 'pooled' : 'single');
     const result = profile ? profile.summary : summarize(events, continuity);
     if (id === 'suzaku') {
       assert.equal(events[4].weight, 0);
@@ -101,6 +102,33 @@ try {
     const identity = result.identity.label;
     assert.deepEqual(result.identity, summarize(events.toReversed(), continuity).identity);
     const pattern = result.journey?.pattern ?? 'pooled';
+    if (['harry', 'ron', 'hermione'].includes(id)) {
+      assert.equal(result.journey, null);
+      assert.deepEqual(Object.keys(profile.byMedium).sort(), ['book', 'film']);
+      for (const medium of ['book', 'film']) {
+        const group = profile.timeline.filter(t => t.scene.source.endsWith('(' + medium + ')'));
+        assert.equal(group.length, (id === 'harry') === (medium === 'film') ? 4 : 2);
+        const summary = profile.byMedium[medium];
+        assert.equal(summary.journey === null, group.length < 3);
+        if (!summary.journey) continue;
+        let changes = 0, checks = 0;
+        const readings = group.map(t => t.reading);
+        group.forEach(({ ratings, scene }, i) => ratings.forEach((n, j) => {
+          for (const alt of [n - 1, n + 1]) {
+            if (alt < 0 || alt > 4) continue;
+            const changed = decision(ratings.with(j, alt), scene.impact);
+            checks++;
+            if (summarize(readings.with(i, changed)).journey?.pattern !== summary.journey.pattern) changes++;
+          }
+        }));
+        console.log(id, medium, summary.journey.pattern, changes, 'flips in', checks);
+      }
+    }
+    if (['zuko', 'iroh', 'snape', 'dumbledore'].includes(id)) {
+      console.log(id, 'readings', events.map(e => Math.round(e.light)).join(' '), 'closing', result.journey.closingRun);
+      console.log(id, 'range', Math.round(result.range), 'sd', Math.round(result.variability),
+        'severe share', Math.round(result.identity.severeShare));
+    }
     if (id === 'shirley' || id === 'maul') {
       assert.equal(pattern, 'mixed');
       events.forEach((_, index) => {
@@ -145,7 +173,7 @@ try {
   console.table(report);
   const migratedRows = report.filter(r => complete[r.id]);
   for (const key of ['trials', 'identityFlips', 'flips']) {
-    console.log('Migrated', key, migratedRows.reduce((n, row) => n + row[key], 0));
+    console.log('Migrated', key, migratedRows.reduce((n, row) => n + (Number(row[key]) || 0), 0));
   }
   console.log('Calibration decisions:', report.reduce((n, r) => n + r.scenes, 0),
     'one-step trials:', report.reduce((n, r) => n + r.trials, 0));

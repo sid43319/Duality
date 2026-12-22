@@ -1,7 +1,4 @@
-import type { Ratings } from '../../modelV3';
-
-// Harm, benefit, self-interest, benevolence, malice | agency, necessity, awareness, sacrifice, rights.
-type Scores = Record<string, [title: string, ratings: Ratings, rationale: string][]>;
+import type { Scores } from './scores';
 
 // Additional v3 evidence, independent of the published ten illustrated moments.
 // https://www.anica.jp/anime/59/code-geass-hangyaku-no-lelouch-r2 (Turn 22)

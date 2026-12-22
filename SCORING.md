@@ -76,6 +76,19 @@ Review before publishing:
 * Shirley's plea for comfort scores neutral purpose. Maul's rescue alone cannot establish a fall. Both retain mixed trajectories under every single-scene omission. Their identity labels remain sensitive to scene selection.
 * Dooku's mixed trajectory describes variation in the severity of recorded actions. It does not imply balanced motives. Yoda's identity is sensitive to including defensive force during Order 66.
 
+## Migration batch 2
+
+Avatar and Harry Potter add 54 decisions across nine characters, bringing the migration to 135 decisions for 21 characters. The formula is unchanged. Pilot scores for Zuko and Snape now live alongside their other decisions. Azula's mirror scene is retained as context with no personal weight because the scene does not establish a voluntary moral choice. This is an editorial judgment about the scene, not a general rule about distress.
+
+The compass pools recorded moments. For Harry, Hermione and Ron, compute trajectories separately in `byMedium`. Each has four usable scenes in one medium and two in the other, below the three-scene minimum. V3 attributes [Ron defending Harry](https://www.hp-lexicon.org/source/the-harry-potter-novels/pa/pa17/) and [Rita in a jar](https://www.hp-lexicon.org/source/the-harry-potter-novels/gf/gf37/) to the books. The published v2 sources and stills remain unchanged.
+
+* Zuko closes with three supportive decisions. Sustained recovery survives all ten single-scene omissions.
+* Iroh starts at 17 and ends at 84. Withdrawal from the siege already scores 77, so the two opening choices do not establish a uniformly low baseline. Review how to describe early turning points before publishing.
+* Snape has two supportive closing decisions. His classroom conduct scores 33, just above the dark cutoff of 30. Adding the Dark Mark changes the pilot identity from protective to mixed motives.
+* Dumbledore's severe decisions account for 48% of impact, close to the 50% identity threshold. The plan spans several books, so the chronology is approximate.
+
+Batch 2 has 11 identity changes in 744 single-step tests. Six trajectory changes occur in 492 trials for the six single histories. Six more occur in the 174 separate medium-specific trials, all in Harry's film sample. Omitted scenes are checked separately for the single histories.
+
 ## Initial full-history calibration
 
 The original comparison covered the Joker (9), Palpatine (5), Lelouch (10 plus one calibration scene) and Anakin (10). Five other pilot profiles remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.

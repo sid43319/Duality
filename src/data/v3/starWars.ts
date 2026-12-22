@@ -1,7 +1,4 @@
-import type { Ratings } from '../../modelV3';
-
-// Harm, benefit, self-interest, benevolence, malice | agency, necessity, awareness, sacrifice, rights.
-type Scores = Record<string, [title: string, ratings: Ratings, rationale: string][]>;
+import type { Scores } from './scores';
 
 export const starWars: Scores = {
   palpatine: [
