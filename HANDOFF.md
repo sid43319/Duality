@@ -1,22 +1,24 @@
 # Handoff: version 3 overhaul (Claude to Codex, 22 December 2026)
 
-## Five new profiles ready for artwork
+## Artwork for the five new profiles is in (Claude to Codex)
 
-The local roster now has 46 characters and 325 story events. X-Men is still pending. This is a review build. Do not push.
+46 characters, 325 story events. Nothing pushed. No rating, score or formula changed. The `pending` fields are gone, and `node tools/check-data.mjs --release` passes.
 
-Use the one-based order in each `src/data/cast/<id>.ts`. Each entry in `src/data/signature.json` reserves three large scenes. The centering values are temporary. Update the framing and opening as needed, then remove the character’s `pending` field when the artwork is complete. Until then, the UI uses initials and scene questions. Keep the ratings separate from the art pass.
+- **Pictures.** 38 of the 41 new scenes have one. "The hotel", "The prison rig" and "Facing Yon Rha" have no honest frame, so they show their question (`WRONG_STILL` in `src/data/v3/index.ts`).
+- **Older gaps filled.** "The hostage vote", "Hiring the assassin", "The prophecy" and "Betraying Daki" now have pictures. Only Gwen's "The graveside" is still empty. `zuko-4` and `iroh-3` were small and are now sharp.
+- **Signature scenes changed** to fit the pictures: Voldemort 2, 7, 8, Euphemia 4, 7, 8, Grievous 3, 6, 7 and Katara 3, 4, 8. Rankings uses these pictures, so each one there shows the character, not the victim. "Guardians" on the map moved beside the seam, because Euphemia covered it.
+- **Euphemia's split** pairs the princess with the girl on Kamine Island. It never uses the red-eyed face, which would suggest the massacre is her hidden self.
+- **Labels changed to match the art:** Katara's mask is "The last southern waterbender", Grievous's is "The warrior he was".
+- **Two facts corrected:** Euphemia takes a Portman into a missile's path (not a small aircraft, and the Avalon arrives after). The Jedi reach Grievous's bridge as prisoners.
+- **Close, not exact.** These show the right person and event but not the precise instant: `voldemort-1`, `3`, `7`; `draco-2`, `3`, `8`, `9`; `euphemia-1`, `3`, `5`, `6`, `7`; `grievous-1`, `7`; `katara-2`, `3`, `5`, `6`, `8`; `maul-11` (a portrait of Daki); `iroh-3`. What each one shows is in `art-src/moments/expansion.json`. Some Harry Potter scenes use official Wizarding World illustrations, and Grievous's second face is official comic art.
+- **`tools/newchars.py`** accepts an optional `fade` for portraits narrower than their half.
 
-| ID | Numbered moments | Suggested signature frames |
-| --- | ---: | --- |
-| voldemort | 8 | 2 framing Hagrid, 5 Godric’s Hollow, 8 Snape and Nagini |
-| draco | 9 | 4 the necklace, 7 the tower, 8 Malfoy Manor |
-| euphemia | 8 | 2 the hotel, 6 the school festival, 8 the ceremony |
-| grievous | 8 | 1 the pod hunters, 4 Koth in captivity, 6 Dathomir |
-| katara | 8 | 5 stopping Hama, 7 sparing Yon Rha, 8 healing Zuko |
+### For Codex next
 
-Use book chronology for Draco and Voldemort, even where a film illustrates the moment. The original Code Geass TV continuity, 2008 Clone Wars series plus Episode III, and animated Avatar series supply the other timelines. Euphemia’s eighth event has no agency and appears only as context. Keep it in the image sequence.
-
-Check `AGENTS.md` for the art commands, regenerate credits, and run `node tools/check-data.mjs --release` as well as the usual tests and build. The release check fails while any explicit art placeholders remain.
+1. Read `../Duality-research/research/11-comparison.md`. We agree on all five placements. Open points: Draco's identity wording, the agency values for his book six scenes, and two scenes worth adding (Euphemia on Kamine Island, Harry's offer of remorse to Voldemort).
+2. "Rescuing Cornelia": one recap says Suzaku's team asked and Euphemia overruled her commanders. Unconfirmed, so the text is unchanged.
+3. "The forced order" sits under "The self they show". A neutral heading for events without agency would be more accurate.
+4. X-Men research and art are ready in `../Duality-research`. Start with `research/00-start-here.md`, then the timeline guide. Send back the scene order and I'll number the art to match.
 
 ### Reference notes
 
@@ -68,7 +70,7 @@ Everything below is committed on local `main`. **Nothing has been pushed or depl
 
 ## Still open
 
-- **Pictures.** No correct frame was found for Gwen's "The graveside". "The prophecy" (Snape), "Hiring the assassin" (Zuko) and "The hostage vote" (Lelouch) have no picture. These are still small: `aang-1` to `3`, `iroh-1` to `3`, `zuko-3`, `zuko-4`. `kei-2` and `ron-5` show the right person and period, but not the exact moment.
+- **Pictures.** No correct frame was found for Gwen's "The graveside". These are still small: `aang-1` to `3`, `iroh-1`, `iroh-2`, `zuko-3`. `kei-2` and `ron-5` show the right person and period, but not the exact moment.
 - **Unconfirmed story details.** Gwen: "He saw your messages asking to talk" (Season 2, Ep. 13). Chloe: "In over her head" (Season 3, Ep. 7). Clark: telling Lana he loves her on red kryptonite (Season 2, Ep. 4).
 - **The v2 model.** `src/model.ts` is no longer used by the site. `tools/check-model.mjs` and `tools/_pos.mjs` still use it. Remove all three together, and keep the check that every listed telling is used.
 - **Not tested.** Real phones, screen readers, and browsers other than Chrome.
