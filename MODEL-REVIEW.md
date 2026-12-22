@@ -46,4 +46,18 @@ Run `npm run test:v3` and `node tools/audit-moments.mjs`. Each trial changes one
 | Primary identity changed | 34 / 1436 | 12 / 227 |
 | Journey label changed | 41 / 1226 | 0 / 248 |
 
-Freeze the rules for the blind migration. Record the evidence and commit ratings before looking at results. Keep provisional labels and the choices behind them visible in the design review.
+## Blind Daredevil evaluation
+
+The v3 rules were frozen at 6cb2118. Commit 7d59ba9 locked the ratings before evaluation. Existing impact weights and the selected scenes were retained. Earlier v2 results were known, so the blind condition applies to the new v3 outputs only. The 22 entries contribute 21 voluntary choices across one continuity per character.
+
+| Character | Conduct | Purpose | Identity | Trajectory | Identity changes on omission |
+|---|---:|---:|---|---|---:|
+| Matt Murdock | 30 | 70 | Self-sacrifice and cruelty | Unresolved fall | 1/10 |
+| Frank Castle | 81 | 24 | Deliberate cruelty | Persistently dark | 1/5 |
+| Wilson Fisk | 68 | 44 | Instrumental harm | Unresolved fall | 3/6, provisional |
+
+* Eight of Matt's ten choices show protective intent. Removing Bullseye alone changes both the identity to self-sacrificing protector and the trajectory to mixed. His sample ends with this event. Present the fall as unresolved at that point in the story.
+* Frank surviving the park shooting is context only. Four of five eligible choices involve severe conduct. All five have strong personal motives. Removing The carousel changes his identity to harm driven by self-interest. No omission changes his trajectory. Review representation of protection outside his revenge campaign before publication.
+* Fisk intervening as a child carries severe consequences but low culpability. His severe, culpable choices account for 52% of weight, near the 50% threshold. Removing The car door, The new Hell's Kitchen or The task force individually yields mixed motives. All six omissions preserve his trajectory.
+
+Relative to the 21-profile run above, the three profiles add 209 identity rating trials (5 changes), 162 trajectory rating trials (7 changes) and 34 impact trials for each label (zero changes). These checks test consistency under perturbations, not moral accuracy. No post-result adjustments were made.
