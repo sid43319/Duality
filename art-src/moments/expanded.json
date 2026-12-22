@@ -218,16 +218,16 @@
  },
  {
   "file": "zuko-1.webp",
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/a/a8/Young_Zuko_speaks.png",
-  "shows": "Young Zuko stands before the war council as the generals plan to sacrifice new recruits (The Storm flashback)",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/f/fd/Atla_S01E12_The_Storm-155711_Zuko.jpg",
+  "shows": "Zuko kneels and refuses to fight his father (The Storm flashback)",
   "match": "exact"
  },
  {
-  "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/2/27/Zuko_and_Zhao%27s_rematch.png",
-  "shows": "Zuko and Zhao's rematch (Zuko)",
-  "match": "context",
+  "wiki": "nickelodeon.fandom.com",
+  "source": "https://static.wikia.nocookie.net/nickelodeon/images/0/0c/S01E03_-_The_Southern_Air_Temple-_Zuko_and_Zhao.png",
+  "shows": "Zhao taunts Zuko before their duel (The Southern Air Temple)",
+  "match": "exact",
   "file": "zuko-2.webp"
  },
  {
@@ -239,9 +239,9 @@
  },
  {
   "wiki": "avatar.fandom.com",
-  "source": "https://static.wikia.nocookie.net/avatar/images/3/36/Jee_and_Zuko.png",
-  "shows": "Jee and Zuko (The Storm)",
-  "match": "context",
+  "source": "https://static.wikia.nocookie.net/avatar/images/b/b4/Zuko_saving_the_helmsman.png",
+  "shows": "Zuko saves the helmsman in the storm (The Storm)",
+  "match": "exact",
   "file": "zuko-4.webp"
  },
  {
@@ -386,9 +386,9 @@
  },
  {
   "wiki": "batman.fandom.com",
-  "source": "https://static.wikia.nocookie.net/batman/images/e/e4/Gordondentbatman.jpg",
-  "shows": "Gordondentbatman (The Dark Knight (film))",
-  "match": "context",
+  "source": "https://static.wikia.nocookie.net/batman/images/1/14/Vlcsnap-2010-02-09-22h20m37s210.png",
+  "shows": "Batman rides away as a wanted man, the closing shot of The Dark Knight",
+  "match": "exact",
   "file": "bruce-6.webp"
  },
  {
@@ -569,9 +569,9 @@
  {
   "file": "matt-4.webp",
   "wiki": "marvelcinematicuniverse.fandom.com",
-  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/0/05/FoggyNelson-learns-the-truth.jpg",
-  "shows": "Foggy learning the truth (S1)",
-  "match": "close"
+  "source": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/1/11/Nelson_v._Murdock.jpg",
+  "shows": "Matt, wounded on his couch, answers Foggy (Season 1, Episode 10)",
+  "match": "exact"
  },
  {
   "file": "matt-5.webp",
@@ -1254,9 +1254,9 @@
  },
  {
   "wiki": "you-zitsu.fandom.com",
-  "source": "https://static.wikia.nocookie.net/youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e/images/3/3d/Episode_102-PV06.jpg",
-  "shows": "Episode 102-PV06 (Season 2 Episode 2)",
-  "match": "context",
+  "source": "https://static.wikia.nocookie.net/youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e/images/1/15/Episode_101-PV06.jpg",
+  "shows": "Kei on the cruise ship (Season 2 Episode 1)",
+  "match": "close",
   "file": "kei-2.webp"
  },
  {

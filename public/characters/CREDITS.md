@@ -117,7 +117,7 @@ These images are screenshots and stills from the community wikis named below (im
 |---|---|---|---|
 | azula-1.webp | Azula takes the throne room of Ba Sing Se, The Crossroads of Destiny | nickelodeon.fandom.com | S02E20_-_The_Crossroads_of_Destiny_-_Zuko_and_Azula.png |
 | azula-2.webp | Aang struck by Azula's lightning | nickelodeon.fandom.com | S03E01_-_The_Awakening-_Aang_gets_lightning_shot_by_Azula.jpeg |
-| azula-3.webp | Mai and Azula face off at the Boiling Rock | avatar.fandom.com | Mai_and_Azula's_standoff.png |
+| azula-3.webp | Mai and Ty Lee held by the guards at the Boiling Rock | nickelodeon.fandom.com | Atla_S03E15_-_The_Boiling_Rock_Part_2-211015_Ty_Lee_and_Mai.jpg |
 | azula-4.webp | Azula breaking down, Sozin's Comet | villains.fandom.com | 6633036.jpg |
 | azula-5.webp | Azula's lightning in the final Agni Kai | nickelodeon.fandom.com | S03E20_Sozin's_Comet_Part_3_Into_the_Inferno-162511.png |
 
@@ -130,7 +130,7 @@ These images are screenshots and stills from the community wikis named below (im
 | bruce-3.webp | Bruce begs his parents (Batman: Mask of the Phantasm) | dcau.fandom.com | Bruce_begs_his_parents.png |
 | bruce-4.webp | Batman (BTAS) (Batman) | dcau.fandom.com | Batman_(BTAS).png |
 | bruce-5.webp | Batman, The Dark Knight | marvel_dc.fandom.com | Batman_(Dark_Knight_Trilogy)3.jpg |
-| bruce-6.webp | Gordondentbatman (The Dark Knight (film)) | batman.fandom.com | Gordondentbatman.jpg |
+| bruce-6.webp | Batman rides away as a wanted man, the closing shot of The Dark Knight | batman.fandom.com | Vlcsnap-2010-02-09-22h20m37s210.png |
 | bruce-7.webp | Two Batmen (A Better World) | dcau.fandom.com | Two_Batmen.png |
 | bruce-8.webp | Security footage of Thomas Wayne having Esther Cobblepot committed (Telltale S1) | batman.fandom.com | Thomas_Wayne_interning_Esther_Cobblepot.jpg |
 | bruce-9.webp | Bruce Wayne and John Doe taking a selfie (Telltale S2) | batman.fandom.com | Joker_Selfie.jpg |
@@ -337,7 +337,7 @@ These images are screenshots and stills from the community wikis named below (im
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
 | kei-1.webp | Episode 001-117 (Kei Karuizawa/Image Gallery) | you-zitsu.fandom.com | Episode_001-117.jpg |
-| kei-2.webp | Episode 102-PV06 (Season 2 Episode 2) | you-zitsu.fandom.com | Episode_102-PV06.jpg |
+| kei-2.webp | Kei on the cruise ship (Season 2 Episode 1) | you-zitsu.fandom.com | Episode_101-PV06.jpg |
 | kei-3.webp | LN Vol 04-08 (Kei Karuizawa/Image Gallery) | you-zitsu.fandom.com | LN_Vol_04-08.jpg |
 | kei-4.webp | Episode 103-PV01 (Season 2 Episode 3) | you-zitsu.fandom.com | Episode_103-PV01.jpg |
 | kei-5.webp | Episode 002-046 (Kei Karuizawa/Image Gallery) | you-zitsu.fandom.com | Episode_002-046.jpg |
@@ -419,7 +419,7 @@ These images are screenshots and stills from the community wikis named below (im
 | matt-1.webp | Nelson and Murdock in court (Daredevil S1) | marvelcinematicuniverse.fandom.com | John_Healy's_Trial.jpg |
 | matt-2.webp | Daredevil with the rescued boy after the corridor fight (S1E2) | marvelcinematicuniverse.fandom.com | Daredevil-rescues-boy.jpg |
 | matt-3.webp | Matt in the church (S1) | marvelcinematicuniverse.fandom.com | Matt-Murdock-Church-Yellow-Light.jpg |
-| matt-4.webp | Foggy learning the truth (S1) | marvelcinematicuniverse.fandom.com | FoggyNelson-learns-the-truth.jpg |
+| matt-4.webp | Matt, wounded on his couch, answers Foggy (Season 1, Episode 10) | marvelcinematicuniverse.fandom.com | Nelson_v._Murdock.jpg |
 | matt-5.webp | Daredevil standing over the beaten Fisk (S1 finale) | marvelcinematicuniverse.fandom.com | Daredevil_defeats_Wilson_Fisk.jpg |
 | matt-6.webp | DDevil Ductape gun (Daredevil) | marvelcinematicuniverse.fandom.com | DDevil_Ductape_gun.JPG |
 | matt-7.webp | MMurdock-KPageConfession (Daredevil) | marvelcinematicuniverse.fandom.com | MMurdock-KPageConfession.jpg |
@@ -500,7 +500,7 @@ These images are screenshots and stills from the community wikis named below (im
 | ron-2.webp | Shrieking Shack confrontation (film) | harrypotter.fandom.com | Encounter in the Shrieking Shack POAF.jpg |
 | ron-3.webp | Ron and Hermione after the Goblet names Harry (film) | harrypotter.fandom.com | Harry-potter-goblet-of-fire-ron goblet.jpg |
 | ron-4.webp | Lavender and Ron (film) | harrypotter.fandom.com | Lavender and Ron at Hogwarts HBPF.jpg |
-| ron-5.webp | Harry and Hermione camping in the Forest of Dean after Ron leaves (film) | harrypotter.fandom.com | Harry and Hermione in the Forest of Dean DHF1.jpg |
+| ron-5.webp | Ron, arm in a sling, wearing the locket during the Horcrux hunt (film) | harrypotter.fandom.com | Ron_-_horcrux.JPG |
 | ron-6.webp | Pool in the Forest of Dean (book art) | harrypotter.fandom.com | B7C19M1_Pool_in_the_Forest_of_Dean.jpeg |
 
 #### shirley
@@ -549,10 +549,10 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
-| zuko-1.webp | Young Zuko stands before the war council as the generals plan to sacrifice new recruits (The Storm flashback) | avatar.fandom.com | Young_Zuko_speaks.png |
-| zuko-2.webp | Zuko and Zhao's rematch (Zuko) | avatar.fandom.com | Zuko_and_Zhao's_rematch.png |
+| zuko-1.webp | Zuko kneels and refuses to fight his father (The Storm flashback) | nickelodeon.fandom.com | Atla_S01E12_The_Storm-155711_Zuko.jpg |
+| zuko-2.webp | Zhao taunts Zuko before their duel (The Southern Air Temple) | nickelodeon.fandom.com | S01E03_-_The_Southern_Air_Temple-_Zuko_and_Zhao.png |
 | zuko-3.webp | Zuko fighting the Kyoshi Warriors on Kyoshi Island | avatar.fandom.com | Zuko_and_Kyoshi_Warriors.png |
-| zuko-4.webp | Jee and Zuko (The Storm) | avatar.fandom.com | Jee_and_Zuko.png |
+| zuko-4.webp | Zuko saves the helmsman in the storm (The Storm) | avatar.fandom.com | Zuko_saving_the_helmsman.png |
 | zuko-5.webp | Zuko in the Blue Spirit mask, The Blue Spirit | nickelodeon.fandom.com | S01E13_-_The_Blue_Spirit_-142416.png |
 | zuko-6.webp | The Blue Spirit mask Zuko gives up after Lake Laogai | nickelodeon.fandom.com | S02E17_-_Lake_Laogai_(S02E37)-145314_-_Blue_Spirit_mask.jpg |
 | zuko-7.webp | Zuko and Azula in the crystal catacombs, The Crossroads of Destiny | villains.fandom.com | Screenshot_(151).png |
