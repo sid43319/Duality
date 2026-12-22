@@ -30,7 +30,8 @@ Fear, grief, manipulation, loyalty, beneficiaries and confidence belong in notes
 Divide the ten ratings by 4. Keep impact as the weight w.
 
 * Conduct X = 100 max(harm, rights). Use the worse infringement once. This axis describes severity even in self-defense.
-* Purpose Y = 50 (1 + benevolence - max(self-interest, malice)). Mixed and absent motives can share a midpoint. Preserve the component scores and beneficiary notes to distinguish them.
+* Purpose Y = 50 (1 + benevolence - adverse). Adverse = 0.75 max(self-interest, malice) + 0.25 min(self-interest, malice). The stronger motive dominates while the second can still move the score. This editorial split gives either motive alone less weight than both together. It treats swapping the two motives symmetrically. Always retain the separate weighted averages to tell cruelty from pursuit of power.
+* Report the impact share with X >= 75 and benevolence >= 75. This measures the coexistence of severe conduct and protective intent. It awards no credit for successful outcomes.
 * Culpability C = X × agency × awareness × (1 - 0.75 necessity). Necessity mitigates without erasing the event. The 75% cap is an editorial choice.
 * Responsibility-adjusted reading L = (100 - C + Y) / 2. Use this for change over time only. The visible path uses X and Y. A high L alone cannot establish virtue.
 * Position = separate weighted means of X and Y. Report benefit, sacrifice and the other inputs separately. Benefit cannot cancel harm, and sacrifice buys no credit. Retain the three independent editorial ethical lenses. Never feed those judgments back into the coordinates.
@@ -40,13 +41,21 @@ Divide the ten ratings by 4. Keep impact as the weight w.
 
 Require at least three voluntary decisions. Find the largest drop from an earlier high to a later low. Keep the earliest tied pair. Recovery is final L minus that low. Divide by the drop only for drops of at least 30. Values above 100% are possible.
 
-For a drop of at least 30 from >= 65 to <= 30, count consecutive closing readings >= 65. Two or more indicate sustained recovery. One indicates a final reversal, even if the act is heroic. A dark ending with two consecutive dark choices indicates a sustained fall. Otherwise report an unresolved fall. Without that drop, report low variation for range < 20, then rising or declining for endpoint shifts of at least 25, otherwise mixed. These describe evidence, not forgiveness. Never infer a completed redemption from one scene.
+Label a dark ending persistently dark if at least 75% of impact is dark and no reading reaches 65. This avoids extrapolating a decline from an unusually mild opening. Report the longest uninterrupted run of dark decisions separately.
+
+For a drop of at least 30 from >= 65 to <= 30, count consecutive closing readings >= 65 with benevolence >= 50. Two or more indicate sustained recovery. One indicates a final reversal, even if the act is heroic. A dark ending with two consecutive dark choices indicates a sustained fall. Otherwise report an unresolved fall. Without that drop, report low variation for range < 20, then rising or declining for endpoint shifts of at least 25, otherwise mixed. These describe evidence, not forgiveness. Never infer a completed redemption from one scene.
 
 Review with the full chronology before publication. Check sensitivity to adjacent scores, omissions and threshold crossings. A short sample can hide reversals. Keep the calibration cases outside production until reviewed.
 
-## Pilot review
+## Full-history calibration
 
-Run `npm run test:v3` for 35 decisions from nine characters. The fixtures in `tools/calibration.mjs` are interpretations of existing scene descriptions. They are deliberately incomplete. Each trial changes one feasible rating by one step while holding impact and scene selection fixed. Flips count changes in pattern, not probabilities.
+Run `npm run test:v3`. Coverage checks match every title for the Joker (9), Palpatine (5), Lelouch (10) and Anakin (10). The other five characters remain partial. Use the [official Star Wars sequence](https://www.starwars.com/news/star-wars-movies-and-series-guide) for Kenobi before Rebels. Pool Joker scenes once each only for descriptive statistics across adaptations, including both game routes. Never interpret the pooled set as one life. The three Nolan scenes also get their own check.
+
+The test varies each rating one step at a time with impact fixed. It separately omits one scene at a time from complete single timelines. The extra dark interruption before Zero Requiem is synthetic and tests a missing interval. It is excluded from every reported score. A distinct decision during Lelouch's reign needs sourcing before publication.
+
+## Original pilot review (superseded)
+
+The first pass covered 35 decisions from nine characters. The fixtures in `tools/calibration.mjs` are interpretations of existing scene descriptions. Flips count changes in pattern, not probabilities.
 
 * Batman changes pattern in 11 of 59 trials near the 20-point range boundary. Snape changes in 3 of 56. Flag these labels for review before showing them to visitors.
 * The Joker and Palpatine both reach (100, 0). The maximum rule prevents double counting but hides differences between cruelty and pursuit of power. Preserve their separate malice and self-interest readings.
