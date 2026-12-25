@@ -6,7 +6,9 @@ import type { Section } from './Nav';
 import { Poster } from './Poster';
 import { Rankings } from './Rankings';
 import { Tiers } from './Tiers';
+import { Versus } from './Versus';
 import { Worlds } from './Worlds';
+import { Would } from './Would';
 
 function Landing() {
   const [featured, setFeatured] = useState('anakin');
@@ -23,11 +25,14 @@ function Landing() {
   </>;
 }
 
-export function Home({ section }: { section: Section }) {
+/** `rest` is what follows the section in the address, such as #versus/anakin/zuko. */
+export function Home({ section, rest }: { section: Section; rest: string[] }) {
   return <main className="home">
     {section === 'spotlight' && <Landing />}
     {section === 'map' && <Atlas start="anakin" main />}
     {section === 'worlds' && <Worlds />}
+    {section === 'would' && <Would key={rest[0]} start={rest[0]} />}
+    {section === 'versus' && <Versus a={rest[0]} b={rest[1]} />}
     {section === 'rankings' && <Rankings />}
     {section === 'method' && <Method />}
   </main>;

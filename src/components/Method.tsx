@@ -145,10 +145,10 @@ export function Method() {
     <section className="limits" aria-labelledby="limits-title">
       <h2 id="limits-title">What this cannot tell you</h2>
       <dl>
-        <div><dt>Whether we are right</dt><dd>The scores are one careful reading by the people who made this site. They are not facts, and nobody voted on them. You are allowed to disagree.</dd></div>
+        <div><dt>Whether we are right</dt><dd>The scores are one careful reading by the people who made this site. They are not facts, and nobody voted on them. You are allowed to disagree. The tier names are our own pick too, but the scores can rule one out.</dd></div>
         <div><dt>Who they are off screen</dt><dd>We follow {TOTAL} decisions across {CHARACTERS.length} characters. If a scene is not on someone’s page, it did not count.</dd></div>
         <div><dt>One life from many versions</dt><dd>Most characters draw their place and identity from all their tellings. A path always follows one telling. In X-Men, changing the past creates a second history. Select a timeline to use only its choices everywhere on the site.</dd></div>
-        <div><dt>A clean answer every time</dt><dd>Sometimes leaving out a single scene is enough to change the label. When that happens too often, their page says it is a close call. Right now that is true of {CLOSE.length} people.
+        <div><dt>A clean answer every time</dt><dd>Sometimes leaving out a single scene is enough to change the label. When that happens too often, we call it close. Right now that is true of {CLOSE.length} people.
           <span className="close">{CLOSE.map(c => <a key={c.id} href={'#/' + c.id} style={face(c.id)}><img src={faceUrl(c.id)} alt={c.face} title={c.face} loading="lazy" /></a>)}</span></dd></div>
       </dl>
       <details>

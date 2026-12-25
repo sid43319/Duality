@@ -14,7 +14,7 @@ const EXTS = ['webp', 'jpg', 'png'];
 const has = (rel) => EXTS.some((e) => fs.existsSync(path.join(PUB, `${rel}.${e}`)));
 const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
+const server = await createServer({ server: { middlewareMode: true, hmr: false }, cacheDir: 'node_modules/.vite-check', optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
 const errors = [];
 const warns = [];
 try {

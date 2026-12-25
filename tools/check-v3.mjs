@@ -3,7 +3,7 @@ import { createServer } from 'vite';
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
-  optimizeDeps: { noDiscovery: true },
+  cacheDir: 'node_modules/.vite-check', optimizeDeps: { noDiscovery: true },
   appType: 'custom',
 });
 try {

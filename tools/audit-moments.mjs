@@ -3,7 +3,7 @@ import { createServer } from 'vite';
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
-  optimizeDeps: { noDiscovery: true }, appType: 'custom',
+  cacheDir: 'node_modules/.vite-check', optimizeDeps: { noDiscovery: true }, appType: 'custom',
 });
 try {
   const { CHARACTERS } = await server.ssrLoadModule('/src/data/characters.ts');

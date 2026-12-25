@@ -1,15 +1,16 @@
+// The checks keep their own cache, so they never rewrite the one a running dev server is using.
 // Every plain label must fit inside the scores. See src/data/roles.ts.
 import { createServer } from 'vite';
 
 const server = await createServer({
-  server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, appType: 'custom',
+  server: { middlewareMode: true, hmr: false }, cacheDir: 'node_modules/.vite-check', optimizeDeps: { noDiscovery: true }, appType: 'custom',
 });
 const errors = [];
 try {
   const { CHARACTERS } = await server.ssrLoadModule('/src/data/characters.ts');
-  const { HISTORIES } = await server.ssrLoadModule('/src/data/v3/histories.ts');
+  const { HISTORIES, kindred } = await server.ssrLoadModule('/src/data/v3/histories.ts');
   const { CAST } = await server.ssrLoadModule('/src/data/roles.ts');
-  const { DOSSIERS } = await server.ssrLoadModule('/src/data/dossiers.ts');
+  const { DOSSIERS, QUESTIONS } = await server.ssrLoadModule('/src/data/dossiers.ts');
   const { WEBS } = await server.ssrLoadModule('/src/data/webs.ts');
 
   /** x is harm, y is acting for others, light is every choice in order. All run 0 to 100. */
@@ -38,15 +39,31 @@ try {
 
   for (const [id, d] of Object.entries(DOSSIERS)) {
     const titles = new Set(HISTORIES[id].timeline.map(t => t.scene.title));
-    for (const t of [d.turning.scene, ...d.known.map(k => k.scene), ...d.would.map(w => w.scene)]) {
+    for (const t of [d.turning[0], ...d.known.map(k => k[2]), ...d.would.map(w => w[3])]) {
       if (t && !titles.has(t)) errors.push(`${id}: no scene called "${t}"`);
     }
     for (const [who] of d.like) if (!HISTORIES[who]) errors.push(`${id}: no character called ${who}`);
     const own = WEBS[CHARACTERS.find(c => c.id === id).universe].ties;
     for (const [who] of d.people) if (!own.some(t => [t.a, t.b].includes(id) && [t.a, t.b].includes(who))) errors.push(`${id}: no tie to ${who}`);
+    if (d.would.filter(([ask]) => ask in QUESTIONS).length < 1 || d.would.length < 4) errors.push(`${id}: too few answers`);
+    for (const [who] of d.like) if (!kindred(id, 8).includes(who) && id !== who) errors.push(`${id}: the scores do not put ${who} close`);
+    for (const [t] of [[d.who, 60], [d.defence, 45], [d.charge, 45]].filter(([t, max]) => t.split(' ').length > max)) errors.push(`${id}: too long: ${t.slice(0, 40)}`);
     if (JSON.stringify(d).includes('—')) errors.push(`${id}: em dash in the page copy`);
   }
-  console.log(`${CAST.length} labels, ${Object.keys(DOSSIERS).length} new page(s), ${errors.length} errors`);
+  const { more } = await server.ssrLoadModule('/src/data/dossiers/more.ts');
+  for (const [q, rows] of Object.entries(more)) for (const [id, , , t] of rows) {
+    if (!HISTORIES[id].timeline.some(s => s.scene.title === t)) errors.push(`${id}, ${q}: no scene called "${t}"`);
+    if (DOSSIERS[id].would.some(([ask]) => ask === q)) errors.push(`${id}, ${q}: answered twice`);
+  }
+  for (const c of CHARACTERS) if (!DOSSIERS[c.id]) errors.push(`${c.id}: no page`);
+  // The other X-Men timeline changes the scenes, so its answers are checked against its own.
+  const { profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
+  const { xmenRevised } = await server.ssrLoadModule('/src/data/dossiers/smallvilleXmen.ts');
+  for (const [id, d] of Object.entries(xmenRevised)) {
+    const titles = profileV3(CHARACTERS.find(c => c.id === id), 'revised').timeline.map(t => t.scene.title);
+    for (const t of [d.turning[0], ...d.known.map(k => k[2]), ...d.would.map(w => w[3])]) if (t && !titles.includes(t)) errors.push(`${id}, revised: no scene called "${t}"`);
+  }
+  console.log(`${CAST.length} labels, ${Object.keys(DOSSIERS).length} pages, ${errors.length} errors`);
   for (const e of errors) console.log('  error ', e);
 } finally { await server.close(); }
 process.exit(errors.length ? 1 : 0);

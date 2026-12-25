@@ -1,5 +1,5 @@
 import { createServer } from 'vite';
-const s = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
+const s = await createServer({ server: { middlewareMode: true, hmr: false }, cacheDir: 'node_modules/.vite-check', optimizeDeps: { noDiscovery: true }, appType: 'custom', logLevel: 'error' });
 const { CHARACTERS } = await s.ssrLoadModule('/src/data/characters.ts');
 const { profile } = await s.ssrLoadModule('/src/model.ts');
 const ids = process.argv.slice(2);
