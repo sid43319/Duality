@@ -161,7 +161,7 @@ export function Yours({ code }: { code?: string }) {
 
   const fights = compare(mine, OURS).apart.length;
   const argued = <button onClick={() => document.getElementById(friend ? 'friend-title' : 'argue-title')?.scrollIntoView()}>
-    {friend ? 'Compare with your friend' : fights ? `We disagree on ${fights}` : 'We agree so far'} ↓</button>;
+    {friend ? 'Compare' : fights ? `We disagree on ${fights}` : 'We agree so far'} ↓</button>;
 
   return <>
     <section className="tiers yours" aria-labelledby="yours-title">
