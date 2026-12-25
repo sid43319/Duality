@@ -146,7 +146,7 @@ export const stakes: Scenario[] = [
     ],
   },
   {
-    id: 'selina', moment: "The trap",
+    id: 'selina', moment: "The trap", art: [2, 2],
     you: "Dangerous men want you dead. They will leave you alone if you bring them the masked man who is after their leader. He trusts you, and he has just asked you to take him there.",
     canon: { text: "Lead him into the trap.", cost: "You are safe for now. You have to stand there and watch." },
     alts: [

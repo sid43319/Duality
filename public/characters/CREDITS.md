@@ -83,6 +83,26 @@ These images are screenshots and stills from the community wikis named below (im
 | aang-4.webp | Aang and his friends at the Western Air Temple | nickelodeon.fandom.com | S03E12_-_The_Western_Air_Temple_-_Team_Avatar_02.png |
 | aang-5.webp | Aang takes away Ozai's bending, Sozin's Comet | nickelodeon.fandom.com | S03E21_Sozin's_Comet_Part_4_Avatar_Aang-163536.png |
 
+#### ahsoka
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| ahsoka-1.webp | Anakin talks to Ahsoka during the Battle of Ryloth | starwars.fandom.com | AnakinAhsoka-StormOverRyloth.png |
+| ahsoka-2.webp | Ahsoka walks away from Anakin and the Jedi Order | starwars.fandom.com | AhsokaLeavesTheOrder.jpg |
+| ahsoka-3.webp | Ahsoka fights Maul on Mandalore | starwars.fandom.com | AhsokaVsMaul-TPA.png |
+| ahsoka-4.webp | Ahsoka surrounded by clones during Order 66 | starwars.fandom.com | Order66Ahsoka-Shattered.png |
+| ahsoka-5.webp | Ahsoka and Rex in the medical bay | starwars.fandom.com | TanoAndRexMedBay.png |
+| ahsoka-6.webp | Ahsoka fights Darth Vader on Malachor | starwars.fandom.com | DuelOnMalachor-DV.png |
+| ahsoka-7.webp | Ahsoka on Corvus, The Mandalorian Chapter 13 | starwars.fandom.com | AhsokaCorvus-TMCh13.png |
+
+#### alfred
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| alfred-1.webp | Alfred with young Bruce at the funeral | batman.fandom.com | Batman-begins-20050526092909046.jpg |
+| alfred-4.webp | Alfred with Rachel’s letter | batman.fandom.com | TDKAlfredreadingRachelsLetter.jpg |
+| alfred-5.webp | Alfred and Bruce at Wayne Manor | batman.fandom.com | TDKR-Wayne_Pennyworth.jpg |
+
 #### anakin
 
 | File | What it shows | Source wiki | Original |
@@ -206,6 +226,18 @@ These images are screenshots and stills from the community wikis named below (im
 | eddie-4.webp | Eddie Brock bonded with the symbiote | marvelanimated.fandom.com | Symbiote_Leaves_Eddie_SSM.jpg |
 | eddie-5.webp | Venom threatening Spider-Man | marvelanimated.fandom.com | Venom_Threatens_Loved_One_SSM.jpg |
 | eddie-6.webp | Venom with the gene cleanser. | spiderman.fandom.com | Venom_with_the_gene_cleanser..jpg |
+
+#### elektra
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| elektra-1.webp | Elektra stands over Sweeney | marvelcinematicuniverse.fandom.com | ElektraCapturesSweeney.jpg |
+| elektra-2.webp | Elektra after killing the attacker | marvelcinematicuniverse.fandom.com | Elektra-BloodyWhiteShirt-S2E8.jpg |
+| elektra-3.webp | Elektra confronts Stick and Daredevil | marvelcinematicuniverse.fandom.com | ElektraConfrontingStickDD.jpg |
+| elektra-4.webp | Elektra with Daredevil and Stick | marvelcinematicuniverse.fandom.com | Daredevil_Elektra_Black_Sky.JPG |
+| elektra-5.webp | Elektra dying | marvelcinematicuniverse.fandom.com | Elektra-Dying.jpg |
+| elektra-6.webp | Elektra about to kill Stick | marvelcinematicuniverse.fandom.com | ElektraPreparesToKillStick.png |
+| elektra-7.webp | Elektra kills Alexandra | marvelcinematicuniverse.fandom.com | Elektra_kills_Alexandra_Reid.jpg |
 
 #### euphemia
 
@@ -586,6 +618,15 @@ These images are screenshots and stills from the community wikis named below (im
 | ron-5.webp | Ron, arm in a sling, wearing the locket during the Horcrux hunt (film) | harrypotter.fandom.com | Ron_-_horcrux.JPG |
 | ron-6.webp | Pool in the Forest of Dean (book art) | harrypotter.fandom.com | B7C19M1_Pool_in_the_Forest_of_Dean.jpeg |
 
+#### selina
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| selina-1.webp | Selina dances with Bruce, wearing the pearls | dc.fandom.com | Bruce_Wayne_Dark_Knight_Trilogy_008.jpg |
+| selina-2.webp | Selina playing the victim in the bar | batman.fandom.com | SelinaKyle_1280-TDKR.jpg |
+| selina-5.webp | Selina and Batman in Gotham | batman.fandom.com | Batman_Catwoman-TDKR.jpg |
+| selina-6.webp | Selina on the Batpod | batman.fandom.com | TDKR-bat-pod_cat.jpg |
+
 #### shirley
 
 | File | What it shows | Source wiki | Original |
@@ -617,6 +658,17 @@ These images are screenshots and stills from the community wikis named below (im
 | suzaku-4.webp | Geass sigil on the ground at Kamine Island (Island of the Gods episode); Suzaku/Lelouch confrontation arc | codegeass.fandom.com | Island_of_the_Gods_-_episode.png |
 | suzaku-5.webp | F.L.E.I.J.A. detonation over the city | codegeass.fandom.com | FLIEJA_Detonation.jpg |
 | suzaku-6.webp | Suzaku in the Zero costume with sword, Zero Requiem | codegeass.fandom.com | Zero_(Suzaku)_Sword.png |
+
+#### toph
+
+| File | What it shows | Source wiki | Original |
+|---|---|---|---|
+| toph-1.webp | Toph in front of her parents | nickelodeon.fandom.com | S02E06_-_The_Blind_Bandit-102920.jpeg |
+| toph-2.webp | Toph and Iroh share tea | avatar.fandom.com | Toph_and_Iroh.png |
+| toph-4.webp | Toph bends her way out of the metal box | avatar.fandom.com | Toph_metalbending.png |
+| toph-5.webp | Toph playing a shell game in the Fire Nation | avatar.fandom.com | Toph_scamming.png |
+| toph-6.webp | Toph with burned feet, held up by her friends | nickelodeon.fandom.com | S03E12_-_The_Western_Air_Temple_-_Team_Avatar_02.png |
+| toph-7.webp | Toph in metal armour on the airship | avatar.fandom.com | Toph_in_metal_armor.png |
 
 #### voldemort
 
@@ -689,12 +741,18 @@ These images are screenshots and stills from the community wikis named below (im
 
 | File | What it shows | Source wiki | Original |
 |---|---|---|---|
+| ahsoka-mask.webp | Ahsoka (mask) | starwars.fandom.com | Ahsoka_Tano_Rebels_Profile.png |
+| ahsoka.webp | Ahsoka (face) | starwars.fandom.com | Ahsoka-TCW.png |
+| alfred-mask.webp | Alfred (mask) | dcmovies.fandom.com | Alfred_Pennyworth_TDKR.jpg |
+| alfred.webp | Alfred (face) | dc.fandom.com | Alfred_Pennyworth_(Dark_Knight_Trilogy)_001.png |
 | chloe-mask.webp | Chloe Sullivan (mask) | smallville.fandom.com | 1021Smallville1170.jpg |
 | chloe.webp | Chloe Sullivan (face) | smallville.fandom.com | Crush631.jpg |
 | clark-mask.webp | Clark Kent (mask) | smallville.fandom.com | Exile5.jpg |
 | clark.webp | Clark Kent (face) | smallville.fandom.com | Red_123.jpg |
 | draco-mask.webp | Draco Malfoy in black, Half-Blood Prince | harrypotter.fandom.com | Emotional_DracoPointingWand_Promo.jpg |
 | draco.webp | Draco Malfoy in school robes, Half-Blood Prince | harrypotter.fandom.com | Draco_Malfoy_(HBP_promo).jpg |
+| elektra-mask.webp | Elektra (mask) | marvelcinematicuniverse.fandom.com | Elektra_Infobox.png |
+| elektra.webp | Elektra (face) | marvelcinematicuniverse.fandom.com | Elektra-BloodyFace-TakingOverTheHand.png |
 | euphemia-mask.webp | Euphemia on Kamine Island, Stage 19 | codegeass.fandom.com | Code_Geass_Screenshot_0254.jpg |
 | euphemia.webp | Euphemia as Sub-Viceroy | codegeass.fandom.com | Euphemia_li_Britannia.jpg |
 | grievous-mask.webp | Grievous before the machine body, Age of Republic: General Grievous 1 | starwars.fandom.com | GrievousBeforeCyborg-AORGrievous1.png |
@@ -729,8 +787,12 @@ These images are screenshots and stills from the community wikis named below (im
 | obiwan.webp | Obi-Wan Kenobi at the Jedi beacon, Revenge of the Sith | starwars.fandom.com | JediBeacon-ROTS.png |
 | ron-mask.webp | Ron promo, background darkened | harrypotter.fandom.com | Ron-Weasley-harry-potter-and-the-deathly-hallows-movies-17179892-1919-2560.jpg |
 | ron.webp | Ron portrait | harrypotter.fandom.com | OOTP promo front Ron cropped.jpg |
+| selina-mask.webp | Selina (mask) | dc.fandom.com | Anne_Hathaway_Catwoman_Selina_Kyle_6.jpg |
+| selina.webp | Selina (face) | christophernolan.fandom.com | Selina_Kyle.jpg |
 | shirley-mask.webp | Shirley pointing Zero's gun at the unconscious Zero (Season 1, Ep. 13) | codegeass.fandom.com | Character_-_Shirley_Fenette_(D).jpg |
 | shirley.webp | Shirley Fenette in her Ashford Academy uniform (portrait) | codegeass.fandom.com | Shirleyfenette.png |
+| toph-mask.webp | Toph (mask) | nickelodeon.fandom.com | S02E06_-_The_Blind_Bandit-102929.jpeg |
+| toph.webp | Toph (face) | nickelodeon.fandom.com | Toph_profile.png |
 | voldemort-mask.webp | Tom Riddle at school, Half-Blood Prince | harrypotter.fandom.com | Frank_Dillane_as_Teenage_Tom_Marvolo_Riddle.jpg |
 | voldemort.webp | Lord Voldemort, Deathly Hallows | harrypotter.fandom.com | Lord_Voldemort_MP.png |
 | wolverine-mask.webp | Logan in his lumberjack years, X-Men Origins: Wolverine | xmenmovies.fandom.com | X-Men-Origins-Wolverine-hugh-jackman-as-wolverine-19555786-2000-866.jpg |

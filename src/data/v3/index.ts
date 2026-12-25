@@ -21,9 +21,10 @@ export const migrated: Record<Character['universe'], Scores> = {
   bat: batman, spider: spiderMan, sv: smallville, cote: classroom,
 };
 
-/** Scenes whose numbered picture shows something else, or that have none. No picture is better than a wrong one. */
+/** Scenes whose numbered picture shows something else, or that have none. No picture is better than a wrong one. A title two people share needs the id in front. */
 const WRONG_STILL = new Set(['The graveside', 'The hotel', 'The prison rig', 'Facing Yon Rha',
-  'Moira’s memories', 'Giving memories back', 'Turning on Apocalypse']);
+  'Moira’s memories', 'Giving memories back', 'Turning on Apocalypse',
+  'The library', 'selina/The trap', 'The apple', 'The fire', 'Burning the forest', 'The café']);
 
 export type XTimeline = 'original' | 'revised';
 export function profileV3(character: Character, branch: XTimeline = 'original') {
@@ -32,7 +33,7 @@ export function profileV3(character: Character, branch: XTimeline = 'original') 
   const rows = scores[id];
   if (!rows) throw new Error('Missing v3 scores for ' + id);
   const scenes = character.moments.map((m, i) => ({
-    ...m, still: WRONG_STILL.has(m.title) ? undefined : i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
+    ...m, still: WRONG_STILL.has(m.title) || WRONG_STILL.has(`${id}/${m.title}`) ? undefined : i + 1, source: universe === 'hp' ? bookSources[m.title] ?? m.source : m.source,
   }));
   const history = selectScenes(id, scenes);
   // Place flashbacks at the time of the decision, retaining their display stills.
