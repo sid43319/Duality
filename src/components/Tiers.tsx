@@ -15,7 +15,7 @@ export function Tiers() {
       {/* A glance at whoever is under the pointer. Their link already says the same to screen readers. */}
       <p className="tiers-say" aria-hidden="true">
         {who ? <><b>{who.face}</b> <i data-role={ROLE_OF[over]}>{ROLES[ROLE_OF[over]].one}</i><span>{HOOK[over]}</span></>
-          : <span>50 characters, judged by what they actually did. Pick a face to see why.</span>}
+          : <span>{CAST.length} characters, judged by what they actually did. Pick a face to see why.</span>}
       </p>
       <a className="tiers-yours" href="#yours">Disagree? Make your own →</a>
     </div>

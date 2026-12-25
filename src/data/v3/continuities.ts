@@ -67,6 +67,22 @@ const groups: Record<string, Record<string, string[]>> = {
     "John Doe": ["Telltale"],
     "The Bat": ["Nolan"],
   },
+  selina: {
+    "The pearls": ["Nolan"],
+    "The bar": ["Nolan"],
+    "The trap": ["Nolan"],
+    "The apple": ["Nolan"],
+    "The tunnel": ["Nolan"],
+    "Coming back": ["Nolan"],
+  },
+  alfred: {
+    "The funeral": ["Nolan"],
+    "The fire": ["Nolan"],
+    "Burning the forest": ["Nolan"],
+    "Rachel’s letter": ["Nolan"],
+    "Walking out": ["Nolan"],
+    "The café": ["Nolan"],
+  },
   harvey: {
     "Big Bad Harv": ["DCAU"],
     "The campaign": ["Telltale"],

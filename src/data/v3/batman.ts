@@ -35,4 +35,20 @@ export const batman: Scores = {
     ['The hospital',  [3,0,3,0,4, 4,0,4,1,4], 'Terror and destruction without assuming a death toll.'],
     ['The ferries',   [2,0,4,0,4, 4,0,4,0,4], 'Coercion even though the passengers refuse.'],
   ],
+  selina: [
+    ['The pearls', [2,0,4,0,0, 4,0,3,0,2], 'Robs an injured man for a payment and keeps a family keepsake for herself. The harm is personal, not lasting.'],
+    ['The bar', [2,1,4,0,0, 4,3,4,1,1], 'Protects herself from buyers who mean to kill her. Setting up a police raid still puts others in the line of fire.'],
+    ['The trap', [4,0,4,0,0, 4,1,4,0,4], 'Trades another person’s life for her own safety. The threat to her is real, but she takes no safer way out and gives no warning.'],
+    ['The apple', [1,3,0,3,0, 4,3,4,1,0], 'Protects a child from two men with nothing to gain. The risk to her is small.'],
+    ['The tunnel', [0,3,3,2,0, 4,2,4,2,0], 'Agrees to open a way out for trapped people and is paid with a clean record. She still wants to leave the rest of the city.'],
+    ['Coming back', [4,4,1,4,0, 4,4,4,4,0], 'Gives up a safe escape to stop an imminent killing. Lethal defence of another is grave harm but not murder.'],
+  ],
+  alfred: [
+    ['The funeral', [0,4,0,4,0, 4,0,4,3,0], 'Takes on raising a grieving child who is not his own. Affection alone does not imply selfishness.'],
+    ['The fire', [1,4,0,4,0, 4,4,4,4,0], 'Strikes a guard to reach a trapped man in a burning house. No safer way in is shown.'],
+    ['Burning the forest', [3,1,1,2,0, 4,1,3,0,2], 'A group decision told years later. The aim was to stop a thief. Who else was harmed is never said, so harm is a cautious reading.'],
+    ['Rachel’s letter', [2,1,0,4,0, 4,0,4,0,3], 'Hides something Bruce had a right to know in order to spare him. The lie shapes the next eight years.'],
+    ['Walking out', [2,1,0,4,0, 4,1,4,3,0], 'Hurts Bruce with the truth and gives up his own place beside him, trying to keep him alive.'],
+    ['The café', [0,2,0,4,0, 4,0,4,1,0], 'Leaves Bruce his privacy instead of claiming a reunion.'],
+  ],
 };

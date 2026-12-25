@@ -81,4 +81,13 @@ export const starWars: Scores = {
     ['Retreat from Sidious', [0,1,3,2,0, 4,3,3,2,0], 'Survival preserves a chance to help later.'],
     ['The reluctant teacher', [0,2,0,4,0, 4,0,4,1,0], 'Warns Luke and respects his choice.'],
   ],
+  ahsoka: [
+    ['Blue Squadron', [4,0,2,2,0, 4,1,2,1,1], 'Overconfidence costs most of her pilots their lives. She believes the attack can still work.'],
+    ['Leaving the Order', [1,1,2,2,0, 4,0,4,3,0], 'Gives up her home and her future to stay true to herself. It hurts Anakin, but wrongs nobody.'],
+    ['Maul’s offer', [1,2,1,3,0, 4,2,2,3,0], 'Fights a dangerous enemy rather than join him. Later events do not make her refusal selfish.'],
+    ['Freeing Maul', [4,1,3,2,0, 4,3,4,1,3], 'Uses a killer as a distraction while under attack. The clones he kills are not acting freely.'],
+    ['Saving Rex', [1,4,1,4,0, 4,3,4,4,1], 'Stays in danger to free a friend from control. He could not agree beforehand.'],
+    ['Malachor', [2,4,0,4,0, 4,3,4,4,0], 'Holds Vader back while her friends escape and accepts she may die there.'],
+    ['Grogu', [1,1,1,3,0, 4,0,3,0,0], 'Turns down a child who needs a teacher, out of concern for him, and offers another path.'],
+  ],
 };

@@ -31,4 +31,13 @@ export const daredevil: Scores = {
     ['The deal', [0,2,4,1,0, 4,0,3,1,0], 'Trades useful information for personal freedom. Scores the exchange alone.'],
     ['The task force', [3,0,4,1,1, 4,0,3,0,3], 'Uses public authority against perceived threats to his power. Public safety is a possible secondary motive.'],
   ],
+  elektra: [
+    ['Sweeney', [3,0,3,1,3, 4,0,4,0,3], 'Sets up a helpless man to be killed and enjoys the beating. She was also recruiting Matt for Stick.'],
+    ['The boy assassin', [4,1,3,1,3, 4,1,4,0,4], 'The attack was real. Killing a boy was not the only way to stop it. She says she enjoyed it.'],
+    ['Hunting Stick', [3,0,3,0,3, 4,1,4,1,3], 'He did try to have her killed. She goes looking for him rather than defending herself.'],
+    ['Black Sky', [3,3,1,3,0, 4,3,4,3,1], 'Gives up power she is tempted by. Members of the Hand die in the escape.'],
+    ['The rooftop', [0,4,0,4,0, 4,4,4,4,0], 'Takes a fatal blow meant for Matt.'],
+    ['Killing Stick', [4,1,2,1,1, 2,0,4,0,4], 'Resurrected without her memories and retrained by the Hand, so agency is reduced. Danny is saved only to be used.'],
+    ['Alexandra', [4,1,4,1,2, 4,0,4,2,4], 'Her memory is returning and the choice is hers. It spares Matt for now, but she takes control rather than leaving.'],
+  ],
 };

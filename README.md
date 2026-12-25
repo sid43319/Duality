@@ -1,10 +1,10 @@
 # Duality
 
-A moral map of fiction's split souls. Duality follows the defining choices of 50 heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville, Classroom of the Elite and X-Men, then works out who each of them is from those choices. Every character has a self they show and a self they hide.
+A moral map of fiction's split souls. Duality follows the defining choices of 55 heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville, Classroom of the Elite and X-Men, then works out who each of them is from those choices. Every character has a self they show and a self they hide.
 
 ## The experience
 
-- **Tier list** (`#/`): all 50 characters from pure good to monster. Below it, five of them on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
+- **Tier list** (`#/`): all 55 characters from pure good to monster. Below it, five of them on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
 - **Map** (`#map`): the whole cast. Left to right is how much harm their choices do. Bottom to top is whether they act for themselves or for others.
 - **Make yours** (`#yours`): sort everyone yourself, see where you and the site disagree, and share it as a link or a picture. A friend who opens the link can make their own and compare. Lists stay in the browser and in the link; nothing is sent anywhere.
 - **What if?** (`#whatif/<id>`): change one big choice and see where the story goes. The new scenes are our guesses, rated on the same rubric as the real ones, and always marked as guesses.
@@ -14,7 +14,7 @@ A moral map of fiction's split souls. Duality follows the defining choices of 50
 - **Versus** (`#versus/<a>/<b>`): any two characters side by side.
 - **Rankings** (`#rankings`): six questions asked about everyone, each answered with the decision that put the top three there.
 - **Model** (`#method`): how we judge, explained with one choice.
-- **The test** (`#/quiz`): 15 scenes drawn from 50, from small choices to lives at stake. You get a tier and the character closest to you.
+- **The test** (`#/quiz`): 15 scenes drawn from 55, from small choices to lives at stake. You get a tier and the character closest to you.
 
 ## How the model works
 

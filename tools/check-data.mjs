@@ -103,7 +103,7 @@ try {
     const key = 'quiz: ' + s.id + ' / ' + s.moment;
     if (!step) { errors.push(key + ' missing from v3'); continue; }
     for (const n of s.art ?? [step.scene.still]) {
-      if (!n || !has('moments/' + s.id + '-' + n)) errors.push(key + ' missing image ' + n);
+      if (!n || !has('moments/' + s.id + '-' + n)) (signature[s.id]?.pending ? warns : errors).push(key + ' missing image ' + n);
     }
     if (new Set([s.canon, ...s.alts].map(o => o.text.trim())).size !== 3) errors.push(key + ' needs three distinct answers');
     const alternatives = s.alts.map(o => decision(o.ratings, step.scene.impact));

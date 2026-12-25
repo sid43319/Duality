@@ -44,4 +44,13 @@ export const avatar: Scores = {
     ['The coronation', [0,0,0,0,0, 0,0,0,0,0], 'Distress and a shattered mirror offer no clear voluntary moral choice.'],
     ['The final Agni Kai', [3,0,4,0,3, 3,0,4,0,4], 'Targets a bystander to exploit Zuko’s concern.'],
   ],
+  toph: [
+    ['Running away', [1,3,3,2,0, 4,0,3,3,1], 'Wants her own life and also gives the Avatar a teacher. The lie leaves her friends unaware of the risk.'],
+    ['Her own weight', [1,2,3,2,0, 4,0,2,1,0], 'Leaves tired friends while they are being chased, then returns to the fight by choice.'],
+    ['The library', [2,4,0,4,0, 4,4,4,1,0], 'Saves her friends at Appa’s expense. The thieves cause that harm, and she could not stop both.'],
+    ['The metal box', [1,0,4,0,1, 4,3,4,0,2], 'Frees herself from captors. Shutting them inside goes a little further than escaping.'],
+    ['Easy money', [2,1,4,1,0, 4,0,3,0,2], 'Feeding the group soon gives way to enjoying the thrill. Not everyone she tricks is a cheat.'],
+    ['Zuko’s camp', [0,3,1,3,0, 4,0,3,2,0], 'Visits a former enemy alone and stays fair to him after being hurt.'],
+    ['The airships', [3,4,0,4,0, 4,4,4,4,1], 'Risks her life to stop mass destruction. The crews are harmed in the process.'],
+  ],
 };

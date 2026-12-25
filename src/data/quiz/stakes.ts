@@ -136,4 +136,22 @@ export const stakes: Scenario[] = [
       { text: "Keep the powers for now, to hold the peace.", cost: "It is quiet. You are the only one who decides when “for now” ends.", ratings: [3,2,2,3,0, 4,0,4,0,3] },
     ],
   },
+  {
+    id: 'ahsoka', moment: "Freeing Maul",
+    you: "Soldiers you fought beside have been forced to turn on you. You are trapped on their ship. In one cell is a killer they would have to stop and deal with.",
+    canon: { text: "Let him out, and slip past in the chaos.", cost: "It works. He kills soldiers who had no choice about hunting you." },
+    alts: [
+      { text: "Leave him locked up, and sneak past alone.", cost: "Nobody dies because of you. You may not make it.", ratings: [0,2,1,4,0, 4,3,4,4,0] },
+      { text: "Seal them in and empty out the air.", cost: "You are safe at once. Some of them were your friends.", ratings: [4,0,4,0,0, 4,2,4,0,4] },
+    ],
+  },
+  {
+    id: 'selina', moment: "The trap",
+    you: "Dangerous men want you dead. They will leave you alone if you bring them the masked man who is after their leader. He trusts you, and he has just asked you to take him there.",
+    canon: { text: "Lead him into the trap.", cost: "You are safe for now. You have to stand there and watch." },
+    alts: [
+      { text: "Tell him it is a trap.", cost: "He knows what is waiting. They will come for you next.", ratings: [0,3,0,3,0, 4,0,4,3,0] },
+      { text: "Take your chances and leave the city tonight.", cost: "You may not get far. He goes looking for them without you.", ratings: [0,0,3,1,0, 4,0,4,1,0] },
+    ],
+  },
 ];

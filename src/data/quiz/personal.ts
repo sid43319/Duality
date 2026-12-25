@@ -154,4 +154,22 @@ export const personal: Scenario[] = [
       { text: "Cut him out of the business.", cost: "He loses a lot of money. Nobody dies over a dinner.", ratings: [1,0,3,0,1, 4,0,4,0,0] },
     ],
   },
+  {
+    id: 'alfred', moment: "Rachel’s letter",
+    you: "The boy you raised has just lost the woman he loves. He thinks she was going to wait for him. You are holding her last letter, and it says she had chosen someone else.",
+    canon: { text: "Burn it, and say nothing.", cost: "He keeps his happy memory. It is not true, and only you know." },
+    alts: [
+      { text: "Give it to him tonight.", cost: "It breaks him all over again. At least it is the truth.", ratings: [2,2,0,3,0, 4,1,4,1,0] },
+      { text: "Give it to him, so he will finally quit.", cost: "He might stop risking his life. You used her last words to push him.", ratings: [2,1,2,2,0, 4,0,4,0,2] },
+    ],
+  },
+  {
+    id: 'elektra', moment: "The boy assassin",
+    you: "An assassin breaks in to kill you and the man you love. Under the mask he is only a boy, and he is not going to stop.",
+    canon: { text: "Kill him.", cost: "He will never come after you again. The man you love saw your face." },
+    alts: [
+      { text: "Knock him out and tie him up.", cost: "He lives. The people who sent him know where you are.", ratings: [1,3,1,3,0, 4,3,4,2,1] },
+      { text: "Let him run.", cost: "You did not hurt a child. He may be back with others.", ratings: [0,2,0,3,0, 4,2,3,2,0] },
+    ],
+  },
 ];

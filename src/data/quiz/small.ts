@@ -163,4 +163,13 @@ export const small: Scenario[] = [
       { text: 'Leave her alone and keep her past private.', cost: 'Her secret stays safe. She has no idea you could help.', ratings: [0,0,1,1,0, 4,0,3,0,0] },
     ],
   },
+  {
+    id: 'toph', moment: "Easy money",
+    you: "Your friends are short of money. You can feel every trick a street gambler plays, so you have been cheating the cheats. Now you have enough to eat, and you are having a wonderful time.",
+    canon: { text: "Keep going. It is the best fun in weeks.", cost: "You are rich. Soon there is a poster with your face on it." },
+    alts: [
+      { text: "Stop now that everyone can eat.", cost: "Nobody comes looking for you. It is a much duller week.", ratings: [0,2,1,3,0, 4,0,3,1,0] },
+      { text: "Give back what you do not need.", cost: "The cheats get some of it too. You sleep fine.", ratings: [0,2,0,3,0, 4,0,3,2,0] },
+    ],
+  },
 ];

@@ -1,0 +1,35 @@
+import type { Character } from '../../types';
+import { m } from '../build';
+
+export const alfred: Character = {
+  id: 'alfred', face: 'Alfred Pennyworth', mask: 'The keeper of the secret', universe: 'bat',
+  intro: 'Alfred is the Wayne family butler. When Bruce’s parents are murdered he raises the boy himself, then spends years patching him up and keeping his secret.',
+  question: 'Is it love to hide the truth from someone it would break?',
+  wound: 'He promised to look after an orphan, then had to watch him go looking for a fight every night.',
+  moments: [
+    m('The funeral', 'Batman Begins', 'face', [0, 100, 60, 50, 5], [2, 2, 2],
+      'Bruce’s parents have just been murdered. The boy tells Alfred it was his own fault.',
+      'Alfred tells him it was nothing he did, and raises him.',
+      'What do you owe a child who is not yours?'),
+    m('The fire', 'Batman Begins', 'face', [20, 100, 95, 75, 4], [2, 2, 2],
+      'Ra’s al Ghul’s men set Wayne Manor on fire. Bruce is pinned under a burning beam.',
+      'Alfred knocks out a guard, gets Bruce out and tells him he will never give up on him.',
+      'How long do you keep believing in someone?'),
+    m('Burning the forest', 'Told in The Dark Knight', 'mask', [75, 45, 40, 15, 3], [-1, 0, -1],
+      'Years ago in Burma, Alfred and his friends hunted a bandit who stole jewels just for fun. They could not find him.',
+      'They burned the forest down to catch him.',
+      'How much can you destroy to stop one man?'),
+    m('Rachel’s letter', 'The Dark Knight', 'mask', [55, 95, 60, 25, 5], [0, -2, -1],
+      'Rachel is dead. Her letter says she had chosen Harvey, but Bruce believes she was going to wait for him.',
+      'Alfred burns the letter and never says a word.',
+      'Is a kind lie still a lie?'),
+    m('Walking out', 'The Dark Knight Rises', 'face', [45, 95, 75, 95, 5], [0, 1, 2],
+      'Bruce is worn out and set on facing Bane. Alfred has already buried enough of his family.',
+      'He confesses that he burned the letter, then leaves, hoping it will make Bruce stop.',
+      'Can leaving someone be the last way to help them?'),
+    m('The café', 'The Dark Knight Rises', 'face', [0, 95, 10, 30, 3], [2, 1, 2],
+      'Alfred thinks Bruce is dead. Then he sees him with Selina at a café in Florence.',
+      'He smiles, nods, and leaves him to his new life.',
+      'Could you walk away from someone you had mourned?'),
+  ],
+};

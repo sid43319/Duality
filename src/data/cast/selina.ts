@@ -1,0 +1,35 @@
+import type { Character } from '../../types';
+import { m } from '../build';
+
+export const selina: Character = {
+  id: 'selina', face: 'Selina Kyle', mask: 'Catwoman', universe: 'bat',
+  intro: 'Selina is a cat burglar who steals from the rich and wants her criminal record erased. She hands Batman to his enemy to stay alive, then has to decide whether to go back for him.',
+  question: 'Can you start again before you make up for what you did?',
+  wound: 'Every job is on record, and nobody will let her be anything but a thief.',
+  moments: [
+    m('The pearls', 'The Dark Knight Rises (2012)', 'mask', [35, 10, 20, 15, 3], [-1, -1, -1],
+      'Selina poses as a maid at Wayne Manor. A buyer has sent her for Bruce Wayne’s fingerprints.',
+      'She opens his safe, takes his dead mother’s pearls as well, and knocks his cane away when he objects.',
+      'Does robbing the rich need any excuse?'),
+    m('The bar', 'The Dark Knight Rises (2012)', 'mask', [45, 15, 85, 20, 3], [0, -1, 0],
+      'She delivers the prints in return for a program that erases criminal records. The buyers plan to kill her instead.',
+      'She has already led the police there with a missing congressman’s phone. She plays a scared victim and slips out.',
+      'Is it a dirty trick if they meant to kill you?'),
+    m('The trap', 'The Dark Knight Rises (2012)', 'mask', [90, 5, 70, 10, 5], [-2, -2, -2],
+      'Batman trusts Selina to take him to Bane. Bane’s men want her dead, and she needs to buy them off.',
+      'She leads Batman into a locked tunnel and watches Bane break him.',
+      'Is your own life worth handing over someone else’s?'),
+    m('The apple', 'The Dark Knight Rises (2012)', 'face', [20, 90, 40, 20, 2], [1, 1, 1],
+      'Bane has cut Gotham off and opened its prison. Two men catch a boy who stole an apple.',
+      'She beats them and lets the boy get away, with some advice about who to steal from.',
+      'Does a small kindness count after a terrible betrayal?'),
+    m('The tunnel', 'The Dark Knight Rises (2012)', 'mask', [15, 60, 70, 40, 4], [1, 0, 0],
+      'Batman forgives her and hands her the clean slate. He asks her to blast open a blocked tunnel so people can escape.',
+      'She agrees, but urges him to abandon the city and leave with her.',
+      'When have you given a place enough?'),
+    m('Coming back', 'The Dark Knight Rises (2012)', 'face', [50, 95, 95, 90, 5], [2, 2, 2],
+      'The way out of a doomed city is open. Behind her, Bane is about to kill Batman.',
+      'She turns the bike around, rides back in and shoots Bane dead.',
+      'What turns a thief around with the road open?'),
+  ],
+};

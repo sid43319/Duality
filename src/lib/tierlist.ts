@@ -8,7 +8,9 @@ export const ORDER = ['anakin', 'joker', 'harry', 'zuko', 'wolverine', 'snape', 
   'hermione', 'magneto', 'aang', 'draco', 'luke', 'azula', 'matt', 'voldemort', 'obiwan', 'ayanokoji',
   'dumbledore', 'harvey', 'katara', 'fisk', 'ron', 'mystique', 'iroh', 'frank', 'yoda', 'norman',
   'clark', 'maul', 'gwen', 'suzaku', 'xavier', 'lex', 'mace', 'kushida', 'eddie', 'euphemia',
-  'dooku', 'chloe', 'horikita', 'grievous', 'kallen', 'lana', 'jonathan', 'kei', 'shirley', 'ichinose'];
+  'dooku', 'chloe', 'horikita', 'grievous', 'kallen', 'lana', 'jonathan', 'kei', 'shirley', 'ichinose',
+  // Added later. Always at the end, so links people already shared keep working.
+  'ahsoka', 'toph', 'selina', 'alfred', 'elektra'];
 
 /** Lightest row first, the same as everywhere else. */
 export const ROWS = Object.keys(ROLES) as Role[];

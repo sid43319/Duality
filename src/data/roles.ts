@@ -39,10 +39,14 @@ export const CAST: [id: string, role: Role, hook: string][] = [
   ['xavier', 'hero', 'A teacher who shelters mutants and sometimes edits their minds.'],
   ['ichinose', 'hero', 'A class leader so kind that people use it against her.'],
   ['horikita', 'hero', 'A cold loner who learns to lead by trusting people.'],
+  ['ahsoka', 'hero', 'The apprentice who left the Jedi and never stopped acting like one.'],
+  ['toph', 'hero', 'A blind girl everyone calls helpless. She is the strongest earthbender alive.'],
+  ['alfred', 'hero', 'A butler who raises an orphan, then has to watch him become Batman.'],
 
   ['zuko', 'redeemed', 'A banished prince who switches sides to help the boy he hunted.'],
   ['iroh', 'redeemed', 'A feared general who lost his son and chose peace.'],
   ['snape', 'redeemed', 'A cruel teacher who secretly spent his life making up for one mistake.'],
+  ['selina', 'redeemed', 'A thief who sells out Batman to save herself, then comes back for him.'],
 
   ['wolverine', 'antihero', 'A loner with claws who keeps taking the hit for other people.'],
   ['matt', 'antihero', 'A blind lawyer who beats criminals at night and hates that he likes it.'],
@@ -56,6 +60,7 @@ export const CAST: [id: string, role: Role, hook: string][] = [
   ['lana', 'grey', 'The girl next door who is tired of being lied to.'],
   ['ayanokoji', 'grey', 'A genius raised to win, who treats people like chess pieces.'],
   ['draco', 'grey', 'A bully told to kill, who finds out he cannot do it.'],
+  ['elektra', 'grey', 'A trained killer who loves a man that refuses to kill.'],
 
   ['lex', 'fallen', 'A lonely rich kid who wanted to be good, and gave up.'],
   ['harvey', 'fallen', 'The honest lawyer who was meant to save the city.'],

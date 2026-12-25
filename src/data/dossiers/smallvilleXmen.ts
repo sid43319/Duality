@@ -25,7 +25,7 @@ export const smallvilleXmen: Record<string, Dossier> = {
       ['chloe', 'The friend who stood by him'],
     ],
     like: [
-      ['peter', 'Has powers and a secret, and wants a normal day.'],
+      ['toph', 'Has far more power than anyone around them realises.'],
       ['iroh', 'Gentle, because he knows how strong he is.'],
       ['harry', 'Did not ask to be special, and does the job anyway.'],
     ],

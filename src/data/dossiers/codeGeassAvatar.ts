@@ -297,4 +297,36 @@ export const codeGeassAvatar: Record<string, Dossier> = {
     defence: 'She is fourteen. Her father raised her to be a weapon and praised her for it. Nobody ever offered her the second chance that Zuko got.',
     charge: 'Zuko had the same father. Azula hurt people because it worked and because she liked winning, and she never once looked back.',
   },
+  toph: {
+    she: true,
+    who: 'Toph is a blind girl who can feel the whole world through the ground. Her rich parents think she is fragile. At night, she beats grown men in earthbending fights. She runs away to teach the Avatar, and she is rude, funny and very hard to move.',
+    facts: [['Home', 'Gaoling, in the Earth Kingdom'], ['Power', 'Bends earth, and later metal'], ['Ran from', 'Parents who hid her away'], ['Start with', 'The Last Airbender, Book 2']],
+    known: [
+      ['+', 'Held up a sinking building to save her friends', 'The library'],
+      ['+', 'Bent metal when everyone said it was impossible', 'The metal box'],
+      ['-', 'Ran scams until there was a price on her head', 'Easy money'],
+      ['+', 'Gave Zuko a chance before anyone else did', 'Zuko’s camp'],
+      ['+', 'Helped bring down a fleet of warships', 'The airships'],
+    ],
+    would: [
+      ['die', 'Yes', 'She throws herself onto a warship in the sky to stop a fleet.', 'The airships'],
+      ['lie', 'Yes', 'She tells Aang her father said she could go. He did not.', 'Running away'],
+      ['innocent', 'Once', 'Her scams start with cheats. They do not end with them.', 'Easy money'],
+      ['Forgive an enemy?', 'Yes', 'Zuko burns her feet by mistake. She still lets him join.', 'Zuko’s camp'],
+    ],
+    turning: ['The library', 'For once, someone needs her to stay put'],
+    people: [
+      ['katara', 'The friend she fights with most, and quietly admires'],
+      ['aang', 'The student she ran away from home to teach'],
+      ['zuko', 'The enemy she believed first'],
+      ['iroh', 'The stranger who gave her tea and good advice'],
+    ],
+    like: [
+      ['kallen', 'Hides a fighter behind the image of a fragile rich girl.'],
+      ['peter', 'Uses a secret gift for easy money, until it goes wrong.'],
+      ['clark', 'Grows up hiding what he can really do.'],
+    ],
+    defence: 'She is twelve, and she has never been allowed to choose anything. When it matters, she stays. She held up a whole building alone so her friends could get out of it.',
+    charge: 'She calls it being honest, but she lies when it suits her. She lets others do the work, robs people for fun, and leaves her friends to deal with what follows.',
+  },
 };

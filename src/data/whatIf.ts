@@ -50,21 +50,21 @@ export const WHAT_IFS: WhatIf[] = [
     doubt: 'He still sees her dying in his dreams. If he can murder a camp for his mother, one good choice may not cure that fear.',
   },
   {
-    id: 'zuko', at: 'The crypt', ask: 'Zuko stays with Iroh?',
-    did: 'He joins Azula, and Iroh is captured.', instead: 'He stands with his uncle.',
+    id: 'katara', at: 'Facing Yon Rha', ask: 'Katara kills her mother’s killer?',
+    did: 'She stops the ice and walks away.', instead: 'She lets it fall.',
     then: [
-      ['Four against Azula', 'He turns on his sister and fights beside Iroh, Aang and Katara.', [1, 3, 0, 4, 0, 4, 3, 4, 4, 0], 5],
-      ['Out of the city', 'Ba Sing Se still falls, because the Dai Li already answer to Azula. He helps the others escape.', [1, 4, 0, 4, 0, 4, 4, 4, 3, 0], 4],
-      ['An early teacher', 'He starts teaching Aang firebending long before the eclipse, with Iroh there to help.', [0, 3, 0, 4, 0, 4, 1, 4, 2, 0], 4],
+      ['The ice lands', 'He is on his knees in the mud, begging. She kills him.', [4, 0, 4, 0, 3, 4, 0, 4, 1, 4], 5],
+      ['What she tells Aang', 'He asks what happened. She says it was justice, and will not talk about it again.', [1, 0, 3, 1, 0, 4, 0, 4, 0, 1], 3],
+      ['Azula in chains', 'Zuko is dying and Azula is chained up, helpless. Katara kills her first, then heals him.', [4, 3, 2, 3, 2, 4, 1, 4, 1, 4], 5],
     ],
-    role: 'redeemed', result: 'He ends up in the same place, only sooner. He never betrays Iroh and never hires the assassin.',
+    role: 'antihero', result: 'She still saves the people she loves. But she has learned she can kill someone helpless, and the second time is easier.',
     others: [
-      ['Iroh', 'Never sits in a Fire Nation prison.', 'iroh'],
-      ['Aang', 'May never be hit by the lightning that nearly kills him.', 'aang'],
-      ['Katara', 'Was right to trust him in the crypt, so she has nothing to forgive.', 'katara'],
+      ['Aang', 'Has to refuse to kill Ozai while the person he trusts most has done it.', 'aang'],
+      ['Zuko', 'Took her to find the man, and has to live with how it ended.', 'zuko'],
+      ['Azula', 'Never gets the chance to recover.', 'azula'],
     ],
-    because: 'He had already freed Appa and given up the hunt. In the crypt he was one step from changing.',
-    doubt: 'Going home and hating it is what finally frees him from his father. Without that, he may always wonder what he gave up.',
+    because: 'She had already bent a man’s blood that night. Afterwards she says she wanted to do it, and cannot tell if stopping was weakness or strength.',
+    doubt: 'Nobody was holding her back that night, and she still stopped. That may simply be who she is.',
   },
   {
     id: 'snape', at: 'The prophecy', ask: 'Snape says nothing?',
@@ -84,6 +84,40 @@ export const WHAT_IFS: WhatIf[] = [
     doubt: 'Lily was already in the Order and at risk. He might have changed sides for her later, prophecy or not.',
   },
   {
+    id: 'zuko', at: 'The crypt', ask: 'Zuko stays with Iroh?',
+    did: 'He joins Azula, and Iroh is captured.', instead: 'He stands with his uncle.',
+    then: [
+      ['Four against Azula', 'He turns on his sister and fights beside Iroh, Aang and Katara.', [1, 3, 0, 4, 0, 4, 3, 4, 4, 0], 5],
+      ['Out of the city', 'Ba Sing Se still falls, because the Dai Li already answer to Azula. He helps the others escape.', [1, 4, 0, 4, 0, 4, 4, 4, 3, 0], 4],
+      ['An early teacher', 'He starts teaching Aang firebending long before the eclipse, with Iroh there to help.', [0, 3, 0, 4, 0, 4, 1, 4, 2, 0], 4],
+    ],
+    role: 'redeemed', result: 'He ends up in the same place, only sooner. He never betrays Iroh and never hires the assassin.',
+    others: [
+      ['Iroh', 'Never sits in a Fire Nation prison.', 'iroh'],
+      ['Aang', 'May never be hit by the lightning that nearly kills him.', 'aang'],
+      ['Katara', 'Was right to trust him in the crypt, so she has nothing to forgive.', 'katara'],
+    ],
+    because: 'He had already freed Appa and given up the hunt. In the crypt he was one step from changing.',
+    doubt: 'Going home and hating it is what finally frees him from his father. Without that, he may always wonder what he gave up.',
+  },
+  {
+    id: 'alfred', at: 'Rachel’s letter', ask: 'Alfred gives Bruce the letter?',
+    did: 'He burns it and says nothing.', instead: 'He hands it over.',
+    then: [
+      ['Bruce reads it', 'Rachel had chosen Harvey. Alfred tells him the same night, and stays in the room.', [2, 2, 0, 4, 0, 4, 1, 4, 3, 0], 5],
+      ['The worst year', 'Bruce grieves for what really happened. Alfred gets him out of the house, a little at a time.', [0, 3, 0, 4, 0, 4, 0, 3, 2, 0], 4],
+      ['Nothing to confess', 'Bane comes, and Alfred still begs Bruce not to fight. This time there is no lie between them, so he stays.', [0, 2, 0, 4, 0, 4, 0, 4, 2, 0], 4],
+    ],
+    role: 'hero', result: 'Bruce hurts more at first, then gets to move on. Alfred never has to break his heart to save his life.',
+    others: [
+      ['Bruce', 'Does not spend eight years believing she was waiting for him.', 'bruce'],
+      ['Rachel', 'Gets her last words delivered.'],
+      ['Harvey Dent', 'Is remembered by one more person as the man she loved.', 'harvey'],
+    ],
+    because: 'In the real story Bruce shuts himself away for years, sure that Rachel would have chosen him. The truth ends up costing him Alfred too.',
+    doubt: 'Bruce had just lost her, and the city still needed him. The truth that night might have finished him as Batman.',
+  },
+  {
     id: 'peter', at: 'The thief', version: 'Raimi', ask: 'Peter stops the thief?',
     did: 'He steps aside, and Uncle Ben dies.', instead: 'He stops him.',
     then: [
@@ -99,6 +133,23 @@ export const WHAT_IFS: WhatIf[] = [
     ],
     because: 'At first he uses his powers to make money. Losing Ben is what makes him use them for other people.',
     doubt: 'Ben had already told him that great power brings great responsibility. With more time together, it might have sunk in.',
+  },
+  {
+    id: 'ahsoka', at: 'Leaving the Order', ask: 'Ahsoka stays a Jedi?',
+    did: 'She walks away from the Jedi for good.', instead: 'She takes her place back.',
+    then: [
+      ['Back in the Temple', 'She no longer trusts the Council. She goes back anyway, for Anakin and the soldiers she leads.', [0, 2, 1, 3, 0, 4, 0, 3, 2, 0], 4],
+      ['Someone to talk to', 'Anakin tells her about Padmé and the nightmares. She keeps his secret and begs him to get help.', [0, 3, 0, 4, 0, 4, 0, 3, 2, 1], 4],
+      ['The Temple doors', 'He falls anyway, and marches on the Temple. She stands between him and the children.', [1, 3, 0, 4, 0, 4, 4, 4, 4, 0], 5],
+    ],
+    role: 'hero', result: 'She may be the one person who can stop him. If she cannot, she is the first one he has to kill.',
+    others: [
+      ['Anakin', 'Has somebody to turn to besides Palpatine.', 'anakin'],
+      ['Rex', 'Is not beside her when the order comes, so nobody takes out his chip.'],
+      ['Maul', 'Has nobody to let him out of his cell.', 'maul'],
+    ],
+    because: 'Losing her made Anakin hold on to Padmé even harder. That fear of losing people is what Palpatine used.',
+    doubt: 'Palpatine had been working on Anakin for over ten years. He hid his marriage from everyone, so he might have hidden this too.',
   },
   {
     id: 'lelouch', at: 'Zero Requiem', ask: 'Lelouch refuses to die?',
@@ -118,6 +169,24 @@ export const WHAT_IFS: WhatIf[] = [
     doubt: 'All he ever wanted was a gentler world for Nunnally. He might have given up the crown before killing his friends.',
   },
   {
+    id: 'azula', at: 'Mai and Ty Lee', ask: 'Azula listens to Mai?',
+    setup: 'Mai has just saved Zuko’s life. She tells Azula she loves him more than she fears her.',
+    did: 'She has both her friends locked up.', instead: 'She lets them go.',
+    then: [
+      ['She lets them walk', 'She could have them both locked away. She sends the guards off and lets them leave.', [0, 3, 1, 2, 0, 4, 0, 4, 2, 0], 4],
+      ['Someone to stay with her', 'Her father leaves her behind to rule alone. Ty Lee comes back, and the servants keep their jobs.', [1, 1, 4, 1, 0, 4, 0, 3, 0, 1], 3],
+      ['A fair fight', 'Zuko comes for the throne. She fights to win, but never aims at Katara. She loses.', [3, 0, 4, 0, 1, 4, 1, 4, 1, 1], 4],
+    ],
+    role: 'villain', result: 'She still conquered a city and nearly killed Aang. But she loses the throne with her mind intact and a friend beside her.',
+    others: [
+      ['Zuko', 'Never has to jump in front of lightning for Katara.', 'zuko'],
+      ['Katara', 'Is not the target, so she has nobody to heal.', 'katara'],
+      ['Mai and Ty Lee', 'Never see the inside of a cell.'],
+    ],
+    because: 'Her breakdown comes soon after her only friends turn on her. By the coronation she trusts nobody and banishes everyone.',
+    doubt: 'She was raised to believe fear is the only thing that holds people. One honest sentence from Mai may not undo that.',
+  },
+  {
     id: 'bruce', at: 'The Joker, again', version: 'DCAU', ask: 'Batman kills the Joker?',
     did: 'He takes him back to Arkham.', instead: 'He ends it for good.',
     then: [
@@ -133,6 +202,23 @@ export const WHAT_IFS: WhatIf[] = [
     ],
     because: 'Justice League tells this story with Superman. In another world he kills Lex Luthor, and its heroes, Batman included, end up ruling by force.',
     doubt: 'That was another world’s Batman. Ours has more self-control than anyone in Gotham, and he might have stopped at one.',
+  },
+  {
+    id: 'elektra', at: 'Black Sky', ask: 'Elektra joins the Hand?',
+    did: 'She turns on them and saves Stick.', instead: 'She takes the sword.',
+    then: [
+      ['She takes the sword', 'The Hand kneels to her. She kills Stick, who raised her and then tried to have her killed.', [4, 0, 4, 0, 2, 4, 0, 4, 0, 4], 5],
+      ['One man walks out', 'She will not let them kill Matt. She sends him home and tells him not to come back.', [2, 3, 3, 2, 0, 4, 1, 4, 2, 2], 4],
+      ['Her city now', 'The Hand takes Hell’s Kitchen under her orders. Anyone who fights back disappears.', [4, 0, 4, 0, 1, 4, 0, 4, 0, 4], 5],
+    ],
+    role: 'villain', result: 'She finally belongs somewhere, and thousands of people pay for it. She never dies on that rooftop saving Matt.',
+    others: [
+      ['Matt', 'Has to fight the woman he loves, with nobody controlling her.', 'matt'],
+      ['Stick', 'Dies believing he was right about her.'],
+      ['Wilson Fisk', 'Gets out of prison to find someone else running his city.', 'fisk'],
+    ],
+    because: 'In The Defenders she kills the Hand’s leader and takes over. All her life people had called her a weapon, and the Hand called her a leader.',
+    doubt: 'She had the sword at Matt’s throat and could not do it. Being told she is a monster is not the same as being one.',
   },
 ];
 

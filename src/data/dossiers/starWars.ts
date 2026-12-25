@@ -277,4 +277,35 @@ export const starWars: Record<string, Dossier> = {
     defence: 'He gave nine centuries to other people. When he failed, he did not make excuses. He waited, and taught the student who fixed it.',
     charge: 'He told a scared little boy that fear was the problem, then sent him away without help. He led a war for years without asking who had started it.',
   },
+  ahsoka: {
+    she: true,
+    who: 'Ahsoka Tano is Anakin Skywalker’s apprentice in the Clone Wars. The Jedi expel her for a bombing she did not commit, then ask her back. She walks away. She survives the order to kill the Jedi, and later helps the rebels in secret.',
+    facts: [['Taught by', 'Anakin Skywalker'], ['Code name', 'Fulcrum'], ['Left', 'The Jedi Order'], ['Start with', 'Star Wars: The Clone Wars']],
+    known: [
+      ['-', 'Ignored an order and lost most of her pilots', 'Blue Squadron'],
+      ['+', 'Walked away from the Jedi who had doubted her', 'Leaving the Order'],
+      ['-', 'Set Maul loose on the clones hunting her', 'Freeing Maul'],
+      ['+', 'Saved Rex while he was trying to kill her', 'Saving Rex'],
+      ['+', 'Stayed behind to face Darth Vader', 'Malachor'],
+    ],
+    would: [
+      ['die', 'Yes', 'She holds off Vader so her friends can get away.', 'Malachor'],
+      ['spare', 'Yes', 'Rex is shooting at her. She saves him instead.', 'Saving Rex'],
+      ['innocent', 'Once', 'The clones cannot help what they are doing. She lets Maul at them.', 'Freeing Maul'],
+      ['Go back to the Jedi?', 'No', 'They offer her place back. She says no and leaves.', 'Leaving the Order'],
+    ],
+    turning: ['Leaving the Order', 'The people who raised her stop believing her'],
+    people: [
+      ['anakin', 'The master who believed in her, and became Vader'],
+      ['maul', 'An enemy who told her the truth about Anakin'],
+      ['obiwan', 'Her master’s master, and a friend in the war'],
+    ],
+    like: [
+      ['katara', 'Saves people who were just trying to hurt her.'],
+      ['peter', 'Keeps trying to save people who are trying to kill him.'],
+      ['kallen', 'A young fighter let down by the leader she trusted.'],
+    ],
+    defence: 'She was a teenager leading soldiers in a war. When every clone on the ship was made to hunt her, she still risked her life to get one of them back.',
+    charge: 'She knew exactly what Maul would do to those clones. They had no choice about hunting her, and she had a choice about opening his cell.',
+  },
 };

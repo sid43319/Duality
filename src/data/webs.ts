@@ -81,7 +81,7 @@ export const WEBS: Record<UniverseId, Web> = {
     at: {
       palpatine: [500, 95], maul: [170, 120], dooku: [830, 120],
       obiwan: [190, 360], anakin: [500, 320], mace: [810, 360],
-      luke: [330, 550], yoda: [680, 550], grievous: [655, 205],
+      luke: [330, 550], yoda: [680, 550], ahsoka: [345, 215], grievous: [655, 205],
     },
     ties: [
       { a: 'dooku', b: 'grievous', kind: 'mentor', label: 'trained him to fight Jedi',
@@ -120,12 +120,21 @@ export const WEBS: Record<UniverseId, Web> = {
         text: 'On the second Death Star, the Emperor tries to turn Luke to the dark side. When Luke refuses, he tortures him with lightning until Vader stops him.' },
       { a: 'mace', b: 'yoda', kind: 'friends', label: 'led the Council with him',
         text: 'Mace and Yoda lead the Jedi Council through the Clone Wars. Both have doubts about Anakin, and both miss the Sith hiding in the Senate.' },
+      { a: 'anakin', b: 'ahsoka', kind: 'mentor', label: 'trained her',
+        text: 'Anakin trains Ahsoka through the Clone Wars and stands by her when the Jedi do not. Years later they meet again on Malachor, where he is Vader and she refuses to leave him.',
+        ver: 'The Clone Wars, Rebels' },
+      { a: 'maul', b: 'ahsoka', kind: 'enemies', label: 'asked her to join him',
+        text: 'On Mandalore, Maul asks Ahsoka to help him stop Sidious and warns her about Anakin. She fights and captures him, then lets him loose when the clones turn on her.',
+        ver: 'The Clone Wars' },
+      { a: 'obiwan', b: 'ahsoka', kind: 'friends', label: 'fought beside her',
+        text: 'Obi-Wan trained the man who trains Ahsoka, and they fight side by side in the Clone Wars. He also sits on the Council that expels her.',
+        ver: 'The Clone Wars' },
     ],
   },
 
   atla: {
     blurb: 'A banished prince hunts the Avatar. The waterbender who helps the Avatar escape will one day save the prince’s life too.',
-    at: { iroh: [230, 160], azula: [770, 160], zuko: [500, 330], aang: [300, 535], katara: [700, 535] },
+    at: { iroh: [230, 160], azula: [770, 160], zuko: [500, 330], aang: [300, 535], katara: [700, 535], toph: [885, 350] },
     ties: [
       { a: 'katara', b: 'aang', kind: 'saved', label: 'brought him back with spirit water',
         text: 'After Azula strikes Aang with lightning, Katara uses the water she has carried from the North Pole to save him.' },
@@ -141,12 +150,20 @@ export const WEBS: Record<UniverseId, Web> = {
         text: 'Iroh sees through Azula from the start. Under Ba Sing Se he holds her off so Katara can escape with the wounded Aang, and is taken prisoner.' },
       { a: 'azula', b: 'aang', kind: 'enemies', label: 'struck him down',
         text: 'Azula takes Ba Sing Se without a war and hits Aang with lightning as he enters the Avatar State. Katara barely saves him with spirit water.' },
+      { a: 'toph', b: 'aang', kind: 'mentor', label: 'taught him earthbending',
+        text: 'Toph runs away from home to be Aang’s teacher. Earth is the hardest element for him, and she refuses to go easy on him.' },
+      { a: 'toph', b: 'katara', kind: 'friends', label: 'fought with her, then leaned on her',
+        text: 'Toph hates being mothered and Katara hates her scams. Toph later admits that Katara cares for her more than her own mother ever did, and Katara helps her write home.' },
+      { a: 'toph', b: 'zuko', kind: 'friends', label: 'believed him first',
+        text: 'When Zuko asks to join, Toph is the only one who believes him. He burns her feet by accident when she visits his camp, and she still agrees to let him in.' },
+      { a: 'iroh', b: 'toph', kind: 'friends', label: 'shared tea with a stranger',
+        text: 'Iroh meets Toph on the road and makes her tea. Their talk about accepting help sends her back to her friends, with some advice for him about his nephew.' },
     ],
   },
 
   bat: {
-    blurb: 'A billionaire who wears a mask, a madman who says they are the same, and the city\'s brightest hope, who split in two.',
-    at: { bruce: [500, 140], joker: [265, 470], harvey: [735, 470] },
+    blurb: 'A billionaire who wears a mask, a madman who says they are the same, and the city\'s brightest hope, who split in two. The butler and the thief see the man under the mask.',
+    at: { bruce: [500, 140], joker: [265, 470], harvey: [735, 470], alfred: [150, 185], selina: [850, 185] },
     ties: [
       { a: 'joker', b: 'bruce', kind: 'enemies', label: 'calls him his other half',
         text: 'The Joker builds his schemes around making Batman break his one rule. Batman has had chance after chance to kill him and never takes it.',
@@ -157,12 +174,18 @@ export const WEBS: Record<UniverseId, Web> = {
       { a: 'joker', b: 'harvey', kind: 'manipulation', label: 'made him Two-Face',
         text: 'After Rachel dies, the Joker visits Harvey in hospital and talks him into revenge. It is his proof that anyone can fall.',
         ver: 'The Dark Knight (2008)' },
+      { a: 'alfred', b: 'bruce', kind: 'family', label: 'raised him',
+        text: 'Alfred brings Bruce up after his parents are murdered and keeps his secret as Batman. He leaves when he cannot bear to bury him too, and finds him alive in Florence.',
+        ver: 'The Dark Knight trilogy' },
+      { a: 'selina', b: 'bruce', kind: 'love', label: 'betrayed him, then came back',
+        text: 'Selina robs Bruce, then leads Batman into Bane’s trap. He trusts her again anyway. She comes back to save his life, and at the end they are together in Florence.',
+        ver: 'The Dark Knight Rises (2012)' },
     ],
   },
 
   dd: {
-    blurb: 'Three men who each say they are saving Hell\'s Kitchen, and who cannot agree on what saving it is allowed to cost.',
-    at: { matt: [500, 140], frank: [265, 470], fisk: [735, 470] },
+    blurb: 'Three men who each say they are saving Hell\'s Kitchen, and the woman who keeps asking one of them to go further.',
+    at: { matt: [500, 140], frank: [265, 470], fisk: [735, 470], elektra: [850, 185] },
     ties: [
       { a: 'matt', b: 'fisk', kind: 'enemies', label: 'fights him for the city',
         text: 'Matt and Fisk both claim to be saving Hell\'s Kitchen. In season 3 Fisk learns who Daredevil is and turns the city against him with an impostor; in Born Again he is mayor.',
@@ -173,6 +196,9 @@ export const WEBS: Record<UniverseId, Web> = {
       { a: 'fisk', b: 'frank', kind: 'manipulation', label: 'used him in prison',
         text: 'Inside prison, Fisk points Frank at a rival boss and then lets him escape, keeping a weapon he can aim at his enemies.',
         ver: 'Daredevil, season 2' },
+      { a: 'elektra', b: 'matt', kind: 'love', label: 'loved him, and died for him',
+        text: 'Stick sends Elektra to recruit Matt, and she falls for him. She kills and he will not, so they keep breaking apart. She dies saving him, and the Hand bring her back to fight him.',
+        ver: 'Daredevil season 2, The Defenders' },
     ],
   },
 
