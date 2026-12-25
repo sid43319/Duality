@@ -8,9 +8,11 @@ import { Rankings } from './Rankings';
 import { Questions, Tiers } from './Tiers';
 import { Versus } from './Versus';
 import { Worlds } from './Worlds';
+import { WhatIf } from './WhatIf';
 import { Would } from './Would';
 import { Yours } from './Yours';
 import '../styles/yours.css';
+import '../styles/whatif.css';
 
 function Landing() {
   const [featured, setFeatured] = useState('anakin');
@@ -37,6 +39,7 @@ export function Home({ section, rest }: { section: Section; rest: string[] }) {
     {section === 'worlds' && <Worlds />}
     {section === 'would' && <Would key={rest[0]} start={rest[0]} />}
     {section === 'versus' && <Versus a={rest[0]} b={rest[1]} />}
+    {section === 'whatif' && <WhatIf key={rest[0]} start={rest[0]} />}
     {section === 'rankings' && <Rankings />}
     {section === 'method' && <Method />}
   </main>;

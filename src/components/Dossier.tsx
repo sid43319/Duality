@@ -3,6 +3,7 @@ import { BY_ID, CHARACTERS } from '../data/characters';
 import { asked, DOSSIERS, wordsFor, type Words } from '../data/dossiers';
 import { HOOK, ROLES, ROLE_OF, shortName } from '../data/roles';
 import { telling } from '../data/v3/copy';
+import { WHAT_IFS } from '../data/whatIf';
 import { HISTORIES, tellings, worldOf, type Step } from '../data/v3/histories';
 import { faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
 
@@ -73,6 +74,7 @@ export function DossierPage({ id }: { id: string }) {
   }, []);
   const mates = CHARACTERS.filter(o => o.universe === c.universe);
   const next = mates[(mates.findIndex(o => o.id === id) + 1) % mates.length];
+  const whatIf = WHAT_IFS.find(o => o.id === id);
   const Their = w.their === 'her' ? 'Her' : 'His';
 
   return <main className="profile dossier" data-role={ROLE_OF[id]}>
@@ -114,6 +116,7 @@ export function DossierPage({ id }: { id: string }) {
         <h2 id="story-title">{Their} story in {steps.length} {free ? 'choices' : 'moments'}</h2>
         <p>High is {w.their} best, low is {w.their} worst. Pick any picture.
           {chapters.length > 1 && ' Each version of the story has its own line.'}</p>
+        {whatIf && <a className="dos-whatif" href={'#whatif/' + id}>What if {whatIf.ask} →</a>}
       </div>
       <div className="dos-line" ref={line} style={{ '--n': steps.length } as CSSProperties}>
         {chapters.length > 1 && <div className="dos-chapters">

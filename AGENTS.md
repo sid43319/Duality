@@ -27,6 +27,7 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 - `src/model.ts`: the retired v2 model. Only `tools/check-model.mjs` and `tools/_pos.mjs` use it.
 - `src/data/quiz.ts` and `src/data/quiz/`: one quiz scene per character, in three parts by how much is at stake. Scenes point at moments by exact title. A new character needs one. `src/lib/quiz.ts` deals 15 and picks the result; after changing either, run `node tools/check-quiz.mjs`, which plays thousands of times and fails if a result or a character stops coming up.
 - `src/lib/tierlist.ts`: visitors' own tier lists (`#yours`, `Yours.tsx`). A shared link is one digit per character in the order of `ORDER`, so add new characters at the end of it and never reorder it.
+- `src/data/whatIf.ts`: the `#whatif` stories (`WhatIf.tsx`). Three invented scenes replace everything from one real scene on, and the model scores them. Always show them as guesses, and give both `because` (from canon) and `doubt`.
 - `src/App.tsx`: hash routes. One component and one stylesheet per page: Home (`Tiers`, `Poster`, `Atlas`, `Dilemma`, `edition.css`), `Worlds`, `Rankings`, `Method` with `Path`, `Quiz`. `Dossier` (the character page), `Would` and `Versus` share `quick.css`. `MoralMap` is shared. `base.css` holds colours, type, header and footer.
 - `src/lib/art.ts`: every image address.
 - `tools/`: Python (Pillow) image pipeline and Node checks. `art-src/`: original images (kept in git, not deployed). `public/`: served images.

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { BY_ID, UNIVERSES } from '../data/characters';
 import { CAST, HOOK, ROLES, ROLE_OF, shortName, type Role } from '../data/roles';
+import { WHAT_IFS } from '../data/whatIf';
 import { faceUrl } from '../lib/art';
 
 /** Everyone on one tier list. The rows need no explaining; the model stays behind them. */
@@ -37,7 +38,7 @@ export function Tiers() {
   </section>;
 }
 
-/** Two ways into the cast that start from a question. */
+/** Three ways into the cast that start from a question. */
 export function Questions() {
   return <section className="ways" aria-label="More ways to compare them">
     <div>
@@ -50,6 +51,10 @@ export function Questions() {
       <ul>{[['joker', 'palpatine'], ['anakin', 'zuko'], ['snape', 'draco']].map(([a, b]) =>
         <li key={a}><a href={`#versus/${a}/${b}`}>{shortName(a, BY_ID[a].face)} or {shortName(b, BY_ID[b].face)}?
           <span aria-hidden="true"><img src={faceUrl(a)} alt="" /><img src={faceUrl(b)} alt="" /></span></a></li>)}</ul>
+    </div>
+    <div>
+      <h2>What if…</h2>
+      <ul>{WHAT_IFS.slice(0, 3).map(w => <li key={w.id}><a href={'#whatif/' + w.id}>{w.ask}</a></li>)}</ul>
     </div>
   </section>;
 }

@@ -60,6 +60,15 @@ try {
     if (DOSSIERS[id].would.some(([ask]) => ask === q)) errors.push(`${id}, ${q}: answered twice`);
   }
   for (const c of CHARACTERS) if (!DOSSIERS[c.id]) errors.push(`${c.id}: no page`);
+  const { WHAT_IFS, split } = await server.ssrLoadModule('/src/data/whatIf.ts');
+  for (const w of WHAT_IFS) {
+    const { after, readings } = split(w);
+    const s = { ...after, light: readings.map(r => r.light) };
+    if (!LIMITS[w.role](s)) errors.push(`${w.id}, what if: the scores do not allow "${w.role}" (harm ${Math.round(s.x)}, for others ${Math.round(s.y)}, ${s.light.map(Math.round)})`);
+    if (JSON.stringify(w).includes('—')) errors.push(`${w.id}, what if: em dash`);
+    for (const [, , who] of w.others) if (who && !HISTORIES[who]) errors.push(`${w.id}, what if: no character called ${who}`);
+    for (const t of [w.result, w.because, w.doubt, ...w.then.map(t => t[1])]) if (t.split(' ').length > 30) errors.push(`${w.id}, what if: too long: ${t.slice(0, 40)}`);
+  }
   // The other X-Men timeline changes the scenes, so its answers are checked against its own.
   const { profileV3 } = await server.ssrLoadModule('/src/data/v3/index.ts');
   const { xmenRevised } = await server.ssrLoadModule('/src/data/dossiers/smallvilleXmen.ts');
