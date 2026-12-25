@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
 import { ACTS, SCENARIOS } from '../data/quiz';
-import { HOOK, ROLES, ROLE_OF, type Role } from '../data/roles';
+import { HOOK, ROLES, ROLE_OF, shortName, type Role } from '../data/roles';
 import { worldOf } from '../data/v3/histories';
 import { faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
 import { deal, judge, type Habit, type Round } from '../lib/quiz';
 import { useMedia } from './Atlas';
-import { SplitArt } from './Dossier';
+import { capSize, meters, SplitArt } from './Dossier';
 import { MoralMap } from './MoralMap';
 
 /** What each result says about you. */
@@ -92,7 +92,7 @@ function Scene({ round, pick, last, choose, next }: {
     <img key={still} src={big?.src ?? stillUrl(id, still)!} alt="" style={{ objectPosition: big?.focus }}
       onLoad={e => setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
     <div className="quiz-copy">
-      <p>{ACTS[act].name}<span>You are {BY_ID[id].face}</span></p>
+      <p><span>{ACTS[act].name}. </span>You are {BY_ID[id].face}</p>
       {/* The question often gives the answer away, so it waits until you have chosen. */}
       <h1 ref={heading} tabIndex={-1} className={said ? undefined : 'quiz-you'}>{said ? scene.q : you}</h1>
       {said ? <div className="quiz-result" ref={result} tabIndex={-1}>
@@ -118,6 +118,56 @@ function Scene({ round, pick, last, choose, next }: {
 }
 
 const ALL = CHARACTERS.map(c => c.id);
+
+/** One square for every chance, filled for every time you took it. */
+function Tally({ did, of, dark = false }: { did: number; of: number; dark?: boolean }) {
+  return <dd>{did}<small> of {of}</small>
+    <span className={dark ? 'dark' : ''} aria-hidden="true">{Array.from({ length: of }, (_, i) => <i key={i} className={i < did ? 'on' : ''} />)}</span></dd>;
+}
+
+/** Your fifteen choices on one line, the same way every character's story is drawn. */
+function Story({ chosen, kind, shaped }: { chosen: ReturnType<typeof judge>['chosen']; kind: number[]; shaped: string[] }) {
+  const [at, setAt] = useState(() => chosen.findIndex(c => c.id === shaped[0]));
+  const line = useRef<HTMLDivElement>(null);
+  const now = chosen[at], who = BY_ID[now.id], big = signatureScene(now.id, now.after);
+  const points = chosen.map((c, i) => [(i + .5) / chosen.length * 100, 76 - c.option.kind * 56]);
+  // On narrow screens the line scrolls sideways, so bring the chosen picture to the middle.
+  useEffect(() => {
+    const box = line.current, li = box?.querySelectorAll('li')[at];
+    if (box && li) box.scrollTo({ left: li.offsetLeft - box.clientWidth / 2 });
+  }, [at]);
+  return <section className="dossier quiz-story" aria-labelledby="story-title"><div className="dos-story">
+    <div className="dos-story-head">
+      <h2 id="story-title">Your story in {chosen.length} choices</h2>
+      <p>High is the kindest you could be, low is the harshest. The three with a star decided your result.</p>
+    </div>
+    <div className="dos-line" ref={line} style={{ '--n': chosen.length } as CSSProperties}>
+      <div className="dos-chapters">{ACTS.map((act, a) => <span key={act.name}>{act.name}: <b>{kindness(kind[a])}</b></span>)}</div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points={points.map(p => p.join(',')).join(' ')} vectorEffect="non-scaling-stroke" /></svg>
+      <ol>{chosen.map((c, i) => <li key={c.id} style={{ '--x': points[i][0] + '%', '--y': points[i][1] + '%' } as CSSProperties}>
+        <button aria-pressed={i === at} onClick={() => setAt(i)} aria-label={`${BY_ID[c.id].face}: ${c.option.text}${shaped.includes(c.id) ? ' This decided your result.' : ''}`}>
+          <img src={stillUrl(c.id, c.after)!} alt="" />{shaped.includes(c.id) && <i>★</i>}<span>{shortName(c.id, BY_ID[c.id].face)}</span>
+        </button></li>)}</ol>
+    </div>
+    <article className="dos-scene">
+      <div className="dos-pic"><img key={now.id} src={big?.src ?? stillUrl(now.id, now.after)!} alt="" style={{ objectPosition: big?.focus }} onLoad={e => capSize(e.currentTarget)} /></div>
+      <div className="dos-text">
+        <p className="when">As {who.face}{shaped.includes(now.id) && <strong> · This one decided your result</strong>}</p>
+        <h3>{now.option.text}</h3>
+        <p>{now.option.cost}</p>
+        <p className="did">{now.option.canon ? `${firstName(who)} did the same.` : `${firstName(who)} chose: ${now.options.find(o => o.canon)!.text}`}</p>
+        <dl className="dos-meters">{meters(now.option.reading, { self: 'yourself', they: 'you' }).map(m => <div key={m.name} className={m.dark ? 'dark' : ''}>
+          <dt>{m.name}</dt><dd>{m.word}</dd><i style={{ width: Math.max(2, m.v) + '%' }} aria-hidden="true" /></div>)}</dl>
+        <div className="dos-step">
+          <button disabled={!at} onClick={() => setAt(at - 1)}>← Before</button>
+          <span aria-live="polite">{at + 1} of {chosen.length}</span>
+          <button disabled={at + 1 === chosen.length} onClick={() => setAt(at + 1)}>After →</button>
+        </div>
+      </div>
+    </article>
+  </div></section>;
+}
 
 function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; restart: () => void }) {
   const { role, close, chosen, place, shaped, kind, habits, shared, opposite } = useMemo(() => judge(rounds, picks), [rounds, picks]);
@@ -153,35 +203,14 @@ function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; 
       </div>
     </section>
 
-    <section className="quiz-acts" aria-labelledby="acts-title">
-      <h2 id="acts-title">Did you change?</h2>
-      <p className="quiz-key"><i className="good" />Kind <i />In between <i className="bad" />Harsh</p>
-      <ol>{ACTS.map((act, a) => <li key={act.name}>
-        <h3>{act.name}</h3>
-        <p>{kindness(kind[a])}</p>
-        <ul>{chosen.filter(c => c.act === a).map(({ id, after, option }) =>
-          <li key={id} className={option.kind >= .67 ? 'good' : option.kind <= .33 ? 'bad' : ''}>
-            <img src={stillUrl(id, after)!} alt="" loading="lazy" /><span>{option.text}</span>
-          </li>)}</ul>
-      </li>)}</ol>
-    </section>
+    <Story chosen={chosen} kind={kind} shaped={shaped.map(c => c.id)} />
 
     <section className="quiz-habits" aria-labelledby="habits-title">
       <h2 id="habits-title">When you had the chance</h2>
       <dl>
-        {HABITS.map(([h, text]) => <div key={h}><dt>{text}</dt><dd>{habits[h].did}<small> of {habits[h].chances}</small></dd></div>)}
-        <div><dt>Did the same as the character</dt><dd>{same.length}<small> of {chosen.length}</small></dd></div>
+        {HABITS.map(([h, text]) => <div key={h}><dt>{text}</dt><Tally did={habits[h].did} of={habits[h].chances} dark={h !== 'paid'} /></div>)}
+        <div><dt>Did the same as the character</dt><Tally did={same.length} of={chosen.length} /></div>
       </dl>
-    </section>
-
-    <section className="quiz-shaped">
-      <h2>The three choices that decided it</h2>
-      <ol>{shaped.map(({ id, after, option }) => <li key={id}>
-        <img src={stillUrl(id, after)!} alt="" loading="lazy" />
-        <p>As {BY_ID[id].face}</p>
-        <h3>{option.text}</h3>
-        <p>{option.cost}</p>
-      </li>)}</ol>
     </section>
 
     <section className="quiz-near" aria-label="Other characters">
@@ -235,7 +264,11 @@ export function Quiz() {
         <span>Scene {at + 1} of {total}</span>
       </>}
       <a href="#/">Exit</a>
-      {playing && <i style={{ width: (at / total) * 100 + '%' }} />}
+      {playing && <ol className="quiz-parts" aria-hidden="true">{ACTS.map((act, a) => {
+        const size = rounds.filter(r => r.act === a).length, before = rounds.filter(r => r.act < a).length;
+        const done = at + (picks[at] === undefined ? 0 : 1) - before;
+        return <li key={act.name} className={rounds[at].act === a ? 'now' : ''}><i style={{ width: Math.max(0, Math.min(1, done / size)) * 100 + '%' }} /><span>{act.name}</span></li>;
+      })}</ol>}
     </header>
     {at < 0 && <Intro begin={() => { remember(rounds); go(0); }} />}
     {playing && <Scene key={rounds[at].id} round={rounds[at]} pick={picks[at]} last={at + 1 === total} choose={choose} next={() => go(at + 1)} />}

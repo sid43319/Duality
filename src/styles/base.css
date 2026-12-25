@@ -57,6 +57,7 @@ main { min-height: 70svh; }
   .topbar { flex-wrap: wrap; padding-bottom: 0; }
   .topbar .quiz-cta { margin-left: auto; }
   .topnav { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+  .topnav { mask: linear-gradient(90deg, #000 86%, transparent); padding-right: 40px; }
   .topnav a { padding: 0 4px; font-size: clamp(12px, 3.6vw, 15px); }
 }
 @media (prefers-reduced-motion: reduce) {

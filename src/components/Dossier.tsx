@@ -7,11 +7,11 @@ import { HISTORIES, tellings, worldOf, type Step } from '../data/v3/histories';
 import { faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
 
 export const inWords = (v: number, words: string[]) => words[Math.min(words.length - 1, Math.floor(v / (100 / words.length)))];
-export const HARM = ['Almost none', 'Some', 'Serious', 'Devastating'];
+export const HARM = ['Almost none', 'Some', 'Real', 'Severe', 'Devastating'];
 const SHARE = ['Not at all', 'A little', 'Partly', 'Completely'];
 export const RISK = ['Nothing', 'A little', 'A lot', 'Everything'];
 /** The model's reading of one scene, said in words with a bar behind them. */
-const meters = ({ reading: r }: Step, w: Words) => [
+export const meters = (r: Step['reading'], w: Pick<Words, 'self' | 'they'>) => [
   { name: 'Harm done', v: r.x, word: inWords(r.x, HARM), dark: true },
   { name: 'Done for others', v: r.benevolence, word: inWords(r.benevolence, SHARE), dark: false },
   { name: `Done for ${w.self}`, v: r.selfInterest, word: inWords(r.selfInterest, SHARE), dark: true },
@@ -19,7 +19,7 @@ const meters = ({ reading: r }: Step, w: Words) => [
 ];
 
 /** Small originals stay small: never past 1.5 times their own size. */
-function capSize(img: HTMLImageElement) {
+export function capSize(img: HTMLImageElement) {
   img.style.maxWidth = img.naturalWidth * 1.5 + 'px';
   img.style.maxHeight = img.naturalHeight * 1.5 + 'px';
 }
@@ -135,7 +135,7 @@ export function DossierPage({ id }: { id: string }) {
           <p>{scene.setup}</p>
           <p className="did">{scene.choice}</p>
           {now.reading.weight
-            ? <dl className="dos-meters">{meters(now, w).map(m => <div key={m.name} className={m.dark ? 'dark' : ''}>
+            ? <dl className="dos-meters">{meters(now.reading, w).map(m => <div key={m.name} className={m.dark ? 'dark' : ''}>
               <dt>{m.name}</dt><dd>{m.word}</dd><i style={{ width: Math.max(2, m.v) + '%' }} aria-hidden="true" /></div>)}</dl>
             : <p className="dos-unfree">This was not a free choice, so it does not count for or against {w.them}.</p>}
           <div className="dos-step">

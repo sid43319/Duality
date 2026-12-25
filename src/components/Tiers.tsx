@@ -35,3 +35,20 @@ export function Tiers() {
     </div>
   </section>;
 }
+
+/** Two ways into the cast that start from a question. */
+export function Questions() {
+  return <section className="ways" aria-label="More ways to compare them">
+    <div>
+      <h2>Would they…</h2>
+      <ul>{[['kill', 'Kill someone?'], ['betray', 'Betray a friend?'], ['spare', 'Spare an enemy?']].map(([q, text]) =>
+        <li key={q}><a href={'#would/' + q}>{text}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Who is worse?</h2>
+      <ul>{[['joker', 'palpatine'], ['anakin', 'zuko'], ['snape', 'draco']].map(([a, b]) =>
+        <li key={a}><a href={`#versus/${a}/${b}`}>{shortName(a, BY_ID[a].face)} or {shortName(b, BY_ID[b].face)}?
+          <span aria-hidden="true"><img src={faceUrl(a)} alt="" /><img src={faceUrl(b)} alt="" /></span></a></li>)}</ul>
+    </div>
+  </section>;
+}

@@ -1,20 +1,22 @@
 # Duality
 
-A moral map of fiction's split souls. Duality follows the defining choices of 41 heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville and Classroom of the Elite, then works out who each of them is from those choices. Every character has a self they show and a self they hide.
+A moral map of fiction's split souls. Duality follows the defining choices of 50 heroes, anti-heroes and villains from Code Geass, Star Wars, Avatar, Batman, Daredevil, Spider-Man, Harry Potter, Smallville, Classroom of the Elite and X-Men, then works out who each of them is from those choices. Every character has a self they show and a self they hide.
 
 ## The experience
 
-- **Spotlight** (`#/`): five characters on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
+- **Tier list** (`#/`): all 50 characters from pure good to monster. Below it, five of them on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
 - **Map** (`#map`): the whole cast. Left to right is how much harm their choices do. Bottom to top is whether they act for themselves or for others.
-- **Character** (`#/<id>`): their story in order, down one red seam. Bone for choices made as the self they show, black for the self they hide. The model's reading comes only after the story. Characters with several tellings can be read one telling at a time.
-- **Worlds** (`#worlds`, `#/world/<universe>`): nine worlds, each with its cast, how they are tied together or torn apart, and its own map.
+- **Character** (`#/<id>`): who they are, what they are known for, what they would do, and their story on one line from best to worst.
+- **Worlds** (`#worlds`, `#/world/<universe>`): ten worlds, each with its cast, how they are tied together or torn apart, and its own map.
+- **Would they?** (`#would/<question>`): who would kill, betray, spare or lie, each answered with a real scene.
+- **Versus** (`#versus/<a>/<b>`): any two characters side by side.
 - **Rankings** (`#rankings`): six questions asked about everyone, each answered with the decision that put the top three there.
 - **Model** (`#method`): how we judge, explained with one choice.
-- **The test** (`#/quiz`): 12 scenes, three ways out of each. Your answers are read by the same model.
+- **The test** (`#/quiz`): 15 scenes drawn from 50, from small choices to lives at stake. You get a tier and the character closest to you.
 
 ## How the model works
 
-Every decision is rated on harm, benefit, self-interest, benevolence, malice, agency, necessity, awareness, sacrifice, rights and impact. `src/modelV3.ts` turns those into a position, an identity and a journey. Nothing about a character's overall morality is set by hand. The rubric, the formulas and their limits are in [SCORING.md](SCORING.md). The ratings are editorial judgments, not facts or a survey.
+Every decision is rated on harm, benefit, self-interest, benevolence, malice, agency, necessity, awareness, sacrifice, rights and impact. `src/modelV3.ts` turns those into a position, an identity and a journey. The scores are never set by hand. The tier names are picked by hand, and `tools/check-roles.mjs` rejects any the scores do not allow. The rubric, the formulas and their limits are in [SCORING.md](SCORING.md). The ratings are editorial judgments, not facts or a survey.
 
 Ratings live in `src/data/v3/`. The older `means`/`ends` numbers in `src/data/cast/` and `src/model.ts` belong to version 2. The site no longer shows them.
 
@@ -46,7 +48,7 @@ Characters live in `src/data/characters.ts`, and any file in `src/data/cast/` is
    python tools/credits.py    # regenerates the sections of public/characters/CREDITS.md
    ```
 
-Run `npm test` to check the scoring, relationships, verdicts, image coverage and quiz links.
+Run `npm test` to check the scoring, relationships, verdicts, image coverage, page copy and quiz balance.
 
 ## Image pipeline and credits
 
