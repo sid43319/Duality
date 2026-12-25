@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export const sections = { spotlight: 'Tier list', map: 'Map', worlds: 'Worlds', would: 'Would they?', versus: 'Versus', rankings: 'Rankings', method: 'Model' };
+export const sections = { spotlight: 'Tier list', yours: 'Make yours', map: 'Map', worlds: 'Worlds', would: 'Would they?', versus: 'Versus', rankings: 'Rankings', method: 'Model' };
 export type Section = keyof typeof sections;
 
 /** On phones these rows scroll sideways, so keep the current page in view. */

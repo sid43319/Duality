@@ -11,6 +11,10 @@ try {
   const { HISTORIES, kindred } = await server.ssrLoadModule('/src/data/v3/histories.ts');
   const { CAST } = await server.ssrLoadModule('/src/data/roles.ts');
   const { DOSSIERS, QUESTIONS } = await server.ssrLoadModule('/src/data/dossiers.ts');
+  const { ORDER, encode, decode, OURS } = await server.ssrLoadModule('/src/lib/tierlist.ts');
+  // Shared links are one digit per person, so everyone needs exactly one place in the order.
+  if (new Set(ORDER).size !== ORDER.length || ORDER.length !== CAST.length || CAST.some(([id]) => !ORDER.includes(id))) errors.push('ORDER in lib/tierlist.ts must list every character once');
+  if (JSON.stringify(Object.entries(decode(encode(OURS))).sort()) !== JSON.stringify(Object.entries(OURS).sort())) errors.push('A shared tier list does not survive its own link');
   const { WEBS } = await server.ssrLoadModule('/src/data/webs.ts');
 
   /** x is harm, y is acting for others, light is every choice in order. All run 0 to 100. */

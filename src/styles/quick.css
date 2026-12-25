@@ -5,8 +5,10 @@
 [data-role=villain] { --r: #b01424; --on: #fff; } [data-role=monster] { --r: #ef2438; --on: #08080b; }
 
 .tiers { padding: 22px clamp(12px, 2vw, 40px) 56px; }
-.tiers-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 40px; min-height: 66px; }
+.tiers-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 40px; min-height: 66px; }
 .tiers h1 { font-size: clamp(38px, 4.2vw, 72px); text-transform: uppercase; }
+.tiers-yours { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; }
+.tiers-yours:hover { background: #c31224; }
 .tiers-say { margin: 0; font-size: 17px; line-height: 1.4; }
 .tiers-say b { font: 24px/1.2 var(--display); text-transform: uppercase; margin-right: 8px; }
 .tiers-say i { font: 600 14px/1 Inter, sans-serif; padding: 4px 8px; background: var(--r); color: var(--on); vertical-align: 3px; }

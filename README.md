@@ -6,6 +6,7 @@ A moral map of fiction's split souls. Duality follows the defining choices of 50
 
 - **Tier list** (`#/`): all 50 characters from pure good to monster. Below it, five of them on a full-screen poster. Drag the red seam between their two selves, then walk through their choices on the map below.
 - **Map** (`#map`): the whole cast. Left to right is how much harm their choices do. Bottom to top is whether they act for themselves or for others.
+- **Make yours** (`#yours`): sort everyone yourself, see where you and the site disagree, and share it as a link or a picture. A friend who opens the link can make their own and compare. Lists stay in the browser and in the link; nothing is sent anywhere.
 - **Character** (`#/<id>`): who they are, what they are known for, what they would do, and their story on one line from best to worst.
 - **Worlds** (`#worlds`, `#/world/<universe>`): ten worlds, each with its cast, how they are tied together or torn apart, and its own map.
 - **Would they?** (`#would/<question>`): who would kill, betray, spare or lie, each answered with a real scene.

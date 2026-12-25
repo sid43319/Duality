@@ -14,7 +14,7 @@ type Page =
   | { kind: 'person'; id: string }
   | { kind: 'quiz' };
 
-/** Routes: #/ is Spotlight, #<section>, #would/<question>, #versus/<a>/<b>, #/world/<universe>, #/quiz and #/<character>. Anything else lands on Spotlight. */
+/** Routes: #/ is Spotlight, #<section>, #would/<question>, #versus/<a>/<b>, #yours/<shared list>, #/world/<universe>, #/quiz and #/<character>. Anything else lands on Spotlight. */
 function route(): Page {
   const h = location.hash.replace(/^#\/?/, '');
   if (h === 'quiz') return { kind: 'quiz' };
@@ -68,6 +68,7 @@ export default function App() {
       <div>
         <a className="brand" href="#/" aria-label="Duality home"><span>DUAL</span><span>ITY</span></a>
         <nav aria-label="Footer">
+          <a href="#yours">Make your tier list</a>
           <a href="#map">Map</a>
           <a href="#worlds">Worlds</a>
           <a href="#would">Would they?</a>

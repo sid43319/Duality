@@ -9,6 +9,8 @@ import { Questions, Tiers } from './Tiers';
 import { Versus } from './Versus';
 import { Worlds } from './Worlds';
 import { Would } from './Would';
+import { Yours } from './Yours';
+import '../styles/yours.css';
 
 function Landing() {
   const [featured, setFeatured] = useState('anakin');
@@ -30,6 +32,7 @@ function Landing() {
 export function Home({ section, rest }: { section: Section; rest: string[] }) {
   return <main className="home">
     {section === 'spotlight' && <Landing />}
+    {section === 'yours' && <Yours key={rest[0]} code={rest[0]} />}
     {section === 'map' && <Atlas start="anakin" main />}
     {section === 'worlds' && <Worlds />}
     {section === 'would' && <Would key={rest[0]} start={rest[0]} />}
