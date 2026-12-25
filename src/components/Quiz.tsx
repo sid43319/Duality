@@ -1,95 +1,71 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BY_ID, CHARACTERS, firstName } from '../data/characters';
-import { SCENARIOS, type QuizOption } from '../data/quiz';
-import { identityCopy, list } from '../data/v3/copy';
-import { HISTORIES, worldOf } from '../data/v3/histories';
-import { opening, signatureScene, stillUrl } from '../lib/art';
-import { costlyProtection, cruelty, decision, summarize } from '../modelV3';
+import { ACTS, SCENARIOS } from '../data/quiz';
+import { HOOK, ROLES, ROLE_OF, type Role } from '../data/roles';
+import { worldOf } from '../data/v3/histories';
+import { faceUrl, opening, signatureScene, stillUrl } from '../lib/art';
+import { deal, judge, type Habit, type Round } from '../lib/quiz';
 import { useMedia } from './Atlas';
+import { SplitArt } from './Dossier';
 import { MoralMap } from './MoralMap';
 
-const shuffle = <T,>(items: T[]) => items.map(item => ({ item, at: Math.random() })).sort((a, b) => a.at - b.at).map(({ item }) => item);
-
-/** Every scene with its three options in a fresh order. The canon option uses the character's own ratings. */
-const deal = () => SCENARIOS.map(({ id, moment, you, canon, alts, art }) => {
-  const step = HISTORIES[id].timeline.find(t => t.scene.title === moment);
-  if (!step) throw new Error(`Quiz scene not found: ${id}, ${moment}`);
-  const options: (QuizOption & { canon?: boolean })[] = shuffle([{ ...canon, ratings: step.ratings, canon: true }, ...alts]);
-  const [before, after] = art ?? [step.scene.still, step.scene.still];
-  return { id, you, scene: step.scene, options, before, after };
-});
-type Round = ReturnType<typeof deal>[number];
-
-/** The v3 identities, said to you. */
-const YOU: Record<string, string> = {
-  'deliberate cruelty': 'When you did harm, you meant it. The suffering was part of the point.',
-  'protective aims, harmful means': 'You act to protect people, and other people pay for the way you do it.',
-  'instrumental harm': 'You will hurt people when it is useful. It is rarely personal.',
-  'harm driven by self-interest': 'Most of your harm came from something you wanted, or could not bear to lose.',
-  'mixed motives behind harm': 'You did serious harm, and no single motive explains it.',
-  'self-sacrifice and cruelty': 'You give up a great deal for others, and at least once you meant to hurt someone.',
-  'torn between self-interest and care': 'What you want for yourself keeps pulling against the people you care about.',
-  'self-sacrificing protector': 'Again and again you protect other people, and take the cost on yourself.',
-  'protective': 'You look after other people, and rarely hurt anyone to do it.',
-  'compassion alongside serious harm': 'Real kindness and real harm sit side by side in your answers.',
-  'inclined to protect': 'You lean toward helping others, with exceptions that matter.',
-  'self-interested': 'Most of your choices were about you.',
-  'mixed motives': 'Your choices pull in different directions. No single motive runs through them.',
+/** What each result says about you. */
+const YOU: Record<Role, string> = {
+  pure: 'You almost never hurt anyone, even when it would have been easy.',
+  hero: 'You mostly do right by people, and you accept that it costs you something.',
+  redeemed: 'You started out harsh. When lives were at stake, you turned out kind.',
+  antihero: 'You want to help people, and you will hurt somebody to do it.',
+  grey: 'Some of your choices were kind and some were ruthless. It is hard to guess the next one.',
+  fallen: 'You were kind when it was easy. When everything was at stake, you stopped.',
+  villain: 'When somebody was in your way, they usually paid for it.',
+  monster: 'You took the cruelest way out nearly every time.',
 };
-const TRAIT: Record<string, string> = {
-  'repeatedly overrides others’ rights': 'you repeatedly override other people’s rights',
-  'accepts personal sacrifice': 'you accept personal sacrifice',
-  'often protects without force': 'you often protect without force',
+/** In the order of the profile in lib/quiz.ts: what it means to be high or low on each, for two people. */
+const SHARED: [high: string, low: string][] = [
+  ['you both go further than most', 'you both do less damage than most'],
+  ['you both put other people first', 'you both look after yourselves first'],
+  ['you both sometimes want it to hurt', 'neither of you does it out of spite'],
+  ['you both want something for yourselves', 'neither of you asks for much'],
+  ['you both pay the price yourselves', 'you both avoid paying the price yourselves'],
+  ['you both hurt people in order to help others', 'neither of you likes hurting one person to help another'],
+];
+const ROW: Record<Role, string> = {
+  pure: 'the other good ones', hero: 'the other heroes', redeemed: 'the others who changed', antihero: 'the other antiheroes',
+  grey: 'the others in the grey', fallen: 'the others who fell', villain: 'the other villains', monster: 'the other monsters',
 };
+const kindness = (k: number) => k >= .85 ? 'Kind nearly every time' : k >= .6 ? 'Mostly kind' : k > .4 ? 'Mixed' : k > .15 ? 'Mostly harsh' : 'Harsh nearly every time';
+const HABITS: [Habit, string][] = [
+  ['hurtToHelp', 'Hurt someone to help others'],
+  ['hurtForSelf', 'Hurt someone for yourself, or out of anger'],
+  ['paid', 'Paid the price yourself'],
+];
+const BASIS: [string, string, string][] = [
+  ['Two kinds of good', 'Being ready to hurt one person to save many is separate from caring about strangers. So we count them separately.', 'https://pubmed.ncbi.nlm.nih.gov/29265854/'],
+  ['Not only trolley problems', 'If the rule and the best outcome always clash, nobody can tell why you chose. So sometimes here the cruel answer helps nobody.', 'https://eprints.soton.ac.uk/473523'],
+  ['Saying is not doing', 'People act differently when it is real. More detail brings answers closer to what they would do, but this is still a game.', 'https://www.mrc-cbu.cam.ac.uk/blog/2012/03/what-we-say-and-what-we-do/'],
+];
 
-function judge(rounds: Round[], picks: number[]) {
-  const chosen = rounds.map((round, i) => {
-    const option = round.options[picks[i]];
-    return { ...round, option, reading: decision(option.ratings, round.scene.impact) };
-  });
-  // The scenes belong to unrelated people, so they never form a journey.
-  const read = (rows: typeof chosen) => summarize(rows.map(r => r.reading), 'pooled')!;
-  const summary = read(chosen);
-  const identity = summary.identity!;
-  // A choice shaped the result if leaving it out would move you, or change the words.
-  const ranked = chosen.map((c, i) => {
-    const without = read(chosen.filter((_, j) => j !== i));
-    const moved = Math.hypot(without.position.x - summary.position.x, without.position.y - summary.position.y);
-    return { ...c, moved: moved + (without.identity?.label !== identity.label ? 10 : 0) };
-  }).sort((a, b) => b.moved - a.moved);
-  // Duplicated evidence can make every example of a trait look dispensable
-  // when removed individually. Show both sides of this specific reading.
-  const examples = identity.label === 'self-sacrifice and cruelty'
-    ? [...ranked.filter(c => costlyProtection(c.reading)).slice(0, 2),
-       ...ranked.filter(c => cruelty(c.reading)).slice(0, 1)]
-    : [];
-  const shaped = [...new Set([...examples, ...ranked])].slice(0, 3);
-  const vector = (s: typeof summary) => [s.position.x, s.position.y, s.malice, s.selfInterest, s.sacrifice];
-  const mine = vector(summary);
-  const closest = CHARACTERS.map(({ id }) => {
-    const other = HISTORIES[id].summary;
-    return { id, gap: Math.hypot(...vector(other).map((v, i) => v - mine[i])) - (other.identity.label === identity.label ? 12 : 0) };
-  }).sort((a, b) => a.gap - b.gap)[0].id;
-  const shared = chosen.find(c => c.id === closest && c.option.canon);
-  const name = firstName(BY_ID[closest]);
-  const why = shared ? `In “${shared.scene.title}” you made the choice ${name} made: ${shared.option.text}`
-    : HISTORIES[closest].summary.identity.label === identity.label ? `${name}’s choices follow the same pattern: ${identity.label}.`
-    : `Overall, you and ${name} land close together on harm and motive, though the pattern is different.`;
-  return { summary, identity, shaped, closest, why };
+const SEEN = 'duality-quiz-seen';
+/** A new play avoids the scenes from the last one. Storage can be switched off, and the quiz works without it. */
+function fresh() {
+  let last: string[] = [];
+  try { last = JSON.parse(localStorage.getItem(SEEN) ?? '[]'); } catch { /* no storage */ }
+  return deal(Array.isArray(last) ? last : []);
+}
+function remember(rounds: Round[]) {
+  try { localStorage.setItem(SEEN, JSON.stringify(rounds.map(r => r.id))); } catch { /* no storage */ }
 }
 
-/** Twelve tall slivers of the people you are about to stand in for. */
+/** Six of the people you might stand in for. */
+const FACES = ['anakin', 'katara', 'lelouch', 'draco', 'mystique', 'zuko'];
 function Intro({ begin }: { begin: () => void }) {
   return <section className="quiz-intro">
-    <div className="quiz-slivers" aria-hidden="true">
-      {SCENARIOS.map(({ id }, i) => {
-        const { src, focus } = opening(id)[i % 2];
-        return <span key={id}><img src={src} alt="" style={{ objectPosition: focus }} /></span>;
-      })}
+    <div className="quiz-faces" aria-hidden="true">
+      {FACES.map(id => <div className="dos-art" key={id}><SplitArt halves={opening(id)} /></div>)}
     </div>
     <div>
-      <h1>Which split soul are you?</h1>
-      <p>{SCENARIOS.length} scenes, three ways out of each. Choose what you’d do, then see what they did. Your result reflects how we read those choices, including the motives described.</p>
+      <h1>Hero or monster?</h1>
+      <p>Fifteen scenes, drawn from {SCENARIOS.length}. They start small and end with lives at stake. Pick what you would do, not what you should do.</p>
       <button className="quiz-go" onClick={begin} autoFocus>Begin</button>
     </div>
   </section>;
@@ -98,7 +74,7 @@ function Intro({ begin }: { begin: () => void }) {
 function Scene({ round, pick, last, choose, next }: {
   round: Round; pick: number | undefined; last: boolean; choose: (k: number | undefined) => void; next: () => void;
 }) {
-  const { id, you, scene, options, before, after } = round;
+  const { id, act, you, scene, options, before, after } = round;
   const heading = useRef<HTMLHeadingElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const said = pick === undefined ? null : options[pick];
@@ -116,7 +92,7 @@ function Scene({ round, pick, last, choose, next }: {
     <img key={still} src={big?.src ?? stillUrl(id, still)!} alt="" style={{ objectPosition: big?.focus }}
       onLoad={e => setSize({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
     <div className="quiz-copy">
-      <p>You are {BY_ID[id].face}</p>
+      <p>{ACTS[act].name}<span>You are {BY_ID[id].face}</span></p>
       {/* The question often gives the answer away, so it waits until you have chosen. */}
       <h1 ref={heading} tabIndex={-1} className={said ? undefined : 'quiz-you'}>{said ? scene.q : you}</h1>
       {said ? <div className="quiz-result" ref={result} tabIndex={-1}>
@@ -144,27 +120,62 @@ function Scene({ round, pick, last, choose, next }: {
 const ALL = CHARACTERS.map(c => c.id);
 
 function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; restart: () => void }) {
-  const { summary, identity, shaped, closest, why } = useMemo(() => judge(rounds, picks), [rounds, picks]);
+  const { role, close, chosen, place, shaped, kind, habits, shared, opposite } = useMemo(() => judge(rounds, picks), [rounds, picks]);
   const compact = useMedia('(max-width: 700px)');
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
-  const twin = BY_ID[closest];
-  const traits = identity.traits.map(t => TRAIT[t]).filter(Boolean);
+  const twin = BY_ID[close[0]], name = firstName(twin);
+  const same = chosen.filter(c => c.option.canon);
+  const scene = same.find(c => c.id === twin.id);
+  const why = scene ? `You did what ${name} did: ${scene.option.text}`
+    : shared ? `Next to ${ROW[role]}, ${SHARED[shared.k][shared.high ? 0 : 1]}.`
+    : HOOK[twin.id];
+  const article = { antihero: ' an', hero: ' a', fallen: ' a', villain: ' a', monster: ' a' }[role as string] ?? '';
   async function copy() {
-    const text = `Duality calls me: ${identity.label}. Closest soul: ${twin.face}. ${location.origin}${location.pathname}#/quiz`;
+    const text = `Duality says I am${article} ${ROLES[role].one.toLowerCase()}, closest to ${twin.face}. ${location.origin}${location.pathname}#/quiz`;
     try { await navigator.clipboard.writeText(text); setCopied('Copied'); } catch { setCopied('Copying is blocked in this browser'); }
   }
   return <>
-    <section className="quiz-identity">
-      <p>The pattern in your answers</p>
-      <h1 ref={heading} tabIndex={-1}>{identity.label}</h1>
-      <p className="quiz-ask">{YOU[identity.label]}</p>
-      <p>Read from {rounds.length} choices.{traits.length > 0 && ` Across them, ${list(traits)}.`}
-        {identity.provisional && ' This is a close call. Leaving out one answer can change the result.'} <a href="#method">How we read a character</a></p>
+    <section className="quiz-you-are" data-role={role}>
+      <a className="dos-art" href={'#/' + twin.id} aria-label={`Read ${twin.face}’s story`}><SplitArt halves={opening(twin.id)} /></a>
+      <div>
+        <p>You are{article}</p>
+        <h1 ref={heading} tabIndex={-1}><span>{ROLES[role].one}</span></h1>
+        <p className="quiz-ask">{YOU[role]}</p>
+        <h2>Closest to <a href={'#/' + twin.id}>{twin.face}</a></h2>
+        <p>{why}</p>
+        <div className="quiz-row">
+          <button className="quiz-go" onClick={copy}>Copy my result</button>
+          <button className="quiz-link" onClick={restart}>Play again with new scenes</button>
+          <span role="status">{copied}</span>
+        </div>
+      </div>
     </section>
+
+    <section className="quiz-acts" aria-labelledby="acts-title">
+      <h2 id="acts-title">Did you change?</h2>
+      <p className="quiz-key"><i className="good" />Kind <i />In between <i className="bad" />Harsh</p>
+      <ol>{ACTS.map((act, a) => <li key={act.name}>
+        <h3>{act.name}</h3>
+        <p>{kindness(kind[a])}</p>
+        <ul>{chosen.filter(c => c.act === a).map(({ id, after, option }) =>
+          <li key={id} className={option.kind >= .67 ? 'good' : option.kind <= .33 ? 'bad' : ''}>
+            <img src={stillUrl(id, after)!} alt="" loading="lazy" /><span>{option.text}</span>
+          </li>)}</ul>
+      </li>)}</ol>
+    </section>
+
+    <section className="quiz-habits" aria-labelledby="habits-title">
+      <h2 id="habits-title">When you had the chance</h2>
+      <dl>
+        {HABITS.map(([h, text]) => <div key={h}><dt>{text}</dt><dd>{habits[h].did}<small> of {habits[h].chances}</small></dd></div>)}
+        <div><dt>Did the same as the character</dt><dd>{same.length}<small> of {chosen.length}</small></dd></div>
+      </dl>
+    </section>
+
     <section className="quiz-shaped">
-      <h2>Three choices behind your result</h2>
+      <h2>The three choices that decided it</h2>
       <ol>{shaped.map(({ id, after, option }) => <li key={id}>
         <img src={stillUrl(id, after)!} alt="" loading="lazy" />
         <p>As {BY_ID[id].face}</p>
@@ -172,33 +183,30 @@ function Result({ rounds, picks, restart }: { rounds: Round[]; picks: number[]; 
         <p>{option.cost}</p>
       </li>)}</ol>
     </section>
+
+    <section className="quiz-near" aria-label="Other characters">
+      {[...close.slice(1, 3).map(id => ['Also close', id]), ['Your opposite', opposite]].map(([label, id]) => <a key={label + id} href={'#/' + id}>
+        <img src={faceUrl(id)} alt="" loading="lazy" />
+        <span><small>{label}, from {worldOf(id).name}</small><b>{BY_ID[id].face}</b><i data-role={ROLE_OF[id]}>{ROLES[ROLE_OF[id]].one}</i></span>
+      </a>)}
+    </section>
+
     <section className="quiz-place">
       <h2>Where you stand</h2>
-      <p>Your place among all {CHARACTERS.length}, with your closest match marked.</p>
-      <MoralMap ids={ALL} selected={closest} compact={compact} you={summary.position} onPick={id => { location.hash = '/' + id; }} />
+      <p>You among all {CHARACTERS.length}, with your closest match marked.</p>
+      <MoralMap ids={ALL} selected={twin.id} compact={compact} you={place} onPick={id => { location.hash = '/' + id; }} />
     </section>
-    <section className="quiz-twin">
-      <a href={'#/' + closest} aria-label={`Read ${twin.face}’s story`}>
-        {opening(closest).map(({ src, focus }) => <img key={src} src={src} alt="" loading="lazy" style={{ objectPosition: focus }} />)}
-      </a>
-      <div>
-        <p>Your closest match, from {worldOf(closest).name}</p>
-        <h2>{twin.face}</h2>
-        <p className="quiz-ask">{why}</p>
-        <p>{HISTORIES[closest].summary.identity.label === identity.label ? twin.intro : `Their own identity: ${identityCopy(HISTORIES[closest].summary, HISTORIES[closest].timeline).name}. ${twin.intro}`}</p>
-        <div className="quiz-row">
-          <a className="quiz-go" href={'#/' + closest}>Read {firstName(twin)}’s story →</a>
-          <button className="quiz-link" onClick={restart}>Take it again</button>
-          <button className="quiz-link" onClick={copy}>Copy my result</button>
-          <span role="status">{copied}</span>
-        </div>
-      </div>
+
+    <section className="quiz-basis" aria-labelledby="basis-title">
+      <h2 id="basis-title">What the test borrows from research</h2>
+      <dl>{BASIS.map(([title, text, url]) => <div key={title}><dt>{title}</dt><dd>{text} <a href={url} target="_blank" rel="noreferrer">The study</a></dd></div>)}</dl>
+      <p>It borrows ideas from real studies, but it is not one of them. Nobody has tested it on real people, so take the result as fun.</p>
     </section>
   </>;
 }
 
 export function Quiz() {
-  const [rounds, setRounds] = useState(deal);
+  const [rounds, setRounds] = useState(fresh);
   /** -1 is the introduction, and one past the last scene is the result. */
   const [at, setAt] = useState(-1);
   const [picks, setPicks] = useState<(number | undefined)[]>([]);
@@ -229,8 +237,8 @@ export function Quiz() {
       <a href="#/">Exit</a>
       {playing && <i style={{ width: (at / total) * 100 + '%' }} />}
     </header>
-    {at < 0 && <Intro begin={() => go(0)} />}
+    {at < 0 && <Intro begin={() => { remember(rounds); go(0); }} />}
     {playing && <Scene key={rounds[at].id} round={rounds[at]} pick={picks[at]} last={at + 1 === total} choose={choose} next={() => go(at + 1)} />}
-    {at >= total && <Result rounds={rounds} picks={picks as number[]} restart={() => { setRounds(deal()); setPicks([]); go(-1); }} />}
+    {at >= total && <Result rounds={rounds} picks={picks as number[]} restart={() => { setRounds(fresh()); setPicks([]); go(-1); }} />}
   </main>;
 }

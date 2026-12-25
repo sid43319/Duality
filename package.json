@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "test": "node tools/check-model.mjs && node tools/check-data.mjs && node tools/check-v3.mjs && node tools/check-roles.mjs",
+    "test": "node tools/check-model.mjs && node tools/check-data.mjs && node tools/check-v3.mjs && node tools/check-roles.mjs && node tools/check-quiz.mjs",
     "test:v3": "node tools/check-v3.mjs && node tools/check-roles.mjs",
     "check:data": "node tools/check-data.mjs",
     "lint": "oxlint",

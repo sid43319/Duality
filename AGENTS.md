@@ -15,7 +15,7 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 ## Commands
 - `npm install` once, `npm run dev` for http://localhost:5173
 - `npm run build` (typecheck + production build) must pass
-- `npm test` runs `tools/check-model.mjs`, `tools/check-data.mjs` (data rules, images, verdicts, quiz links) `tools/check-v3.mjs` and `tools/check-roles.mjs` (tier labels, profile copy). No errors allowed; read the warnings.
+- `npm test` runs `tools/check-model.mjs`, `tools/check-data.mjs` (data rules, images, verdicts, quiz links) `tools/check-v3.mjs`, `tools/check-roles.mjs` (tier labels, profile copy) and `tools/check-quiz.mjs` (quiz balance). No errors allowed; read the warnings.
 
 ## Layout
 - `src/data/cast/<id>.ts`: one file per character, auto-loaded. Add a character by adding a file.
@@ -25,7 +25,7 @@ More than one AI tool works on this repo (Claude and ChatGPT/Codex). Git is the 
 - `src/data/roles.ts`: the tier and one-line hook for everyone. Tiers are picked by hand, but `check-roles` rejects one the scores do not allow.
 - `src/data/dossiers/`: the words on each character page. Every answer names a real scene by its exact title; leave a question out rather than guess. `more.ts` holds extra answers for `Would` and `Versus`. The second X-Men timeline has its own overrides.
 - `src/model.ts`: the retired v2 model. Only `tools/check-model.mjs` and `tools/_pos.mjs` use it.
-- `src/data/quiz.ts`: quiz scenes point at moments by exact title.
+- `src/data/quiz.ts` and `src/data/quiz/`: one quiz scene per character, in three parts by how much is at stake. Scenes point at moments by exact title. A new character needs one. `src/lib/quiz.ts` deals 15 and picks the result; after changing either, run `node tools/check-quiz.mjs`, which plays thousands of times and fails if a result or a character stops coming up.
 - `src/App.tsx`: hash routes. One component and one stylesheet per page: Home (`Tiers`, `Poster`, `Atlas`, `Dilemma`, `edition.css`), `Worlds`, `Rankings`, `Method` with `Path`, `Quiz`. `Dossier` (the character page), `Would` and `Versus` share `quick.css`. `MoralMap` is shared. `base.css` holds colours, type, header and footer.
 - `src/lib/art.ts`: every image address.
 - `tools/`: Python (Pillow) image pipeline and Node checks. `art-src/`: original images (kept in git, not deployed). `public/`: served images.
