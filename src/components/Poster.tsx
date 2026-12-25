@@ -38,7 +38,7 @@ export function Poster({ onFeature, explore }: { onFeature: (id: string) => void
     </div>
     <div className="poster-copy">
       <p>Drag the seam to reveal both sides</p>
-      <h1>{question}</h1>
+      <h2>{question}</h2>
       <button className="paper-button" onClick={explore}>Explore the moral map ↓</button>
     </div>
   </section>;

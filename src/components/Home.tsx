@@ -5,12 +5,14 @@ import { Method } from './Method';
 import type { Section } from './Nav';
 import { Poster } from './Poster';
 import { Rankings } from './Rankings';
+import { Tiers } from './Tiers';
 import { Worlds } from './Worlds';
 
 function Landing() {
   const [featured, setFeatured] = useState('anakin');
   const map = useRef<HTMLDivElement>(null);
   return <>
+    <Tiers />
     <Poster onFeature={setFeatured} explore={() => {
       map.current?.focus({ preventScroll: true });
       map.current?.scrollIntoView();

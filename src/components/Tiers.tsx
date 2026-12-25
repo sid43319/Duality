@@ -1,0 +1,37 @@
+import { useState, type CSSProperties } from 'react';
+import { BY_ID, UNIVERSES } from '../data/characters';
+import { CAST, HOOK, ROLES, ROLE_OF, shortName, type Role } from '../data/roles';
+import { faceUrl } from '../lib/art';
+
+/** Everyone on one tier list. The rows need no explaining; the model stays behind them. */
+export function Tiers() {
+  const [world, setWorld] = useState('');
+  const [over, setOver] = useState('');
+  const who = over && BY_ID[over];
+  return <section className="tiers" aria-labelledby="tiers-title">
+    <div className="tiers-head">
+      <h1 id="tiers-title">Hero or monster?</h1>
+      {/* A glance at whoever is under the pointer. Their link already says the same to screen readers. */}
+      <p className="tiers-say" aria-hidden="true">
+        {who ? <><b>{who.face}</b> <i data-role={ROLE_OF[over]}>{ROLES[ROLE_OF[over]].one}</i><span>{HOOK[over]}</span></>
+          : <span>50 characters, judged by what they actually did. Pick a face to see why.</span>}
+      </p>
+    </div>
+    <div className="tiers-worlds" role="group" aria-label="Highlight one world">
+      <button aria-pressed={!world} onClick={() => setWorld('')}>Everyone</button>
+      {Object.entries(UNIVERSES).map(([key, u]) =>
+        <button key={key} aria-pressed={world === key} onClick={() => setWorld(world === key ? '' : key)}>{u.name}</button>)}
+    </div>
+    <div className="tiers-list">
+      {(Object.keys(ROLES) as Role[]).map(role => <section key={role} data-role={role}>
+        <h2>{ROLES[role].name}<small>{ROLES[role].line}</small></h2>
+        <ul>{CAST.filter(([, r]) => r === role).map(([id]) => <li key={id} className={world && BY_ID[id].universe !== world ? 'dim' : ''}>
+          <a href={'#/' + id} aria-label={`${BY_ID[id].face}. ${HOOK[id]}`} style={{ '--c': UNIVERSES[BY_ID[id].universe].color } as CSSProperties}
+            onPointerEnter={() => setOver(id)} onPointerLeave={() => setOver('')} onFocus={() => setOver(id)} onBlur={() => setOver('')}>
+            <img src={faceUrl(id)} alt="" /><span>{shortName(id, BY_ID[id].face)}</span>
+          </a>
+        </li>)}</ul>
+      </section>)}
+    </div>
+  </section>;
+}

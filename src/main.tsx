@@ -8,5 +8,6 @@ import './styles/worlds.css';
 import './styles/rankings.css';
 import './styles/quiz.css';
 import './styles/method.css';
+import './styles/quick.css';
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

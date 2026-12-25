@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Home } from './components/Home';
 import { SectionNav, sections, type Section } from './components/Nav';
+import { DossierPage } from './components/Dossier';
 import { Profile } from './components/Profile';
 import { Quiz } from './components/Quiz';
 import { World } from './components/Worlds';
 import { BY_ID, UNIVERSES } from './data/characters';
+import { DOSSIERS } from './data/dossiers';
 import type { UniverseId } from './types';
 import { TimelineNav } from './components/TimelineNav';
 
@@ -60,7 +62,7 @@ export default function App() {
         (page.kind === 'world' && page.u === 'xmen')) && <TimelineNav detail />}
       {page.kind === 'section' && <Home section={page.section} />}
       {page.kind === 'world' && <World key={page.u} u={page.u} />}
-      {page.kind === 'person' && <Profile key={page.id} id={page.id} />}
+      {page.kind === 'person' && (DOSSIERS[page.id] ? <DossierPage key={page.id} id={page.id} /> : <Profile key={page.id} id={page.id} />)}
       {page.kind === 'quiz' && <Quiz />}
     </div>
     <footer className="foot">
